@@ -1,5 +1,5 @@
 # PROJECT_MEMORY.md
-Last updated: Phase 2 delivered (2026-12-18)
+Last updated: Phase 3 delivered (2026-12-18)
 
 ## 1. Project Identity
 - **Name:** Data Engineering Learning Hub
@@ -62,8 +62,14 @@ de-hub/
 - Phase 0 complete. Phase 1 code DELIVERED (generated, not yet verified by Jay): config, app shell, hash router, bottom nav, storage wrapper, course loader, sample course JSON, Home dashboard (streak numbers read from store but streak logic not yet written; due counts hardcoded 0).
 - Phase 1 VERIFIED by Jay (works locally) and deployed to GitHub Pages (repo github.com/jay-parab/DE-Hub, auto-deploys on push to main via .github/workflows/deploy.yml; Jay opened it on phone).
 - Phase 2 code DELIVERED (not yet verified): Learn screen (modules, jump to any lesson), Lesson reader (`#/lesson/<courseId>/<lessonId>`), mark complete/undo, current lesson, Continue Learning, prev/next, related-lesson links from relations.json.
-- Not started: Phases 3-8 (see DEVELOPMENT_PROGRESS.md)
+- Phase 2 VERIFIED by Jay ("works").
+- Phase 3 code DELIVERED (not yet verified): Practice menu (accuracy, due count, modes, by-module, weak topics, recent attempts), Session runner (one question at a time, Check answer, per-option explanations, concept tested, "Revise lesson" link, bookmark, session score), attempt history, due logic, lesson page "Practice this lesson" button, Home due-questions count + Quick Study.
+- Not started: Phases 4-8 (see DEVELOPMENT_PROGRESS.md)
 - Jay's project folder on Windows: `D:\DE Hub` (project files live directly in it). Deploy flow: extract ZIP, then `git add .` / `git commit -m "..."` / `git push`.
+
+### Question JSON schema (public/courses/<courseId>/questions/<moduleId>.json = array)
+`{ id ("dbx.m01.l01.q1"), lessonId, type: "mcq"|"scenario"|"sql"|"pyspark", concept, prompt, code?, options:[{id,text,why}], answer (option id), explanation }`. Single-answer only for now. Attempts stored in state.attempts `{t,day,courseId,qid,lessonId,selected,correct}` (cap 5000). Bookmark keys in state.bookmarks: 'q:<id>', 'f:<id>', 'l:<id>'. "Due" question = latest attempt wrong and made before today (IST). Weak topic = lesson with accuracy < 70%.
+Routes: /practice, /practice/<quick|incorrect|bookmarked|all>, /practice/lesson/<course>/<lesson>, /practice/module/<course>/<module>.
 
 ### Lesson JSON schema (public/courses/<courseId>/lessons/<lessonId>.json)
 All fields optional except id: `id, domain, concept, why, simple, analogy, example{code,explanation}, howItWorks, connections (text), examNotes[], misconceptions[], takeaways[]`. Missing file = "not written yet" message. Questions/flashcards live in separate files (Phases 3-4). Cross-lesson links: relations.json `[{from,to,note}]` (shown on both lessons, with completion tick).
@@ -84,6 +90,8 @@ All fields optional except id: `id, domain, concept, why, simple, analogy, examp
 - src/content/loader.js: loadCourseIndex, loadCourse, loadLesson, loadRelations, loadAllCourses, lessonList
 - src/screens/Learn.jsx: module/lesson list with progress ticks. src/screens/Lesson.jsx: lesson reader
 - store.js also exports setCurrent, setCompleted (logs to state.activity)
+- src/logic/practice.js: lastAttempts, dueQuestions, buildQueue, overall, weakTopics. src/screens/Practice.jsx (menu), src/screens/Session.jsx (question runner). store.js also exports recordAttempt, toggleBookmark. loader.js also loadCourseQuestions
+- public/courses/databricks-de-associate/questions/m01.json (4 SAMPLE questions for dbx.m01.l01)
 - public/courses/relations.json; public/courses/databricks-de-associate/lessons/dbx.m01.l01.json (SAMPLE lesson)
 - src/components/BottomNav.jsx: 5-tab nav (Home, Learn, Practice, Cards, Notes)
 - src/screens/Home.jsx: dashboard (greeting, streak, course progress, continue, recommended lesson, due counts, quick study)
@@ -97,5 +105,5 @@ All fields optional except id: `id, domain, concept, why, simple, analogy, examp
 - Dark mode follows the phone setting only (manual toggle later, Phase 5/8).
 
 ## 9. Next Steps
-1. Jay verifies Phase 2 (see checklist in DEVELOPMENT_PROGRESS.md) and reports result/errors.
-2. Then **Phase 3 (Practice engine):** question JSON schema (questions/<moduleId>.json, each linked to lesson id + concept), Practice screen, MCQ/scenario/SQL/PySpark rendering, answer evaluation with per-option explanations, attempt history in store, weak-topic tracking, filters (topic, incorrect, bookmarked), lesson page shows its 3-5 questions. Needs from Jay: nothing unless Phase 2 had errors.
+1. Jay verifies Phase 3 (checklist in DEVELOPMENT_PROGRESS.md) and reports result/errors.
+2. Then **Phase 4 (Flashcards and notes):** flashcard JSON schema (flashcards/<moduleId>.json linked to lessonId), flashcard viewer (tap to flip, Know / Need Revision / Don't Know), Leitner scheduling (boxes 1,2,4,7,15,30 days) + daily queue + topic filter + bookmarks, Cards tab; notes (personal notes CRUD, search, by course/lesson, save-to-notes from lesson/quiz explanation/flashcard), built-in revision notes, Notes tab; Home flashcards-due count. Needs from Jay: nothing unless Phase 3 had errors.

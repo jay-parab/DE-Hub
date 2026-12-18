@@ -5,6 +5,7 @@ import {
   loadRelations,
   loadAllCourses,
   lessonList,
+  loadCourseQuestions,
 } from '../content/loader.js';
 import { useStore, courseProgress, setCurrent, setCompleted } from '../storage/store.js';
 import { navigate } from '../router.js';
@@ -24,6 +25,7 @@ export default function Lesson({ courseId, lessonId }) {
   const [lesson, setLesson] = useState(undefined); // undefined = loading, null = no content yet
   const [links, setLinks] = useState([]);
   const [error, setError] = useState(null);
+  const [qCount, setQCount] = useState(0);
 
   useEffect(() => {
     let live = true;
@@ -31,7 +33,13 @@ export default function Lesson({ courseId, lessonId }) {
     setCurrent(courseId, lessonId);
 
     loadCourse(courseId)
-      .then((c) => live && setCourse(c))
+      .then((c) => {
+        if (!live) return;
+        setCourse(c);
+        loadCourseQuestions(c)
+          .then((qs) => live && setQCount(qs.filter((q) => q.lessonId === lessonId).length))
+          .catch(() => {});
+      })
       .catch((e) => live && setError(e.message));
     loadLesson(courseId, lessonId)
       .then((l) => live && setLesson(l))
@@ -167,8 +175,21 @@ export default function Lesson({ courseId, lessonId }) {
       {list('misconceptions', 'Common misconceptions')}
 
       {lesson && (
-        <div className="card muted">
-          Practice questions and related flashcards for this lesson arrive in Phases 3–4.
+        <div className="card">
+          {qCount > 0 ? (
+            <button
+              className="btn primary"
+              style={{ marginTop: 0 }}
+              onClick={() => navigate(`/practice/lesson/${courseId}/${lessonId}`)}
+            >
+              Practice this lesson ({qCount} questions)
+            </button>
+          ) : (
+            <div className="muted">Practice questions for this lesson are not written yet.</div>
+          )}
+          <div className="muted" style={{ marginTop: 8 }}>
+            Related flashcards arrive in Phase 4.
+          </div>
         </div>
       )}
 

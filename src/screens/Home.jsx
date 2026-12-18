@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { loadCourseIndex, loadCourse, lessonList } from '../content/loader.js';
+import { loadCourseIndex, loadCourse, loadCourseQuestions, lessonList } from '../content/loader.js';
+import { dueQuestions } from '../logic/practice.js';
 import { useStore, courseProgress, istHour } from '../storage/store.js';
 import { navigate } from '../router.js';
 
@@ -13,6 +14,11 @@ export default function Home() {
   const state = useStore();
   const [course, setCourse] = useState(null);
   const [error, setError] = useState(null);
+  const [questions, setQuestions] = useState([]);
+
+  useEffect(() => {
+    if (course) loadCourseQuestions(course).then(setQuestions).catch(() => {});
+  }, [course]);
 
   useEffect(() => {
     loadCourseIndex()
@@ -77,12 +83,14 @@ export default function Home() {
           <div className="muted">Flashcards due</div>
         </div>
         <div className="card stat">
-          <div className="big">0</div>
+          <div className="big">
+            {course ? dueQuestions(questions, state.attempts, course.id).length : 0}
+          </div>
           <div className="muted">Questions due</div>
         </div>
       </div>
 
-      <button className="btn accent" onClick={() => navigate('/practice')}>
+      <button className="btn accent" onClick={() => navigate('/practice/quick')}>
         ⚡ Quick Study
       </button>
     </div>

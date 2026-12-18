@@ -21,6 +21,16 @@ export async function loadAllCourses() {
   return Promise.all(idx.courses.map((c) => loadCourse(c.id)));
 }
 
+// All questions of a course (one file per module; a missing file counts as no questions).
+export async function loadCourseQuestions(course) {
+  const parts = await Promise.all(
+    course.modules.map((m) =>
+      getJson(`courses/${course.id}/questions/${m.id}.json`).catch(() => [])
+    )
+  );
+  return parts.flat();
+}
+
 // Flat, ordered list of lessons with their module info.
 export const lessonList = (course) =>
   course.modules.flatMap((m) =>

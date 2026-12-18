@@ -12,6 +12,7 @@ function fresh() {
     notes: [],
     bookmarks: [],
     activity: [], // recent learning activity (capped), also used for streaks in Phase 5
+    attempts: [], // question attempts: { t, day, courseId, qid, lessonId, selected, correct }
   };
 }
 
@@ -84,6 +85,31 @@ export function setCompleted(courseId, lessonId, done) {
       activity,
       courses: { ...s.courses, [courseId]: { ...p, completed } },
     };
+  });
+}
+
+// ---- Practice actions ----
+// Records one answer; returns true if it was correct.
+export function recordAttempt(courseId, q, selected) {
+  const correct = selected === q.answer;
+  update((s) => {
+    const t = new Date().toISOString();
+    const day = istDate();
+    const attempts = [
+      ...(s.attempts || []),
+      { t, day, courseId, qid: q.id, lessonId: q.lessonId, selected, correct },
+    ].slice(-5000);
+    const activity = [...(s.activity || []), { t, day, type: 'question', courseId, id: q.id }].slice(-300);
+    return { ...s, attempts, activity };
+  });
+  return correct;
+}
+
+// Bookmark keys: 'q:<questionId>', 'f:<flashcardId>', 'l:<lessonId>'
+export function toggleBookmark(key) {
+  update((s) => {
+    const b = s.bookmarks || [];
+    return { ...s, bookmarks: b.includes(key) ? b.filter((x) => x !== key) : [...b, key] };
   });
 }
 

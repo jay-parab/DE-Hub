@@ -1,0 +1,127 @@
+[
+  {
+    "id": "dbx.m01.l01.q1",
+    "lessonId": "dbx.m01.l01",
+    "type": "mcq",
+    "concept": "Lakehouse architecture (SAMPLE question)",
+    "prompt": "Which problem does the lakehouse architecture mainly address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Running separate data lake and data warehouse systems and copying data between them",
+        "why": "Correct. Keeping one copy of data that serves both workloads is the core idea."
+      },
+      {
+        "id": "b",
+        "text": "A shortage of cloud storage options",
+        "why": "Incorrect. Storage availability is not the problem the lakehouse solves."
+      },
+      {
+        "id": "c",
+        "text": "The inability to run SQL on any kind of data",
+        "why": "Incorrect. SQL engines already existed; the issue was duplicated, inconsistent systems."
+      },
+      {
+        "id": "d",
+        "text": "The need for a separate BI tool",
+        "why": "Incorrect. BI tools still connect to a lakehouse; it does not replace them."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Before the lakehouse, teams ran a lake for cheap raw storage and a warehouse for reliable analytics, copying data between them. The lakehouse merges these into one system."
+  },
+  {
+    "id": "dbx.m01.l01.q2",
+    "lessonId": "dbx.m01.l01",
+    "type": "scenario",
+    "concept": "Single copy of data (SAMPLE question)",
+    "prompt": "A company keeps raw files in a data lake and copies cleaned data into a warehouse every night. Analysts complain that reports sometimes disagree with the raw data. Which lakehouse benefit best addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Moving all reporting into spreadsheets",
+        "why": "Incorrect. This adds more copies and makes inconsistency worse."
+      },
+      {
+        "id": "b",
+        "text": "One copy of the data with transactional reliability serving both workloads",
+        "why": "Correct. A single reliable copy removes the nightly duplication that causes the mismatch."
+      },
+      {
+        "id": "c",
+        "text": "Deleting the raw files after each load",
+        "why": "Incorrect. This loses data and does not fix the duplication."
+      },
+      {
+        "id": "d",
+        "text": "Running the nightly copy twice a day",
+        "why": "Incorrect. More frequent copying still leaves two versions that can drift apart."
+      }
+    ],
+    "answer": "b",
+    "explanation": "The disagreement comes from maintaining two copies. A lakehouse keeps one governed, transactional copy that both engineering and analytics use."
+  },
+  {
+    "id": "dbx.m01.l01.q3",
+    "lessonId": "dbx.m01.l01",
+    "type": "sql",
+    "concept": "Querying lakehouse tables with SQL (SAMPLE question)",
+    "prompt": "What does this query do?",
+    "code": "SELECT *\nFROM samples.nyctaxi.trips\nLIMIT 10;",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reads 10 rows from the table directly using SQL",
+        "why": "Correct. LIMIT 10 returns at most 10 rows, read straight from the table."
+      },
+      {
+        "id": "b",
+        "text": "Copies the table into a separate warehouse",
+        "why": "Incorrect. A SELECT only reads data; it does not copy it anywhere."
+      },
+      {
+        "id": "c",
+        "text": "Deletes all rows except 10",
+        "why": "Incorrect. SELECT never modifies data. Deleting needs a DELETE statement."
+      },
+      {
+        "id": "d",
+        "text": "Creates a new table containing 10 rows",
+        "why": "Incorrect. Creating a table needs CREATE TABLE ... AS SELECT."
+      }
+    ],
+    "answer": "a",
+    "explanation": "SELECT with LIMIT is a read-only query that returns a small sample, with no need to move data into another system first."
+  },
+  {
+    "id": "dbx.m01.l01.q4",
+    "lessonId": "dbx.m01.l01",
+    "type": "mcq",
+    "concept": "What makes a lakehouse (SAMPLE question)",
+    "prompt": "Which statement about the lakehouse is TRUE?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is simply a data lake with a new name and no new capabilities",
+        "why": "Incorrect. The added transaction and governance layer is what makes it different."
+      },
+      {
+        "id": "b",
+        "text": "It adds transaction and governance features on top of open-format files in low-cost storage",
+        "why": "Correct. That combination gives lake-style cost and flexibility with warehouse-style reliability."
+      },
+      {
+        "id": "c",
+        "text": "It removes the need for data quality checks",
+        "why": "Incorrect. Data still needs validation and modeling."
+      },
+      {
+        "id": "d",
+        "text": "It only supports structured tabular data",
+        "why": "Incorrect. It can also hold semi-structured and unstructured data."
+      }
+    ],
+    "answer": "b",
+    "explanation": "A lakehouse keeps data in open formats on cheap storage and layers reliability, governance and performance on top."
+  }
+]
