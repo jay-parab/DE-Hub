@@ -6,8 +6,16 @@ import {
   loadAllCourses,
   lessonList,
   loadCourseQuestions,
+  loadCourseCards,
 } from '../content/loader.js';
-import { useStore, courseProgress, setCurrent, setCompleted } from '../storage/store.js';
+import {
+  useStore,
+  courseProgress,
+  setCurrent,
+  setCompleted,
+  toggleBookmark,
+  addNote,
+} from '../storage/store.js';
 import { navigate } from '../router.js';
 
 function Card({ title, children }) {
@@ -26,6 +34,7 @@ export default function Lesson({ courseId, lessonId }) {
   const [links, setLinks] = useState([]);
   const [error, setError] = useState(null);
   const [qCount, setQCount] = useState(0);
+  const [cCount, setCCount] = useState(0);
 
   useEffect(() => {
     let live = true;
@@ -36,6 +45,9 @@ export default function Lesson({ courseId, lessonId }) {
       .then((c) => {
         if (!live) return;
         setCourse(c);
+        loadCourseCards(c)
+          .then((cs) => live && setCCount(cs.filter((x) => x.lessonId === lessonId).length))
+          .catch(() => {});
         loadCourseQuestions(c)
           .then((qs) => live && setQCount(qs.filter((q) => q.lessonId === lessonId).length))
           .catch(() => {});
@@ -98,6 +110,17 @@ export default function Lesson({ courseId, lessonId }) {
   const done = !!courseProgress(state, courseId).completed[lessonId];
   const L = lesson || {};
   const go = (l) => navigate(`/lesson/${courseId}/${l.id}`);
+  const lessonMarked = (state.bookmarks || []).includes('l:' + lessonId);
+  const takeSaved = (state.notes || []).some((n) => n.ref === 'l:' + lessonId);
+  const saveTakeaways = () =>
+    addNote({
+      ref: 'l:' + lessonId,
+      courseId,
+      lessonId,
+      source: 'lesson',
+      title: meta.title,
+      text: (L.takeaways || []).map((t) => '• ' + t).join('\n'),
+    });
 
   const text = (key, title) =>
     L[key] ? (
@@ -187,13 +210,35 @@ export default function Lesson({ courseId, lessonId }) {
           ) : (
             <div className="muted">Practice questions for this lesson are not written yet.</div>
           )}
-          <div className="muted" style={{ marginTop: 8 }}>
-            Related flashcards arrive in Phase 4.
-          </div>
+          {cCount > 0 && (
+            <button
+              className="btn accent"
+              onClick={() => navigate(`/cards/lesson/${courseId}/${lessonId}`)}
+            >
+              Review this lesson's flashcards ({cCount})
+            </button>
+          )}
         </div>
       )}
 
       {list('takeaways', 'Key takeaways')}
+
+      <div className="btn-row">
+        <button className="btn accent small" onClick={() => toggleBookmark('l:' + lessonId)}>
+          {lessonMarked ? '★ Bookmarked' : '☆ Bookmark'}
+        </button>
+        <button
+          className="btn accent small"
+          onClick={() => navigate(`/notes/new/${courseId}/${lessonId}`)}
+        >
+          📝 Add note
+        </button>
+      </div>
+      {L.takeaways && L.takeaways.length > 0 && (
+        <button className="btn accent small" disabled={takeSaved} onClick={saveTakeaways}>
+          {takeSaved ? '📝 Takeaways saved to notes' : '📝 Save key takeaways to notes'}
+        </button>
+      )}
 
       <button className="btn primary" onClick={() => setCompleted(courseId, lessonId, !done)}>
         {done ? '✓ Completed (tap to undo)' : 'Mark lesson complete'}

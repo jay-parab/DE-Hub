@@ -31,6 +31,16 @@ export async function loadCourseQuestions(course) {
   return parts.flat();
 }
 
+// All flashcards of a course (one file per module; a missing file counts as no cards).
+export async function loadCourseCards(course) {
+  const parts = await Promise.all(
+    course.modules.map((m) =>
+      getJson(`courses/${course.id}/flashcards/${m.id}.json`).catch(() => [])
+    )
+  );
+  return parts.flat();
+}
+
 // Flat, ordered list of lessons with their module info.
 export const lessonList = (course) =>
   course.modules.flatMap((m) =>

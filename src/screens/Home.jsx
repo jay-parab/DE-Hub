@@ -1,7 +1,14 @@
 import { useEffect, useState } from 'react';
-import { loadCourseIndex, loadCourse, loadCourseQuestions, lessonList } from '../content/loader.js';
+import {
+  loadCourseIndex,
+  loadCourse,
+  loadCourseQuestions,
+  loadCourseCards,
+  lessonList,
+} from '../content/loader.js';
+import { cardCounts } from '../logic/cards.js';
 import { dueQuestions } from '../logic/practice.js';
-import { useStore, courseProgress, istHour } from '../storage/store.js';
+import { useStore, courseProgress, istHour, istDate } from '../storage/store.js';
 import { navigate } from '../router.js';
 
 function greeting() {
@@ -15,9 +22,13 @@ export default function Home() {
   const [course, setCourse] = useState(null);
   const [error, setError] = useState(null);
   const [questions, setQuestions] = useState([]);
+  const [cards, setCards] = useState([]);
 
   useEffect(() => {
-    if (course) loadCourseQuestions(course).then(setQuestions).catch(() => {});
+    if (course) {
+      loadCourseQuestions(course).then(setQuestions).catch(() => {});
+      loadCourseCards(course).then(setCards).catch(() => {});
+    }
   }, [course]);
 
   useEffect(() => {
@@ -79,7 +90,9 @@ export default function Home() {
 
       <div className="row">
         <div className="card stat">
-          <div className="big">0</div>
+          <div className="big">
+            {course ? cardCounts(cards, state.cards?.[course.id], istDate()).dueToday : 0}
+          </div>
           <div className="muted">Flashcards due</div>
         </div>
         <div className="card stat">

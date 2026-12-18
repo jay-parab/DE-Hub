@@ -31,11 +31,14 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 - [ ] Jay verification: Practice tab shows 4 questions; Quick practice runs 4 questions; answer one wrong, see explanations + Revise link; finish; Practice shows accuracy, weak topic, recent attempts; Review incorrect and Bookmarked work; lesson 1 page has Practice this lesson button; Home Questions due shows 0 today (wrong answers become due tomorrow IST)
 - (Multi-select questions not supported yet.)
 
-## Phase 4: Flashcards and notes
-- [ ] Flashcard viewer + Know/Need Revision/Don't Know
-- [ ] Leitner scheduling + daily queue
-- [ ] Bookmarks
-- [ ] Personal notes (CRUD, search) + built-in revision notes
+## Phase 4: Flashcards and notes (Delivered 2026-12-18; NOT yet tested by Jay)
+- [x] Flashcard viewer + Know/Need Revision/Don't Know
+- [x] Leitner scheduling + daily queue + module/lesson filters
+- [x] Bookmarks (questions, cards, lessons)
+- [x] Personal notes (add/edit/delete/search, grouped by lesson) + built-in revision notes (from lesson takeaways/examNotes)
+- [x] Save-to-notes from lesson takeaways, quiz explanations, flashcards
+- [ ] Jay verification: Cards tab shows 5 new cards; Daily revision runs; flip a card, rate it (Don't Know repeats it at the end); Home Flashcards due updates; Notes: add, edit, search, delete a note; lesson 1: Bookmark, Add note, Save takeaways; quiz Save explanation; Notes shows bookmarked lesson and saved items; Revision notes tab lists lesson 1 takeaways
+- (Known limit: no per-course filter in Notes yet since only one course exists.)
 
 ## Phase 5: Daily features
 - [ ] Streak (current/longest/7-day view/milestones/freeze, IST)
@@ -61,4 +64,5 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 - 2026-11-24: Phase 0 delivered.
 - 2026-12-18: Phase 1 delivered as ZIP (code generated, JSON validated by Claude; build not run). Jay verified locally, deployed to GitHub Pages.
 - 2026-12-18: Phase 2 delivered as patch ZIP; Jay verified.
-- 2026-12-18: Phase 3 delivered as patch ZIP.
+- 2026-12-18: Phase 3 delivered as patch ZIP; Jay verified.
+- 2026-12-18: Phase 4 delivered as patch ZIP.

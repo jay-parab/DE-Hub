@@ -5,6 +5,9 @@ import Learn from './screens/Learn.jsx';
 import Lesson from './screens/Lesson.jsx';
 import Practice from './screens/Practice.jsx';
 import Session from './screens/Session.jsx';
+import Cards from './screens/Cards.jsx';
+import CardSession from './screens/CardSession.jsx';
+import Notes from './screens/Notes.jsx';
 
 function Placeholder({ title, note }) {
   return (
@@ -36,16 +39,32 @@ export default function App() {
         ? { kind: 'module', courseId: p[3], moduleId: p[4] }
         : { kind: p[2] };
     screen = <Session key={route} filter={filter} />;
-  } else if (route === '/cards')
-    screen = <Placeholder title="Flashcards" note="Flashcards arrive in Phase 4." />;
-  else if (route === '/notes')
-    screen = <Placeholder title="Notes" note="Notes arrive in Phase 4." />;
-  else screen = <Placeholder title="Not found" note={'No screen for ' + route} />;
+  } else if (route === '/cards') screen = <Cards />;
+  else if (route.startsWith('/cards/')) {
+    // /cards/<daily|bookmarked>  or  /cards/lesson/<courseId>/<lessonId>  or  /cards/module/<courseId>/<moduleId>
+    const p = route.split('/');
+    const filter =
+      p[2] === 'lesson'
+        ? { kind: 'lesson', courseId: p[3], lessonId: p[4] }
+        : p[2] === 'module'
+        ? { kind: 'module', courseId: p[3], moduleId: p[4] }
+        : { kind: p[2] };
+    screen = <CardSession key={route} filter={filter} />;
+  } else if (route === '/notes') screen = <Notes />;
+  else if (route.startsWith('/notes/new/')) {
+    // /notes/new/<courseId>/<lessonId>: opens the editor with the lesson preselected
+    const p = route.split('/');
+    screen = <Notes key={route} prefill={{ courseId: p[3], lessonId: p[4] }} />;
+  } else screen = <Placeholder title="Not found" note={'No screen for ' + route} />;
 
   const navRoute = route.startsWith('/lesson/')
     ? '/learn'
     : route.startsWith('/practice')
     ? '/practice'
+    : route.startsWith('/cards')
+    ? '/cards'
+    : route.startsWith('/notes')
+    ? '/notes'
     : route;
 
   return (

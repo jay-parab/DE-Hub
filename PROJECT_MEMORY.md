@@ -1,5 +1,5 @@
 # PROJECT_MEMORY.md
-Last updated: Phase 3 delivered (2026-12-18)
+Last updated: Phase 4 delivered (2026-12-18)
 
 ## 1. Project Identity
 - **Name:** Data Engineering Learning Hub
@@ -64,12 +64,18 @@ de-hub/
 - Phase 2 code DELIVERED (not yet verified): Learn screen (modules, jump to any lesson), Lesson reader (`#/lesson/<courseId>/<lessonId>`), mark complete/undo, current lesson, Continue Learning, prev/next, related-lesson links from relations.json.
 - Phase 2 VERIFIED by Jay ("works").
 - Phase 3 code DELIVERED (not yet verified): Practice menu (accuracy, due count, modes, by-module, weak topics, recent attempts), Session runner (one question at a time, Check answer, per-option explanations, concept tested, "Revise lesson" link, bookmark, session score), attempt history, due logic, lesson page "Practice this lesson" button, Home due-questions count + Quick Study.
-- Not started: Phases 4-8 (see DEVELOPMENT_PROGRESS.md)
+- Phase 3 VERIFIED by Jay ("works").
+- Phase 4 code DELIVERED (not yet verified): Cards tab (due/new/well-known counts, daily revision, bookmarked, by module), flip-card session with Know / Need Revision / Don't Know (Leitner scheduling), Notes tab (My notes with add/edit/delete/search grouped by lesson, bookmarked lessons list, built-in Revision notes tab from lesson takeaways + examNotes), save-to-notes from lessons, quiz explanations and flashcards, lesson bookmark + add note + flashcards button, Home flashcards-due count.
+- Not started: Phases 5-8 (see DEVELOPMENT_PROGRESS.md)
 - Jay's project folder on Windows: `D:\DE Hub` (project files live directly in it). Deploy flow: extract ZIP, then `git add .` / `git commit -m "..."` / `git push`.
 
 ### Question JSON schema (public/courses/<courseId>/questions/<moduleId>.json = array)
 `{ id ("dbx.m01.l01.q1"), lessonId, type: "mcq"|"scenario"|"sql"|"pyspark", concept, prompt, code?, options:[{id,text,why}], answer (option id), explanation }`. Single-answer only for now. Attempts stored in state.attempts `{t,day,courseId,qid,lessonId,selected,correct}` (cap 5000). Bookmark keys in state.bookmarks: 'q:<id>', 'f:<id>', 'l:<id>'. "Due" question = latest attempt wrong and made before today (IST). Weak topic = lesson with accuracy < 70%.
 Routes: /practice, /practice/<quick|incorrect|bookmarked|all>, /practice/lesson/<course>/<lesson>, /practice/module/<course>/<module>.
+
+### Flashcard + notes schema
+Flashcards: public/courses/<courseId>/flashcards/<moduleId>.json = array of `{ id ("dbx.m01.l01.f1"), lessonId, front, back }`. Schedule stored in state.cards[courseId][cardId] = `{box 0-6, due 'YYYY-MM-DD' (IST), history[{t,day,rating}] (cap 20)}`. Leitner: know = box+1, due in INTERVALS[box] = [1,2,4,7,15,30,60] days; revise = box-1, due tomorrow; dont = box 0, due today (re-queued at end of the same session). Daily queue = due cards (oldest first) + up to 10 new, max 20. Logic in src/logic/cards.js (pure, no imports). Routes: /cards, /cards/<daily|bookmarked>, /cards/lesson/<c>/<l>, /cards/module/<c>/<m>.
+Notes: state.notes = `[{id, courseId, lessonId?, title?, text, source: personal|quiz|flashcard|lesson, ref?, createdAt, updatedAt}]`; `ref` ('q:<id>', 'f:<id>', 'l:<id>') prevents saving the same item twice. Routes: /notes, /notes/new/<courseId>/<lessonId> (editor with lesson preselected).
 
 ### Lesson JSON schema (public/courses/<courseId>/lessons/<lessonId>.json)
 All fields optional except id: `id, domain, concept, why, simple, analogy, example{code,explanation}, howItWorks, connections (text), examNotes[], misconceptions[], takeaways[]`. Missing file = "not written yet" message. Questions/flashcards live in separate files (Phases 3-4). Cross-lesson links: relations.json `[{from,to,note}]` (shown on both lessons, with completion tick).
@@ -91,6 +97,8 @@ All fields optional except id: `id, domain, concept, why, simple, analogy, examp
 - src/screens/Learn.jsx: module/lesson list with progress ticks. src/screens/Lesson.jsx: lesson reader
 - store.js also exports setCurrent, setCompleted (logs to state.activity)
 - src/logic/practice.js: lastAttempts, dueQuestions, buildQueue, overall, weakTopics. src/screens/Practice.jsx (menu), src/screens/Session.jsx (question runner). store.js also exports recordAttempt, toggleBookmark. loader.js also loadCourseQuestions
+- src/logic/cards.js (Leitner scheduling, queue building), src/screens/Cards.jsx (menu), src/screens/CardSession.jsx (flip viewer), src/screens/Notes.jsx (notes + revision notes). store.js also exports recordCardReview, addNote, updateNote, deleteNote. loader.js also loadCourseCards
+- public/courses/databricks-de-associate/flashcards/m01.json (5 SAMPLE cards for dbx.m01.l01)
 - public/courses/databricks-de-associate/questions/m01.json (4 SAMPLE questions for dbx.m01.l01)
 - public/courses/relations.json; public/courses/databricks-de-associate/lessons/dbx.m01.l01.json (SAMPLE lesson)
 - src/components/BottomNav.jsx: 5-tab nav (Home, Learn, Practice, Cards, Notes)
@@ -105,5 +113,5 @@ All fields optional except id: `id, domain, concept, why, simple, analogy, examp
 - Dark mode follows the phone setting only (manual toggle later, Phase 5/8).
 
 ## 9. Next Steps
-1. Jay verifies Phase 3 (checklist in DEVELOPMENT_PROGRESS.md) and reports result/errors.
-2. Then **Phase 4 (Flashcards and notes):** flashcard JSON schema (flashcards/<moduleId>.json linked to lessonId), flashcard viewer (tap to flip, Know / Need Revision / Don't Know), Leitner scheduling (boxes 1,2,4,7,15,30 days) + daily queue + topic filter + bookmarks, Cards tab; notes (personal notes CRUD, search, by course/lesson, save-to-notes from lesson/quiz explanation/flashcard), built-in revision notes, Notes tab; Home flashcards-due count. Needs from Jay: nothing unless Phase 3 had errors.
+1. Jay verifies Phase 4 (checklist in DEVELOPMENT_PROGRESS.md) and reports result/errors.
+2. Then **Phase 5 (Daily learning features):** streak logic (state.streak exists but unused: derive from state.activity/attempts/card reviews; IST; one increment per day; current, longest, 7-day view, milestones, optional streak freeze), Home streak display wiring, daily recommendations (refresh on open/resume after 10:00 IST: next lesson, weak topics, due questions, due flashcards), Progress screen/dashboard (completed lessons, accuracy, weak topics, flashcard history, recent activity), backup/restore JSON export/import (can move here from Phase 8) and a manual dark-mode toggle. Needs from Jay: nothing unless Phase 4 had errors.

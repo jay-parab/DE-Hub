@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { applyRating } from '../logic/cards.js';
 
 // Single versioned localStorage key. All progress lives in one object so
 // backup/restore (later phase) is just exporting/importing this JSON.
@@ -13,6 +14,7 @@ function fresh() {
     bookmarks: [],
     activity: [], // recent learning activity (capped), also used for streaks in Phase 5
     attempts: [], // question attempts: { t, day, courseId, qid, lessonId, selected, correct }
+    cards: {}, // flashcard schedule: { [courseId]: { [cardId]: { box, due, history } } }
   };
 }
 
@@ -111,6 +113,49 @@ export function toggleBookmark(key) {
     const b = s.bookmarks || [];
     return { ...s, bookmarks: b.includes(key) ? b.filter((x) => x !== key) : [...b, key] };
   });
+}
+
+// ---- Flashcard actions ----
+export function recordCardReview(courseId, card, rating) {
+  update((s) => {
+    const t = new Date().toISOString();
+    const day = istDate();
+    const forCourse = { ...((s.cards || {})[courseId] || {}) };
+    forCourse[card.id] = applyRating(forCourse[card.id], rating, day);
+    const activity = [...(s.activity || []), { t, day, type: 'flashcard', courseId, id: card.id }].slice(-300);
+    return { ...s, activity, cards: { ...(s.cards || {}), [courseId]: forCourse } };
+  });
+}
+
+// ---- Notes actions ----
+// note: { courseId, lessonId?, title?, text, source, ref? }. A note with an existing `ref` is not added twice.
+const uid = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+export function addNote(note) {
+  let added = false;
+  update((s) => {
+    if (note.ref && (s.notes || []).some((n) => n.ref === note.ref)) return s;
+    const t = new Date().toISOString();
+    added = true;
+    return {
+      ...s,
+      notes: [{ id: uid(), createdAt: t, updatedAt: t, source: 'personal', ...note }, ...(s.notes || [])],
+    };
+  });
+  return added;
+}
+
+export function updateNote(id, patch) {
+  update((s) => ({
+    ...s,
+    notes: (s.notes || []).map((n) =>
+      n.id === id ? { ...n, ...patch, updatedAt: new Date().toISOString() } : n
+    ),
+  }));
+}
+
+export function deleteNote(id) {
+  update((s) => ({ ...s, notes: (s.notes || []).filter((n) => n.id !== id) }));
 }
 
 // ---- IST helpers (all date logic uses Asia/Kolkata) ----

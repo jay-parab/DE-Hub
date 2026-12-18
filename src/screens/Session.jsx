@@ -5,7 +5,7 @@ import {
   loadCourseQuestions,
   lessonList,
 } from '../content/loader.js';
-import { useStore, getState, recordAttempt, toggleBookmark } from '../storage/store.js';
+import { useStore, getState, recordAttempt, toggleBookmark, addNote } from '../storage/store.js';
 import { buildQueue } from '../logic/practice.js';
 import { navigate } from '../router.js';
 
@@ -116,6 +116,22 @@ export default function Session({ filter }) {
   const lesson = lessonList(course).find((l) => l.id === q.lessonId);
   const marked = (state.bookmarks || []).includes('q:' + q.id);
   const correct = checked && sel === q.answer;
+  const saved = (state.notes || []).some((n) => n.ref === 'q:' + q.id);
+  const saveNote = () =>
+    addNote({
+      ref: 'q:' + q.id,
+      courseId: course.id,
+      lessonId: q.lessonId,
+      source: 'quiz',
+      title: q.concept,
+      text:
+        q.prompt +
+        (q.code ? '\n\n' + q.code : '') +
+        '\n\nAnswer: ' +
+        (q.options.find((o) => o.id === q.answer)?.text || '') +
+        '\n\n' +
+        (q.explanation || ''),
+    });
 
   const check = () => {
     const ok = recordAttempt(course.id, q, sel);
@@ -191,6 +207,9 @@ export default function Session({ filter }) {
           )}
           <button className="btn accent" onClick={() => toggleBookmark('q:' + q.id)}>
             {marked ? '★ Bookmarked' : '☆ Bookmark question'}
+          </button>
+          <button className="btn accent" disabled={saved} onClick={saveNote}>
+            {saved ? '📝 Saved to notes' : '📝 Save explanation to notes'}
           </button>
           <button className="btn primary" onClick={next}>
             {i + 1 < queue.length ? 'Next question →' : 'Finish'}

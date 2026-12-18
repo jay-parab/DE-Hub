@@ -1,0 +1,32 @@
+[
+  {
+    "id": "dbx.m01.l01.f1",
+    "lessonId": "dbx.m01.l01",
+    "front": "What problem does the lakehouse architecture solve? (SAMPLE card)",
+    "back": "Running a separate data lake and data warehouse, with data copied between them and often inconsistent. A lakehouse keeps one copy that serves both workloads."
+  },
+  {
+    "id": "dbx.m01.l01.f2",
+    "lessonId": "dbx.m01.l01",
+    "front": "Lakehouse = ? (SAMPLE card)",
+    "back": "Low-cost open-format storage (like a lake) plus warehouse-style features: transactions, governance and fast SQL."
+  },
+  {
+    "id": "dbx.m01.l01.f3",
+    "lessonId": "dbx.m01.l01",
+    "front": "What does Delta Lake add to files in cloud storage? (SAMPLE card)",
+    "back": "A table format that tracks which files make up a table and records every change, giving transactions and versioning."
+  },
+  {
+    "id": "dbx.m01.l01.f4",
+    "lessonId": "dbx.m01.l01",
+    "front": "Which SQL clause limits the number of rows returned? (SAMPLE card)",
+    "back": "LIMIT n, for example: SELECT * FROM my_table LIMIT 10;"
+  },
+  {
+    "id": "dbx.m01.l01.f5",
+    "lessonId": "dbx.m01.l01",
+    "front": "True or false: a lakehouse removes the need for data quality checks. (SAMPLE card)",
+    "back": "False. Data still needs validation and modeling; the lakehouse just provides the reliable platform underneath."
+  }
+]
