@@ -1,0 +1,93 @@
+# PROJECT_MEMORY.md
+Last updated: Phase 1 delivered (2026-12-18)
+
+## 1. Project Identity
+- **Name:** Data Engineering Learning Hub
+- **Owner:** Jay (Windows 11 PC, Android phone, GitHub account, budget ₹0, TZ Asia/Kolkata)
+- **Purpose:** Mobile-first personal learning PWA. Cycle: LEARN → UNDERSTAND → PRACTICE → REMEMBER → REVISE. Not a mock-exam platform.
+- **First course:** Databricks Certified Data Engineer Associate (id: `databricks-de-associate`). Must be built from the CURRENT official exam guide (https://www.databricks.com/learn/certification/data-engineer-associate). Not yet verified; verify or ask Jay to upload the guide before authoring content (Phase 6).
+- **Future courses:** dbt, Airflow, Spark, PySpark, SQL, Data Modeling. Adding one = adding a folder of JSON, no app rebuild logic changes.
+- **Target platform:** Android Chrome, installed as PWA. Works offline. Laptop not needed to study.
+- **Study sessions:** 15–20 min normal, 5 min short.
+- **Dev environment:** Claude Chat FREE tier, no Claude Code. Sessions can be interrupted. Claude cannot run code, build, or deploy. Every phase = generated code only until Jay verifies.
+
+## 2. Key Constraints
+- ₹0: no paid hosting, APIs, DBs, backend, auth.
+- No Claude/OpenAI API in the app.
+- Daily streak is global across courses; progress is per course.
+- Streak counts only meaningful activity (answer question / review flashcard / complete lesson). Opening app does not count. IST dates. One increment per day.
+- Recommendations refresh on open/resume after 10:00 IST boundary (no server).
+- Never commit personal progress backups/notes to a public repo.
+- Rules: small phases, complete files only (with path), no regenerating finished files, no claiming unverified success, update the 3 memory docs at each checkpoint.
+
+## 3. Architecture (decided in Phase 0)
+- **Stack:** Vite + React (plain JavaScript) + CSS (custom properties, light/dark). No router library: tiny hash-based router (works on GitHub Pages without 404 hacks). No state library: React context + hooks.
+- **Dependencies (keep minimal):** react, react-dom, vite, @vitejs/plugin-react, vite-plugin-pwa.
+- **Storage:** localStorage behind one wrapper module (`src/storage/`), single versioned key `deh.v1`, namespaced by course id. Can swap to IndexedDB later without touching UI. Device-specific; app explains this and offers JSON backup/restore.
+- **Content:** static JSON in `public/courses/<courseId>/`, fetched at runtime and cached by service worker. App code never contains course content.
+- **Stable IDs:** `<course>.<module>.<lesson>` style, e.g. `dbx.m02.l03`; question `dbx.m02.l03.q1`; card `dbx.m02.l03.f1`. Never renumber once shipped (progress is keyed by ID).
+- **Cross-course links:** `public/courses/relations.json` list of `{from, to, note}` lesson-ID pairs (explicit, no graph engine).
+- **Spaced repetition:** simple Leitner boxes (1,2,4,7,15,30 days). Know → up a box; Need Revision → stay; Don't Know → box 1.
+- **Recommendations:** pure function of progress + content, run when app opens/resumes and the 10:00 IST boundary has passed.
+- **Deployment:** GitHub Pages via GitHub Actions workflow (builds in cloud; Jay only pushes code). Vite `base` set to repo name. PWA manifest + service worker via vite-plugin-pwa.
+- **Visual direction:** white cards, teal accent, rounded corners, bottom nav, dark mode, one-handed use.
+
+## 4. Folder Structure (target)
+```
+de-hub/
+  PROJECT_MEMORY.md  DEVELOPMENT_PROGRESS.md  RESUME_PROMPT.md   <- checkpoint docs (keep in repo root)
+  package.json  vite.config.js  index.html  .gitignore
+  .github/workflows/deploy.yml
+  public/
+    icons/ (pwa icons)
+    courses/
+      index.json                      <- list of courses
+      relations.json                  <- cross-lesson links
+      databricks-de-associate/
+        course.json                   <- modules + lesson order + exam domains
+        lessons/<lessonId>.json
+        questions/<moduleId>.json
+        flashcards/<moduleId>.json
+  src/
+    main.jsx  App.jsx  styles.css
+    router.js
+    storage/ (store.js, streak.js, srs.js, backup.js)
+    content/ (loader.js)
+    logic/ (recommend.js, progress.js)
+    components/ (BottomNav, Card, ...)
+    screens/ (Home, Learn, Lesson, Practice, Flashcards, Notes, Progress, Settings)
+```
+
+## 5. Current Implementation
+- Phase 0 complete. Phase 1 code DELIVERED (generated, not yet verified by Jay): config, app shell, hash router, bottom nav, storage wrapper, course loader, sample course JSON, Home dashboard (streak numbers read from store but streak logic not yet written; due counts hardcoded 0).
+- Not started: Phases 2-8 (see DEVELOPMENT_PROGRESS.md)
+- Jay's project folder on Windows: `D:\DE Hub` (project files live directly in it).
+
+## 6. Important Decisions
+1. Vite+React+JS, no TypeScript: lower overhead for Jay.
+2. Hash router, no library: avoids GitHub Pages deep-link 404 problem.
+3. localStorage first, wrapped: simplest; swappable.
+4. JSON content split per lesson/module: small files, new batches never touch app code, less to regenerate on free tier.
+5. GitHub Actions deploy: Jay does not need to run builds for deployment.
+6. Leitner SRS instead of SM-2: simpler, adequate.
+
+## 7. File Inventory
+- PROJECT_MEMORY.md, DEVELOPMENT_PROGRESS.md, RESUME_PROMPT.md: checkpoint docs
+- package.json (react 18, vite 5, plugin-react), vite.config.js (base './'), index.html, .gitignore
+- src/main.jsx: entry. src/App.jsx: route switch + placeholders for unbuilt screens. src/router.js: hash router (useRoute, navigate)
+- src/storage/store.js: localStorage key `deh.v1`, getState/update/useStore, courseProgress, istDate, istHour
+- src/content/loader.js: loadCourseIndex, loadCourse, lessonList (fetches public/courses JSON)
+- src/components/BottomNav.jsx: 5-tab nav (Home, Learn, Practice, Cards, Notes)
+- src/screens/Home.jsx: dashboard (greeting, streak, course progress, continue, recommended lesson, due counts, quick study)
+- src/styles.css: teal theme, light/dark via prefers-color-scheme
+- public/courses/index.json, public/courses/databricks-de-associate/course.json: PROVISIONAL sample structure (3 sample lessons; IDs not final)
+
+## 8. Known Issues
+- Official Databricks exam guide not yet verified (needed before Phase 6).
+- Claude cannot run/build/deploy; Phase 1 not yet verified by Jay (npm install / npm run dev).
+- Sample course IDs are provisional.
+- Dark mode follows the phone setting only (manual toggle later, Phase 5/8).
+
+## 9. Next Steps
+1. Jay verifies Phase 1 (`npm install`, `npm run dev`, Home loads, bottom nav switches tabs) and reports result/errors.
+2. Then **Phase 2 (Learning engine):** Learn screen (modules/lessons, jump to any lesson), lesson reader screen at `#/lesson/<id>` with lesson JSON schema, mark complete, current lesson, Continue Learning, related-lesson links. Needs from Jay: nothing unless Phase 1 had errors.

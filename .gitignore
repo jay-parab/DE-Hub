@@ -1,0 +1,8 @@
+node_modules
+dist
+*.log
+.DS_Store
+# Personal data: never commit these
+backups/
+*-backup.json
+*-notes.json

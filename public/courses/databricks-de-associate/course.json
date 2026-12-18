@@ -1,0 +1,23 @@
+{
+  "id": "databricks-de-associate",
+  "title": "Databricks Certified Data Engineer Associate",
+  "sample": true,
+  "note": "PROVISIONAL sample structure to test the app. Real modules, lessons and IDs are set in Phase 6 after the current official exam guide is verified. Do not rely on these IDs.",
+  "modules": [
+    {
+      "id": "m01",
+      "title": "Sample Module 1: Lakehouse Basics",
+      "lessons": [
+        { "id": "dbx.m01.l01", "title": "Sample: What is the Lakehouse?" },
+        { "id": "dbx.m01.l02", "title": "Sample: Delta Lake tables" }
+      ]
+    },
+    {
+      "id": "m02",
+      "title": "Sample Module 2: Data Processing",
+      "lessons": [
+        { "id": "dbx.m02.l01", "title": "Sample: Spark SQL transformations" }
+      ]
+    }
+  ]
+}

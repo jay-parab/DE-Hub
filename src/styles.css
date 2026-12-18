@@ -1,0 +1,105 @@
+:root {
+  --bg: #f3f6f7;
+  --card: #ffffff;
+  --text: #14232b;
+  --muted: #5d7079;
+  --accent: #0f9d9a;
+  --accent-soft: #d9f2f1;
+  --border: #e2e9ec;
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1517;
+    --card: #172125;
+    --text: #e8f1f3;
+    --muted: #93a7ae;
+    --accent: #2cc4c0;
+    --accent-soft: #123a3a;
+    --border: #243238;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+main { padding-bottom: 88px; }
+.screen { max-width: 640px; margin: 0 auto; padding: 16px; }
+
+.greeting { font-size: 1.5rem; margin: 8px 0 16px; }
+h2 { margin: 4px 0 12px; font-size: 1.15rem; }
+h3 { margin: 4px 0; font-size: 1.05rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.card.error { color: #c0392b; }
+
+.muted { color: var(--muted); font-size: 0.9rem; }
+.big { font-size: 1.8rem; font-weight: 700; }
+.row { display: flex; gap: 12px; }
+.row .stat { flex: 1; text-align: center; }
+
+.streak-card { display: flex; justify-content: space-between; align-items: center; }
+.streak-card .right { text-align: right; }
+
+.progress {
+  height: 8px;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.progress-bar { height: 100%; background: var(--accent); border-radius: 999px; }
+
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.accent { background: var(--accent-soft); color: var(--accent); }
+
+.bottom-nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0;
+  min-height: 56px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.nav-item.active { color: var(--accent); font-weight: 600; }
+.nav-icon { font-size: 1.3rem; }
+.nav-label { font-size: 0.72rem; }
