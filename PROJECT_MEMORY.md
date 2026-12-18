@@ -1,5 +1,5 @@
 # PROJECT_MEMORY.md
-Last updated: Phase 1 delivered (2026-12-18)
+Last updated: Phase 2 delivered (2026-12-18)
 
 ## 1. Project Identity
 - **Name:** Data Engineering Learning Hub
@@ -60,8 +60,13 @@ de-hub/
 
 ## 5. Current Implementation
 - Phase 0 complete. Phase 1 code DELIVERED (generated, not yet verified by Jay): config, app shell, hash router, bottom nav, storage wrapper, course loader, sample course JSON, Home dashboard (streak numbers read from store but streak logic not yet written; due counts hardcoded 0).
-- Not started: Phases 2-8 (see DEVELOPMENT_PROGRESS.md)
-- Jay's project folder on Windows: `D:\DE Hub` (project files live directly in it).
+- Phase 1 VERIFIED by Jay (works locally) and deployed to GitHub Pages (repo github.com/jay-parab/DE-Hub, auto-deploys on push to main via .github/workflows/deploy.yml; Jay opened it on phone).
+- Phase 2 code DELIVERED (not yet verified): Learn screen (modules, jump to any lesson), Lesson reader (`#/lesson/<courseId>/<lessonId>`), mark complete/undo, current lesson, Continue Learning, prev/next, related-lesson links from relations.json.
+- Not started: Phases 3-8 (see DEVELOPMENT_PROGRESS.md)
+- Jay's project folder on Windows: `D:\DE Hub` (project files live directly in it). Deploy flow: extract ZIP, then `git add .` / `git commit -m "..."` / `git push`.
+
+### Lesson JSON schema (public/courses/<courseId>/lessons/<lessonId>.json)
+All fields optional except id: `id, domain, concept, why, simple, analogy, example{code,explanation}, howItWorks, connections (text), examNotes[], misconceptions[], takeaways[]`. Missing file = "not written yet" message. Questions/flashcards live in separate files (Phases 3-4). Cross-lesson links: relations.json `[{from,to,note}]` (shown on both lessons, with completion tick).
 
 ## 6. Important Decisions
 1. Vite+React+JS, no TypeScript: lower overhead for Jay.
@@ -76,7 +81,10 @@ de-hub/
 - package.json (react 18, vite 5, plugin-react), vite.config.js (base './'), index.html, .gitignore
 - src/main.jsx: entry. src/App.jsx: route switch + placeholders for unbuilt screens. src/router.js: hash router (useRoute, navigate)
 - src/storage/store.js: localStorage key `deh.v1`, getState/update/useStore, courseProgress, istDate, istHour
-- src/content/loader.js: loadCourseIndex, loadCourse, lessonList (fetches public/courses JSON)
+- src/content/loader.js: loadCourseIndex, loadCourse, loadLesson, loadRelations, loadAllCourses, lessonList
+- src/screens/Learn.jsx: module/lesson list with progress ticks. src/screens/Lesson.jsx: lesson reader
+- store.js also exports setCurrent, setCompleted (logs to state.activity)
+- public/courses/relations.json; public/courses/databricks-de-associate/lessons/dbx.m01.l01.json (SAMPLE lesson)
 - src/components/BottomNav.jsx: 5-tab nav (Home, Learn, Practice, Cards, Notes)
 - src/screens/Home.jsx: dashboard (greeting, streak, course progress, continue, recommended lesson, due counts, quick study)
 - src/styles.css: teal theme, light/dark via prefers-color-scheme
@@ -89,5 +97,5 @@ de-hub/
 - Dark mode follows the phone setting only (manual toggle later, Phase 5/8).
 
 ## 9. Next Steps
-1. Jay verifies Phase 1 (`npm install`, `npm run dev`, Home loads, bottom nav switches tabs) and reports result/errors.
-2. Then **Phase 2 (Learning engine):** Learn screen (modules/lessons, jump to any lesson), lesson reader screen at `#/lesson/<id>` with lesson JSON schema, mark complete, current lesson, Continue Learning, related-lesson links. Needs from Jay: nothing unless Phase 1 had errors.
+1. Jay verifies Phase 2 (see checklist in DEVELOPMENT_PROGRESS.md) and reports result/errors.
+2. Then **Phase 3 (Practice engine):** question JSON schema (questions/<moduleId>.json, each linked to lesson id + concept), Practice screen, MCQ/scenario/SQL/PySpark rendering, answer evaluation with per-option explanations, attempt history in store, weak-topic tracking, filters (topic, incorrect, bookmarked), lesson page shows its 3-5 questions. Needs from Jay: nothing unless Phase 2 had errors.

@@ -1,0 +1,27 @@
+{
+  "id": "dbx.m01.l01",
+  "sample": true,
+  "domain": "SAMPLE (exam domain mapping set in Phase 6)",
+  "concept": "The lakehouse is a data architecture that keeps all your data in low-cost cloud storage using open file formats, and adds warehouse-style features on top: reliable transactions, governance and fast SQL.",
+  "why": "Teams used to run two systems: a data lake for cheap raw storage and a data warehouse for fast, trustworthy analytics. Copying data between them is slow, costly and creates inconsistent versions. A lakehouse removes the second copy.",
+  "simple": "One place holds all your data (raw files, tables, even images). A management layer on top makes it behave like a proper database, so analysts, engineers and data scientists all use the same data.",
+  "analogy": "Think of a lake as a warehouse full of loose boxes: cheap and huge, but hard to find anything. A warehouse is a tidy showroom: easy to browse, but small and expensive. A lakehouse is a big storage building that also has a proper catalogue and checkout rules, so you get both.",
+  "example": {
+    "code": "-- Run in a Databricks SQL editor or notebook\nSELECT *\nFROM samples.nyctaxi.trips\nLIMIT 10;",
+    "explanation": "This reads a table stored in cloud storage using normal SQL. You do not copy it into a separate warehouse first."
+  },
+  "howItWorks": "Data files sit in cloud object storage. A table format (Delta Lake) tracks which files make up each table and records every change, giving transactions and versioning. Engines such as Spark and SQL warehouses read and write those tables, and a governance layer controls who can access what.",
+  "connections": "This is the first lesson, so there are no earlier topics yet. Later lessons build on it, starting with Delta Lake tables.",
+  "examNotes": [
+    "SAMPLE CONTENT: used to test the lesson reader. Verified exam details are added in Phase 6.",
+    "Know the problem the lakehouse solves: separate lake and warehouse systems."
+  ],
+  "misconceptions": [
+    "A lakehouse is not just a data lake renamed: the transaction and governance layer is the key difference.",
+    "It does not remove the need for data modeling and quality checks."
+  ],
+  "takeaways": [
+    "Lakehouse = lake storage + warehouse reliability and performance.",
+    "One copy of data serves engineering, analytics and data science."
+  ]
+}

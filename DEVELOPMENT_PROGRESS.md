@@ -13,13 +13,15 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 - [x] Storage wrapper (localStorage, versioned)
 - [x] Course data structure + loader + sample course (provisional)
 - [x] Home dashboard (streak/due counts are placeholders until Phases 3-5)
-- [ ] Jay verification: npm install, npm run dev, Home renders, tabs switch
+- [x] Jay verification: works locally (2026-12-18)
+- [x] Deployed to GitHub Pages, opened on phone (Jay confirmed)
 
-## Phase 2: Learning engine
-- [ ] Module list / lesson navigation / jump to any lesson
-- [ ] Lesson reader
-- [ ] Lesson progress + Continue Learning
-- [ ] Related concept links
+## Phase 2: Learning engine (Delivered 2026-12-18; NOT yet tested by Jay)
+- [x] Module list / lesson navigation / jump to any lesson (Learn screen)
+- [x] Lesson reader (sample lesson dbx.m01.l01 only)
+- [x] Lesson progress + Continue Learning
+- [x] Related concept links (relations.json)
+- [ ] Jay verification: Learn tab lists lessons; open lesson 1; mark complete; Home % updates; lesson 2 shows link back to lesson 1 and "not written yet"; Continue Learning goes to lesson 2
 
 ## Phase 3: Practice engine
 - [ ] Question renderer (MCQ, scenario, SQL, PySpark)
@@ -55,4 +57,5 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 
 ## Development history
 - 2026-11-24: Phase 0 delivered.
-- 2026-12-18: Phase 1 delivered as ZIP (code generated, JSON validated by Claude; build not run).
+- 2026-12-18: Phase 1 delivered as ZIP (code generated, JSON validated by Claude; build not run). Jay verified locally, deployed to GitHub Pages.
+- 2026-12-18: Phase 2 delivered as patch ZIP.

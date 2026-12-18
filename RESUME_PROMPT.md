@@ -6,9 +6,9 @@ I'm Jay. We are BUILDING my "Data Engineering Learning Hub": a free, mobile-firs
 
 DO NOT restart the project or redesign the architecture. First read the attached PROJECT_MEMORY.md, DEVELOPMENT_PROGRESS.md and RESUME_PROMPT.md. Treat them as the source of truth.
 
-Current state: Phase 0 complete. Phase 1 (foundation: shell, router, nav, storage, course loader, Home) code delivered; my verification result is: [Jay: write "works" or paste the error here].
-Remaining: Phases 2-8 as listed in DEVELOPMENT_PROGRESS.md.
-Next task: Phase 2 (learning engine): Learn screen, lesson reader, lesson progress, Continue Learning, related links.
+Current state: Phases 0-1 complete and verified; app is deployed on GitHub Pages (repo jay-parab/DE-Hub). Phase 2 (Learn screen, lesson reader, progress, Continue Learning, related links) code delivered; my verification result is: [Jay: write "works" or paste the error here].
+Remaining: Phases 3-8 as listed in DEVELOPMENT_PROGRESS.md.
+Next task: Phase 3 (practice engine): question schema, Practice screen, answer evaluation + explanations, attempt history, weak topics.
 Files you need from me: ask me for src/App.jsx, src/storage/store.js and src/content/loader.js (or my latest ZIP) before changing them. Never guess their contents. My project folder is D:\DE Hub.
 
 Rules: small file batches; complete files with full paths; don't regenerate finished files; keep responses short; at the end of every phase give updated PROJECT_MEMORY.md, DEVELOPMENT_PROGRESS.md, RESUME_PROMPT.md and tell me where to save them. If I say "Prepare checkpoint", stop and give those 3 docs. If I say "Continue from checkpoint", read them and continue from Next Steps.

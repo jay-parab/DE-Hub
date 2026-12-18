@@ -6,12 +6,20 @@ async function getJson(path) {
   if (cache[path]) return cache[path];
   const res = await fetch(base + path);
   if (!res.ok) throw new Error(`Could not load ${path} (${res.status})`);
-  cache[path] = await res.json();
+  cache[path] = await res.json(); // throws if the server returned HTML instead of JSON
   return cache[path];
 }
 
 export const loadCourseIndex = () => getJson('courses/index.json');
 export const loadCourse = (id) => getJson(`courses/${id}/course.json`);
+export const loadLesson = (courseId, lessonId) =>
+  getJson(`courses/${courseId}/lessons/${lessonId}.json`);
+export const loadRelations = () => getJson('courses/relations.json');
+
+export async function loadAllCourses() {
+  const idx = await loadCourseIndex();
+  return Promise.all(idx.courses.map((c) => loadCourse(c.id)));
+}
 
 // Flat, ordered list of lessons with their module info.
 export const lessonList = (course) =>

@@ -11,6 +11,7 @@ function fresh() {
     courses: {}, // { [courseId]: { completed: {lessonId: isoTime}, current: lessonId|null } }
     notes: [],
     bookmarks: [],
+    activity: [], // recent learning activity (capped), also used for streaks in Phase 5
   };
 }
 
@@ -52,6 +53,39 @@ export const useStore = () => useSyncExternalStore(subscribe, getState);
 
 export const courseProgress = (s, courseId) =>
   s.courses[courseId] || { completed: {}, current: null };
+
+// ---- Lesson progress actions ----
+export function setCurrent(courseId, lessonId) {
+  update((s) => {
+    const p = courseProgress(s, courseId);
+    if (p.current === lessonId) return s;
+    return { ...s, courses: { ...s.courses, [courseId]: { ...p, current: lessonId } } };
+  });
+}
+
+export function setCompleted(courseId, lessonId, done) {
+  update((s) => {
+    const p = courseProgress(s, courseId);
+    const completed = { ...p.completed };
+    let activity = s.activity || [];
+    if (done) {
+      if (completed[lessonId]) return s;
+      const t = new Date().toISOString();
+      completed[lessonId] = t;
+      activity = [
+        ...activity,
+        { t, day: istDate(), type: 'lesson', courseId, id: lessonId },
+      ].slice(-300);
+    } else {
+      delete completed[lessonId];
+    }
+    return {
+      ...s,
+      activity,
+      courses: { ...s.courses, [courseId]: { ...p, completed } },
+    };
+  });
+}
 
 // ---- IST helpers (all date logic uses Asia/Kolkata) ----
 export const istDate = (d = new Date()) =>

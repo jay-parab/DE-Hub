@@ -1,0 +1,7 @@
+[
+  {
+    "from": "dbx.m01.l02",
+    "to": "dbx.m01.l01",
+    "note": "Delta Lake is the storage layer that makes the lakehouse idea work"
+  }
+]

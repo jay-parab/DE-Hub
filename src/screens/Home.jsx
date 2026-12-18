@@ -25,7 +25,8 @@ export default function Home() {
   const prog = course ? courseProgress(state, course.id) : null;
   const done = prog ? lessons.filter((l) => prog.completed[l.id]).length : 0;
   const pct = lessons.length ? Math.round((done / lessons.length) * 100) : 0;
-  const next = lessons.find((l) => !prog?.completed[l.id]);
+  const cur = lessons.find((l) => l.id === prog?.current && !prog.completed[l.id]);
+  const next = cur || lessons.find((l) => !prog?.completed[l.id]);
 
   return (
     <div className="screen">
@@ -55,7 +56,7 @@ export default function Home() {
             {done}/{lessons.length} lessons · {pct}% complete
           </div>
           {next && (
-            <button className="btn primary" onClick={() => navigate('/lesson/' + next.id)}>
+            <button className="btn primary" onClick={() => navigate('/lesson/' + course.id + '/' + next.id)}>
               Continue Learning
             </button>
           )}
