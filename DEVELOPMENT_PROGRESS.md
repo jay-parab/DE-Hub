@@ -40,16 +40,30 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 - [ ] Jay verification: Cards tab shows 5 new cards; Daily revision runs; flip a card, rate it (Don't Know repeats it at the end); Home Flashcards due updates; Notes: add, edit, search, delete a note; lesson 1: Bookmark, Add note, Save takeaways; quiz Save explanation; Notes shows bookmarked lesson and saved items; Revision notes tab lists lesson 1 takeaways
 - (Known limit: no per-course filter in Notes yet since only one course exists.)
 
-## Phase 5: Daily features
-- [ ] Streak (current/longest/7-day view/milestones/freeze, IST)
-- [ ] Daily recommendations (10 AM IST boundary)
-- [ ] Progress dashboard
-- [ ] Backup / restore JSON
+## Phase 5: Daily features (Delivered 2026-12-19; NOT yet tested by Jay; streak logic unit-tested in Node)
+- [x] Streak (current/longest/7-day view/milestones/freeze, IST)
+- [x] Daily recommendations (10 AM IST boundary)
+- [x] Progress dashboard (new Progress tab)
+- [x] Backup / restore JSON (+ notes export/import, reset) in Settings
+- [x] Theme toggle Auto/Light/Dark
+- [ ] Jay verification: Home shows streak card with 7-day strip and today ticked (you have activity from testing); Progress tab shows milestones, module bars, accuracy, recent activity; Home "Today's recommended study" shows lesson + due items; Progress > Settings: switch theme; Export full backup downloads a .json; Reset all data then Import that file restores everything; Export notes only works
+- (Freeze behaviour can only be fully seen after missing days; it needs a 7-day streak to earn the first freeze.)
 
-## Phase 6: Course content (Databricks)
-- [ ] Verify current official exam guide
-- [ ] Curriculum outline + content inventory
-- [ ] Lesson batches (record coverage % here)
+## Phase 6: Course content (Databricks) (in progress; coverage 2/34 lessons, 2/33 objectives)
+- [x] Verify current official exam guide (Aug 2026 version; 7 sections, 33 objectives)
+- [x] Curriculum outline (34 lessons, all 33 objectives mapped) + CONTENT_INVENTORY.md
+- [x] Content validator (npm run validate)
+- [x] App support for planned/"coming soon" lessons (ready flag)
+- [x] Batch 1: m01.l01, m01.l02 (Delivered; NOT yet verified by Jay)
+- [ ] Jay verification of Batch 1: Settings > Reset all data; Learn shows 7 modules, 34 lessons (2 playable, rest "coming soon"); open both lessons; practice 10 questions; flip 11 cards; `npm run validate` prints "Content check passed"
+- [ ] Batch 2: m02.l01-l04
+- [ ] Batch 3: m02.l05-l08
+- [ ] Batch 4: m03.l01-l04
+- [ ] Batch 5: m03.l05-l07
+- [ ] Batch 6: m04.l01-l04
+- [ ] Batch 7: m05.l01-l04
+- [ ] Batch 8: m06.l01-l05
+- [ ] Batch 9: m07.l01-l04
 
 ## Phase 7: PWA and deployment
 - [ ] Manifest + icons + service worker
@@ -65,4 +79,6 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 - 2026-12-18: Phase 1 delivered as ZIP (code generated, JSON validated by Claude; build not run). Jay verified locally, deployed to GitHub Pages.
 - 2026-12-18: Phase 2 delivered as patch ZIP; Jay verified.
 - 2026-12-18: Phase 3 delivered as patch ZIP; Jay verified.
-- 2026-12-18: Phase 4 delivered as patch ZIP.
+- 2026-12-18: Phase 4 delivered as patch ZIP; Jay verified.
+- 2026-12-19: Phase 5 delivered as patch ZIP; Jay verified.
+- 2026-12-19: Phase 6 Batch 1 delivered (real curriculum + 2 lessons + validator).

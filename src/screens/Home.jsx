@@ -7,6 +7,8 @@ import {
   lessonList,
 } from '../content/loader.js';
 import { cardCounts } from '../logic/cards.js';
+import { ensureReco } from '../logic/recommend.js';
+import StreakCard from '../components/StreakCard.jsx';
 import { dueQuestions } from '../logic/practice.js';
 import { useStore, courseProgress, istHour, istDate } from '../storage/store.js';
 import { navigate } from '../router.js';
@@ -38,27 +40,35 @@ export default function Home() {
       .catch((e) => setError(e.message));
   }, []);
 
-  const lessons = course ? lessonList(course) : [];
+  const lessons = course ? lessonList(course).filter((l) => l.ready !== false) : [];
   const prog = course ? courseProgress(state, course.id) : null;
   const done = prog ? lessons.filter((l) => prog.completed[l.id]).length : 0;
   const pct = lessons.length ? Math.round((done / lessons.length) * 100) : 0;
   const cur = lessons.find((l) => l.id === prog?.current && !prog.completed[l.id]);
   const next = cur || lessons.find((l) => !prog?.completed[l.id]);
 
+  // Daily recommendation: refreshed when the app is opened/resumed after the 10:00 IST boundary.
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const on = () => setTick((t) => t + 1);
+    document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, []);
+  useEffect(() => {
+    if (course && prog)
+      ensureReco(state, { course, lessons, progress: prog, attempts: state.attempts });
+  }, [course, tick]);
+  const reco = state.reco && course && state.reco.courseId === course.id ? state.reco : null;
+  const recLesson = lessons.find((l) => l.id === reco?.lessonId && !prog?.completed[l.id]) || next;
+  const weakLessons = (reco?.weak || []).map((id) => lessons.find((l) => l.id === id)).filter(Boolean);
+  const dueQ = course ? dueQuestions(questions, state.attempts, course.id).length : 0;
+  const dueC = course ? cardCounts(cards, state.cards?.[course.id], istDate()).dueToday : 0;
+
   return (
     <div className="screen">
       <h1 className="greeting">{greeting()}</h1>
 
-      <div className="card streak-card">
-        <div>
-          <div className="big">🔥 {state.streak.current}</div>
-          <div className="muted">day streak</div>
-        </div>
-        <div className="right">
-          <div className="big">{state.streak.longest}</div>
-          <div className="muted">longest</div>
-        </div>
-      </div>
+      <StreakCard streak={state.streak} />
 
       {error && <div className="card error">Could not load course: {error}</div>}
 
@@ -80,11 +90,41 @@ export default function Home() {
         </div>
       )}
 
-      {next && (
+      {course && (recLesson || dueQ > 0 || dueC > 0 || weakLessons.length > 0) && (
         <div className="card">
-          <div className="muted">Today's recommended lesson</div>
-          <h3>{next.title}</h3>
-          <div className="muted">{next.moduleTitle}</div>
+          <div className="muted">Today's recommended study</div>
+          {recLesson && (
+            <button
+              className="lesson-row"
+              style={{ borderTop: 0 }}
+              onClick={() => navigate(`/lesson/${course.id}/${recLesson.id}`)}
+            >
+              <span className="mark">📘</span>
+              <span>{recLesson.title}</span>
+            </button>
+          )}
+          {dueQ > 0 && (
+            <button className="lesson-row" onClick={() => navigate('/practice/quick')}>
+              <span className="mark">✍️</span>
+              <span>{dueQ} question{dueQ === 1 ? '' : 's'} due for revision</span>
+            </button>
+          )}
+          {dueC > 0 && (
+            <button className="lesson-row" onClick={() => navigate('/cards/daily')}>
+              <span className="mark">🃏</span>
+              <span>{dueC} flashcard{dueC === 1 ? '' : 's'} to review</span>
+            </button>
+          )}
+          {weakLessons.map((l) => (
+            <button
+              key={l.id}
+              className="lesson-row"
+              onClick={() => navigate(`/practice/lesson/${course.id}/${l.id}`)}
+            >
+              <span className="mark">⚠️</span>
+              <span>Weak topic: {l.title}</span>
+            </button>
+          ))}
         </div>
       )}
 

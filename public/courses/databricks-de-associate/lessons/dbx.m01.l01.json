@@ -1,27 +1,31 @@
 {
   "id": "dbx.m01.l01",
-  "sample": true,
-  "domain": "SAMPLE (exam domain mapping set in Phase 6)",
-  "concept": "The lakehouse is a data architecture that keeps all your data in low-cost cloud storage using open file formats, and adds warehouse-style features on top: reliable transactions, governance and fast SQL.",
-  "why": "Teams used to run two systems: a data lake for cheap raw storage and a data warehouse for fast, trustworthy analytics. Copying data between them is slow, costly and creates inconsistent versions. A lakehouse removes the second copy.",
-  "simple": "One place holds all your data (raw files, tables, even images). A management layer on top makes it behave like a proper database, so analysts, engineers and data scientists all use the same data.",
-  "analogy": "Think of a lake as a warehouse full of loose boxes: cheap and huge, but hard to find anything. A warehouse is a tidy showroom: easy to browse, but small and expensive. A lakehouse is a big storage building that also has a proper catalogue and checkout rules, so you get both.",
+  "domain": "Databricks Intelligence Platform (6%) · Objective 1.1",
+  "concept": "The Databricks Data Intelligence Platform is a cloud platform for data engineering, analytics and AI. Three building blocks matter for the exam: the platform architecture (a control plane plus a compute plane), Delta Lake (the table storage layer) and Unity Catalog (the governance layer).",
+  "why": "Without a shared platform, teams stitch together separate tools for storage, processing and security. That creates extra copies of data and gaps in access control. Delta Lake makes files in cloud storage behave like reliable tables, and Unity Catalog gives one place to decide who can see what.",
+  "simple": "Your data stays in your own cloud storage. Databricks provides the workspace and services (the control plane) and the machines that run your code (the compute plane). Delta Lake organises the data into dependable tables. Unity Catalog names, secures and tracks those tables.",
+  "analogy": "Picture a restaurant. The back office (control plane) takes orders, schedules staff and keeps the recipes. The kitchen (compute plane) does the cooking. The pantry is your cloud storage, where the ingredients (data) live. Delta Lake is the labelled, inventory-tracked shelving in the pantry. Unity Catalog is the keycard system and logbook that decides who may open which shelf and records who took what.",
   "example": {
-    "code": "-- Run in a Databricks SQL editor or notebook\nSELECT *\nFROM samples.nyctaxi.trips\nLIMIT 10;",
-    "explanation": "This reads a table stored in cloud storage using normal SQL. You do not copy it into a separate warehouse first."
+    "code": "-- Three-level name: catalog.schema.table\nSELECT * FROM main.sales.orders LIMIT 5;\n\n-- Delta Lake keeps a transaction log you can inspect\nDESCRIBE HISTORY main.sales.orders;\n\n-- Time travel: read an earlier version of the table\nSELECT * FROM main.sales.orders VERSION AS OF 3;",
+    "explanation": "The first query uses Unity Catalog's catalog.schema.table naming. DESCRIBE HISTORY shows the Delta transaction log, listing each change to the table. VERSION AS OF reads the table as it was at an earlier version."
   },
-  "howItWorks": "Data files sit in cloud object storage. A table format (Delta Lake) tracks which files make up each table and records every change, giving transactions and versioning. Engines such as Spark and SQL warehouses read and write those tables, and a governance layer controls who can access what.",
-  "connections": "This is the first lesson, so there are no earlier topics yet. Later lessons build on it, starting with Delta Lake tables.",
+  "howItWorks": "1) Control plane: Databricks-managed services such as the web application, notebooks, job scheduling and cluster management. 2) Compute plane: where data is processed. Classic compute runs in your own cloud account; serverless compute runs in a Databricks-managed account. 3) Storage: your data stays in your cloud object storage. 4) Delta Lake: a Delta table is Parquet data files plus a transaction log (the _delta_log folder) that records every change, which gives ACID transactions, schema enforcement and time travel. 5) Unity Catalog: a metastore at the account level organises objects as catalog > schema > table (or view, volume, function, model) and enforces permissions, auditing and lineage across workspaces.",
+  "connections": "This is the opening lesson, so it connects forward. The compute choices in the next lesson run on the compute plane described here. Later modules rely on Delta tables for ingestion and transformation, and on Unity Catalog for governance (Module 7).",
   "examNotes": [
-    "SAMPLE CONTENT: used to test the lesson reader. Verified exam details are added in Phase 6.",
-    "Know the problem the lakehouse solves: separate lake and warehouse systems."
+    "Objective 1.1: explain the platform's core parts: architecture, Delta Lake and Unity Catalog.",
+    "Control plane = Databricks-managed services (UI, jobs, cluster manager). Compute plane = where your data is processed. Your data stays in your own cloud storage.",
+    "Delta Lake = open table format with ACID transactions, schema enforcement and time travel, built from Parquet files plus a transaction log.",
+    "Unity Catalog = centralized governance: access control, auditing, lineage and discovery. Three-level namespace: catalog.schema.table.",
+    "Delta is the default table format on Databricks."
   ],
   "misconceptions": [
-    "A lakehouse is not just a data lake renamed: the transaction and governance layer is the key difference.",
-    "It does not remove the need for data modeling and quality checks."
+    "Unity Catalog does not store your data. It governs and organises it; the data stays in cloud storage.",
+    "Delta Lake is not a separate database or storage system. It is a table format and transaction log layered on files in cloud storage.",
+    "The control plane is not where your data is processed. Compute does that."
   ],
   "takeaways": [
-    "Lakehouse = lake storage + warehouse reliability and performance.",
-    "One copy of data serves engineering, analytics and data science."
+    "Two planes: control plane (Databricks-managed services) and compute plane (where processing runs).",
+    "Delta Lake = Parquet files + transaction log, giving ACID, schema enforcement and time travel.",
+    "Unity Catalog = one governance layer with a catalog.schema.table namespace."
   ]
 }

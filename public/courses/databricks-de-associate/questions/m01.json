@@ -3,125 +3,151 @@
     "id": "dbx.m01.l01.q1",
     "lessonId": "dbx.m01.l01",
     "type": "mcq",
-    "concept": "Lakehouse architecture (SAMPLE question)",
-    "prompt": "Which problem does the lakehouse architecture mainly address?",
+    "concept": "Control plane vs compute plane",
+    "prompt": "Which of the following is part of the Databricks control plane?",
     "options": [
-      {
-        "id": "a",
-        "text": "Running separate data lake and data warehouse systems and copying data between them",
-        "why": "Correct. Keeping one copy of data that serves both workloads is the core idea."
-      },
-      {
-        "id": "b",
-        "text": "A shortage of cloud storage options",
-        "why": "Incorrect. Storage availability is not the problem the lakehouse solves."
-      },
-      {
-        "id": "c",
-        "text": "The inability to run SQL on any kind of data",
-        "why": "Incorrect. SQL engines already existed; the issue was duplicated, inconsistent systems."
-      },
-      {
-        "id": "d",
-        "text": "The need for a separate BI tool",
-        "why": "Incorrect. BI tools still connect to a lakehouse; it does not replace them."
-      }
+      { "id": "a", "text": "The web application and job scheduling service", "why": "Correct. These Databricks-managed services (UI, notebooks, jobs, cluster management) make up the control plane." },
+      { "id": "b", "text": "Spark clusters that process your data", "why": "Incorrect. Compute resources that process data belong to the compute plane." },
+      { "id": "c", "text": "The cloud object storage that holds your table data", "why": "Incorrect. Your data stays in your own cloud storage, outside the control plane." },
+      { "id": "d", "text": "The virtual machines used by classic compute", "why": "Incorrect. Classic compute VMs run in the compute plane, in your cloud account." }
     ],
     "answer": "a",
-    "explanation": "Before the lakehouse, teams ran a lake for cheap raw storage and a warehouse for reliable analytics, copying data between them. The lakehouse merges these into one system."
+    "explanation": "The control plane is the set of Databricks-managed services (web app, notebooks, jobs, cluster manager). Data is processed in the compute plane and stored in your cloud storage."
   },
   {
     "id": "dbx.m01.l01.q2",
     "lessonId": "dbx.m01.l01",
     "type": "scenario",
-    "concept": "Single copy of data (SAMPLE question)",
-    "prompt": "A company keeps raw files in a data lake and copies cleaned data into a warehouse every night. Analysts complain that reports sometimes disagree with the raw data. Which lakehouse benefit best addresses this?",
+    "concept": "Delta Lake capabilities",
+    "prompt": "A team stores data as files in cloud storage. They want ACID transactions and the ability to query an earlier version of a table. Which technology provides this?",
     "options": [
-      {
-        "id": "a",
-        "text": "Moving all reporting into spreadsheets",
-        "why": "Incorrect. This adds more copies and makes inconsistency worse."
-      },
-      {
-        "id": "b",
-        "text": "One copy of the data with transactional reliability serving both workloads",
-        "why": "Correct. A single reliable copy removes the nightly duplication that causes the mismatch."
-      },
-      {
-        "id": "c",
-        "text": "Deleting the raw files after each load",
-        "why": "Incorrect. This loses data and does not fix the duplication."
-      },
-      {
-        "id": "d",
-        "text": "Running the nightly copy twice a day",
-        "why": "Incorrect. More frequent copying still leaves two versions that can drift apart."
-      }
+      { "id": "a", "text": "Auto Loader", "why": "Incorrect. Auto Loader incrementally ingests new files; it is not a table storage layer." },
+      { "id": "b", "text": "Unity Catalog", "why": "Incorrect. Unity Catalog governs and organises data. ACID and time travel come from the table format." },
+      { "id": "c", "text": "Delta Lake", "why": "Correct. Delta Lake adds a transaction log to Parquet files, giving ACID transactions, schema enforcement and time travel." },
+      { "id": "d", "text": "JDBC", "why": "Incorrect. JDBC is a connectivity standard for clients, not a storage layer." }
     ],
-    "answer": "b",
-    "explanation": "The disagreement comes from maintaining two copies. A lakehouse keeps one governed, transactional copy that both engineering and analytics use."
+    "answer": "c",
+    "explanation": "Delta Lake is the table format that provides ACID transactions and time travel on top of files in cloud storage."
   },
   {
     "id": "dbx.m01.l01.q3",
     "lessonId": "dbx.m01.l01",
     "type": "sql",
-    "concept": "Querying lakehouse tables with SQL (SAMPLE question)",
-    "prompt": "What does this query do?",
-    "code": "SELECT *\nFROM samples.nyctaxi.trips\nLIMIT 10;",
+    "concept": "Unity Catalog three-level namespace",
+    "prompt": "What does each part of the name in this query represent?",
+    "code": "SELECT * FROM main.sales.orders;",
     "options": [
-      {
-        "id": "a",
-        "text": "Reads 10 rows from the table directly using SQL",
-        "why": "Correct. LIMIT 10 returns at most 10 rows, read straight from the table."
-      },
-      {
-        "id": "b",
-        "text": "Copies the table into a separate warehouse",
-        "why": "Incorrect. A SELECT only reads data; it does not copy it anywhere."
-      },
-      {
-        "id": "c",
-        "text": "Deletes all rows except 10",
-        "why": "Incorrect. SELECT never modifies data. Deleting needs a DELETE statement."
-      },
-      {
-        "id": "d",
-        "text": "Creates a new table containing 10 rows",
-        "why": "Incorrect. Creating a table needs CREATE TABLE ... AS SELECT."
-      }
+      { "id": "a", "text": "catalog.schema.table", "why": "Correct. Unity Catalog uses a three-level namespace: catalog, then schema, then table." },
+      { "id": "b", "text": "workspace.catalog.table", "why": "Incorrect. The workspace is not part of the table name." },
+      { "id": "c", "text": "schema.table.column", "why": "Incorrect. Columns are not part of the object namespace in a FROM clause." },
+      { "id": "d", "text": "metastore.catalog.schema", "why": "Incorrect. The metastore sits above catalogs, and this name ends at a table." }
     ],
     "answer": "a",
-    "explanation": "SELECT with LIMIT is a read-only query that returns a small sample, with no need to move data into another system first."
+    "explanation": "In Unity Catalog, objects are addressed as catalog.schema.table. Here main is the catalog, sales the schema and orders the table."
   },
   {
     "id": "dbx.m01.l01.q4",
     "lessonId": "dbx.m01.l01",
     "type": "mcq",
-    "concept": "What makes a lakehouse (SAMPLE question)",
-    "prompt": "Which statement about the lakehouse is TRUE?",
+    "concept": "Purpose of Unity Catalog",
+    "prompt": "What is the main purpose of Unity Catalog?",
     "options": [
-      {
-        "id": "a",
-        "text": "It is simply a data lake with a new name and no new capabilities",
-        "why": "Incorrect. The added transaction and governance layer is what makes it different."
-      },
-      {
-        "id": "b",
-        "text": "It adds transaction and governance features on top of open-format files in low-cost storage",
-        "why": "Correct. That combination gives lake-style cost and flexibility with warehouse-style reliability."
-      },
-      {
-        "id": "c",
-        "text": "It removes the need for data quality checks",
-        "why": "Incorrect. Data still needs validation and modeling."
-      },
-      {
-        "id": "d",
-        "text": "It only supports structured tabular data",
-        "why": "Incorrect. It can also hold semi-structured and unstructured data."
-      }
+      { "id": "a", "text": "Run Spark jobs faster", "why": "Incorrect. Performance comes from compute and engines such as Photon, not from the governance layer." },
+      { "id": "b", "text": "Provide centralized governance: access control, auditing, lineage and discovery for data and AI assets", "why": "Correct. This is the role of Unity Catalog." },
+      { "id": "c", "text": "Store table data in a proprietary file format", "why": "Incorrect. Data stays in open formats in your cloud storage; Unity Catalog does not store it." },
+      { "id": "d", "text": "Schedule and run notebooks automatically", "why": "Incorrect. Scheduling is done by Lakeflow Jobs." }
     ],
     "answer": "b",
-    "explanation": "A lakehouse keeps data in open formats on cheap storage and layers reliability, governance and performance on top."
+    "explanation": "Unity Catalog is the unified governance layer: it controls access, records audits and lineage, and helps users discover data and AI assets."
+  },
+  {
+    "id": "dbx.m01.l01.q5",
+    "lessonId": "dbx.m01.l01",
+    "type": "mcq",
+    "concept": "Structure of a Delta table",
+    "prompt": "What does a Delta table consist of in cloud storage?",
+    "options": [
+      { "id": "a", "text": "CSV files and a Hive metastore", "why": "Incorrect. Delta uses Parquet data files, not CSV, and its own transaction log." },
+      { "id": "b", "text": "Parquet data files plus a transaction log", "why": "Correct. The _delta_log transaction log records every change to the table." },
+      { "id": "c", "text": "JSON files only", "why": "Incorrect. The data files are Parquet; the log uses JSON commits and Parquet checkpoints." },
+      { "id": "d", "text": "A proprietary binary database file", "why": "Incorrect. Delta is an open format built on Parquet." }
+    ],
+    "answer": "b",
+    "explanation": "A Delta table is Parquet data files plus the _delta_log transaction log, which enables ACID transactions, schema enforcement and time travel."
+  },
+  {
+    "id": "dbx.m01.l02.q1",
+    "lessonId": "dbx.m01.l02",
+    "type": "scenario",
+    "concept": "Job compute for production",
+    "prompt": "A scheduled ETL job runs for 40 minutes every night and must be run as cheaply as possible. Which compute choice fits best?",
+    "options": [
+      { "id": "a", "text": "Job compute that is created for the run and terminated afterwards", "why": "Correct. Job compute exists only for the run and costs less per hour than all-purpose compute." },
+      { "id": "b", "text": "An all-purpose cluster kept running all day", "why": "Incorrect. You would pay for hours of idle time at a higher rate." },
+      { "id": "c", "text": "A SQL warehouse", "why": "Incorrect. SQL warehouses target SQL and BI queries, not general ETL notebooks." },
+      { "id": "d", "text": "A single large all-purpose cluster shared by the whole team", "why": "Incorrect. It is more expensive and the job competes with interactive users." }
+    ],
+    "answer": "a",
+    "explanation": "Automated production workloads should run on job compute, which is created for the run, ends when it finishes and has a lower rate than all-purpose compute."
+  },
+  {
+    "id": "dbx.m01.l02.q2",
+    "lessonId": "dbx.m01.l02",
+    "type": "mcq",
+    "concept": "SQL warehouses",
+    "prompt": "Which compute resource is designed for SQL queries from dashboards and BI tools?",
+    "options": [
+      { "id": "a", "text": "A SQL warehouse", "why": "Correct. SQL warehouses are optimised for SQL and BI workloads." },
+      { "id": "b", "text": "A single-node machine learning cluster", "why": "Incorrect. That is intended for ML development, not BI query serving." },
+      { "id": "c", "text": "A job cluster", "why": "Incorrect. Job compute runs automated jobs and ends when they finish." },
+      { "id": "d", "text": "An instance pool", "why": "Incorrect. Pools hold idle VMs to speed up cluster startup; they do not run queries." }
+    ],
+    "answer": "a",
+    "explanation": "SQL warehouses (classic, pro or serverless) are built for SQL analytics and BI tools such as dashboards."
+  },
+  {
+    "id": "dbx.m01.l02.q3",
+    "lessonId": "dbx.m01.l02",
+    "type": "scenario",
+    "concept": "Serverless compute",
+    "prompt": "A data engineer is frustrated by waiting minutes for cluster startup and does not want to tune cluster settings for a notebook workload. Which option best fits?",
+    "options": [
+      { "id": "a", "text": "Add more workers to a classic cluster", "why": "Incorrect. This still needs configuration and does not remove startup wait." },
+      { "id": "b", "text": "Increase the auto-termination timeout", "why": "Incorrect. This keeps the cluster up longer and costs more; it does not remove management work." },
+      { "id": "c", "text": "Use serverless compute", "why": "Correct. Serverless starts in seconds, scales automatically and needs no cluster configuration." },
+      { "id": "d", "text": "Use a larger driver node type", "why": "Incorrect. This is manual tuning and does not address startup time." }
+    ],
+    "answer": "c",
+    "explanation": "Serverless compute is managed by Databricks, starts quickly and scales automatically, so there is no cluster to configure."
+  },
+  {
+    "id": "dbx.m01.l02.q4",
+    "lessonId": "dbx.m01.l02",
+    "type": "mcq",
+    "concept": "Compute cost model",
+    "prompt": "Which statement about the cost of classic Databricks compute is correct?",
+    "options": [
+      { "id": "a", "text": "It is billed in DBUs plus the cloud provider's infrastructure costs", "why": "Correct. You pay Databricks for DBUs and your cloud provider for the underlying virtual machines." },
+      { "id": "b", "text": "It is billed only by the amount of data stored", "why": "Incorrect. Compute cost depends on compute usage, not storage volume." },
+      { "id": "c", "text": "It is free if the cluster is idle", "why": "Incorrect. A running idle cluster still accrues cost until it terminates." },
+      { "id": "d", "text": "It has a single fixed price for all compute types", "why": "Incorrect. DBU rates differ by compute type, such as job and all-purpose." }
+    ],
+    "answer": "a",
+    "explanation": "Classic compute cost is DBUs (rate depends on compute type and size) plus your cloud provider's VM costs. Serverless bundles the infrastructure cost into usage-based billing."
+  },
+  {
+    "id": "dbx.m01.l02.q5",
+    "lessonId": "dbx.m01.l02",
+    "type": "mcq",
+    "concept": "Controlling idle cost",
+    "prompt": "Which setting stops an all-purpose cluster from billing while nobody is using it?",
+    "options": [
+      { "id": "a", "text": "Autoscaling with a maximum number of workers", "why": "Incorrect. Autoscaling changes the worker count with load; it does not shut the cluster down." },
+      { "id": "b", "text": "Auto-termination after a period of inactivity", "why": "Correct. The cluster terminates after the idle time you set, so charges stop." },
+      { "id": "c", "text": "Choosing a larger node type", "why": "Incorrect. A larger node costs more and does not stop billing." },
+      { "id": "d", "text": "Using a different Databricks Runtime version", "why": "Incorrect. The runtime version does not control idle shutdown." }
+    ],
+    "answer": "b",
+    "explanation": "Auto-termination shuts down idle compute. Autoscaling only adjusts the number of workers while the cluster is running."
   }
 ]

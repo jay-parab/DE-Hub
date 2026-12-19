@@ -1,0 +1,31 @@
+{
+  "id": "dbx.m01.l02",
+  "domain": "Databricks Intelligence Platform (6%) · Objective 1.2",
+  "concept": "Compute is the set of machines that run your code. Databricks offers several compute options, and the exam expects you to choose the right one for a workload by weighing its characteristics, limits and cost model.",
+  "why": "Choosing badly wastes money (an interactive cluster left running a nightly job) or wastes time (waiting for cluster startup). Interactive development, scheduled production runs and BI queries all have different needs.",
+  "simple": "Use all-purpose compute for interactive work, job compute for scheduled production runs, SQL warehouses for SQL queries and dashboards, and serverless compute when you want fast startup and no cluster management.",
+  "analogy": "Think of transport. All-purpose compute is a car you keep for flexible daily use, and you pay while it stays available. Job compute is a taxi booked for one trip that ends when you arrive. A SQL warehouse is a bus route built for one kind of passenger, SQL queries. Serverless is a ride-share that shows up in seconds without you owning or maintaining a vehicle.",
+  "example": {
+    "code": "Workload                                  -> Good choice\nAd-hoc notebook exploration               -> All-purpose compute (or serverless notebook compute)\nNightly production ETL job                -> Job compute (or serverless jobs compute)\nDashboards and BI SQL queries             -> SQL warehouse (serverless where available)\nWant instant start and no tuning          -> Serverless compute",
+    "explanation": "This decision guide is the thinking the exam rewards: match the workload type first, then decide between classic (more control, runs in your cloud account) and serverless (fast, managed for you)."
+  },
+  "howItWorks": "All-purpose compute is created manually and used interactively and collaboratively for notebooks and development. It stays up until it is terminated, so set auto-termination, and it costs more per hour than job compute. Job compute is created for a job run and ends when the run finishes, which makes it cheaper for automated production work. SQL warehouses are optimised for SQL and BI workloads and come as classic, pro or serverless. Serverless compute is managed by Databricks: it starts in seconds, scales automatically and needs no cluster configuration. On the cost side, classic compute is billed in DBUs (Databricks Units, per hour, depending on compute type and size) plus your cloud provider's virtual machine costs. Serverless is billed by usage with the infrastructure cost included. Autoscaling (a minimum and maximum number of workers) and auto-termination for idle compute help control cost.",
+  "connections": "The compute plane from the previous lesson is where these options run. Later lessons use them: Lakeflow Jobs (Module 4) normally runs production work on job compute or serverless, and the Spark tuning and troubleshooting lessons (Modules 3 and 6) assume you can reason about cluster size and startup problems.",
+  "examNotes": [
+    "Objective 1.2: choose the right compute for a workload by weighing characteristics, limits and cost model.",
+    "Production scheduled workloads belong on job compute (or serverless jobs), not on an always-on all-purpose cluster: cheaper and isolated.",
+    "Auto-termination stops idle all-purpose compute from billing. Autoscaling only changes the worker count between a minimum and maximum.",
+    "Serverless: fast startup, no tuning, managed by Databricks. Classic: more configuration control, runs in your cloud account.",
+    "On classic compute, the standard (formerly shared) and dedicated (formerly single user) access modes both work with Unity Catalog."
+  ],
+  "misconceptions": [
+    "Autoscaling does not shut a cluster down when it is idle. Auto-termination does that.",
+    "SQL warehouses are for SQL workloads. They do not run PySpark notebooks.",
+    "Serverless does not mean free. It is still billed by usage."
+  ],
+  "takeaways": [
+    "All-purpose = interactive and flexible; job compute = cheaper, one run, then terminates.",
+    "SQL warehouse = SQL and BI; serverless = instant start, no cluster management.",
+    "Classic cost = DBUs plus cloud VM cost; control cost with auto-termination and autoscaling."
+  ]
+}

@@ -36,7 +36,9 @@ export default function Notes({ prefill }) {
     if (tab !== 'revision' || revision || courses.length === 0) return;
     Promise.all(
       courses.flatMap((c) =>
-        lessonList(c).map((l) =>
+        lessonList(c)
+          .filter((l) => l.ready !== false)
+          .map((l) =>
           loadLesson(c.id, l.id)
             .then((d) => ({ ...l, courseId: c.id, d }))
             .catch(() => null)

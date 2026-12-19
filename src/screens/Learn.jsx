@@ -29,7 +29,8 @@ export default function Learn() {
     );
 
   const prog = courseProgress(state, course.id);
-  const all = lessonList(course);
+  const total = lessonList(course).length;
+  const all = lessonList(course).filter((l) => l.ready !== false); // lessons that are written
   const done = all.filter((l) => prog.completed[l.id]).length;
   const pct = all.length ? Math.round((done / all.length) * 100) : 0;
   const cur = all.find((l) => l.id === prog.current && !prog.completed[l.id]);
@@ -44,7 +45,7 @@ export default function Learn() {
         <div className="progress-bar" style={{ width: pct + '%' }} />
       </div>
       <div className="muted" style={{ marginBottom: 12 }}>
-        {done}/{all.length} lessons · {pct}% complete
+        {done}/{all.length} available lessons · {pct}% · {all.length} of {total} planned lessons written
       </div>
 
       {course.modules.map((m) => {
@@ -65,10 +66,15 @@ export default function Learn() {
                 <button
                   key={l.id}
                   className={'lesson-row' + (isNext ? ' next' : '')}
-                  onClick={() => open(l.id)}
+                  onClick={() => l.ready !== false && open(l.id)}
                 >
-                  <span className="mark">{isDone ? '✅' : isNext ? '▶️' : '○'}</span>
-                  <span>{l.title}</span>
+                  <span className="mark">
+                    {l.ready === false ? '🚧' : isDone ? '✅' : isNext ? '▶️' : '○'}
+                  </span>
+                  <span style={l.ready === false ? { opacity: 0.55 } : null}>
+                    {l.title}
+                    {l.ready === false && <span className="muted"> · coming soon</span>}
+                  </span>
                 </button>
               );
             })}

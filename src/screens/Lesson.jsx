@@ -105,8 +105,10 @@ export default function Lesson({ courseId, lessonId }) {
     );
 
   const meta = lessons[idx];
-  const prev = lessons[idx - 1];
-  const next = lessons[idx + 1];
+  const ready = lessons.filter((l) => l.ready !== false);
+  const ridx = ready.findIndex((l) => l.id === lessonId);
+  const prev = ridx > 0 ? ready[ridx - 1] : null;
+  const next = ridx >= 0 ? ready[ridx + 1] : null;
   const done = !!courseProgress(state, courseId).completed[lessonId];
   const L = lesson || {};
   const go = (l) => navigate(`/lesson/${courseId}/${l.id}`);

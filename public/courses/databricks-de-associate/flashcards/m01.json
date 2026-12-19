@@ -2,31 +2,67 @@
   {
     "id": "dbx.m01.l01.f1",
     "lessonId": "dbx.m01.l01",
-    "front": "What problem does the lakehouse architecture solve? (SAMPLE card)",
-    "back": "Running a separate data lake and data warehouse, with data copied between them and often inconsistent. A lakehouse keeps one copy that serves both workloads."
+    "front": "Control plane vs compute plane: what is the difference?",
+    "back": "Control plane = Databricks-managed services (web app, notebooks, jobs, cluster manager). Compute plane = where your data is actually processed. Your data stays in your own cloud storage."
   },
   {
     "id": "dbx.m01.l01.f2",
     "lessonId": "dbx.m01.l01",
-    "front": "Lakehouse = ? (SAMPLE card)",
-    "back": "Low-cost open-format storage (like a lake) plus warehouse-style features: transactions, governance and fast SQL."
+    "front": "What is a Delta table made of on storage?",
+    "back": "Parquet data files plus a transaction log (_delta_log) that records every change."
   },
   {
     "id": "dbx.m01.l01.f3",
     "lessonId": "dbx.m01.l01",
-    "front": "What does Delta Lake add to files in cloud storage? (SAMPLE card)",
-    "back": "A table format that tracks which files make up a table and records every change, giving transactions and versioning."
+    "front": "Name three things Delta Lake provides.",
+    "back": "ACID transactions, schema enforcement, and time travel (querying earlier versions)."
   },
   {
     "id": "dbx.m01.l01.f4",
     "lessonId": "dbx.m01.l01",
-    "front": "Which SQL clause limits the number of rows returned? (SAMPLE card)",
-    "back": "LIMIT n, for example: SELECT * FROM my_table LIMIT 10;"
+    "front": "What is Unity Catalog's job?",
+    "back": "Centralized governance for data and AI assets: access control, auditing, lineage and discovery. It does not store the data."
   },
   {
     "id": "dbx.m01.l01.f5",
     "lessonId": "dbx.m01.l01",
-    "front": "True or false: a lakehouse removes the need for data quality checks. (SAMPLE card)",
-    "back": "False. Data still needs validation and modeling; the lakehouse just provides the reliable platform underneath."
+    "front": "Unity Catalog's three-level namespace?",
+    "back": "catalog.schema.table (for example main.sales.orders)."
+  },
+  {
+    "id": "dbx.m01.l02.f1",
+    "lessonId": "dbx.m01.l02",
+    "front": "Which compute suits a scheduled production ETL job, and why?",
+    "back": "Job compute: created for the run, terminated when it finishes, and cheaper per hour than all-purpose compute."
+  },
+  {
+    "id": "dbx.m01.l02.f2",
+    "lessonId": "dbx.m01.l02",
+    "front": "What is all-purpose compute for?",
+    "back": "Interactive, collaborative work such as notebooks and development. It stays up until terminated, so use auto-termination."
+  },
+  {
+    "id": "dbx.m01.l02.f3",
+    "lessonId": "dbx.m01.l02",
+    "front": "What are SQL warehouses for?",
+    "back": "SQL queries and BI/dashboard workloads. Types: classic, pro and serverless. They do not run PySpark notebooks."
+  },
+  {
+    "id": "dbx.m01.l02.f4",
+    "lessonId": "dbx.m01.l02",
+    "front": "Benefits of serverless compute?",
+    "back": "Starts in seconds, scales automatically and needs no cluster configuration. Managed by Databricks and billed by usage."
+  },
+  {
+    "id": "dbx.m01.l02.f5",
+    "lessonId": "dbx.m01.l02",
+    "front": "How is classic compute billed?",
+    "back": "DBUs (Databricks Units, per hour by compute type and size) plus your cloud provider's VM costs."
+  },
+  {
+    "id": "dbx.m01.l02.f6",
+    "lessonId": "dbx.m01.l02",
+    "front": "Autoscaling vs auto-termination?",
+    "back": "Autoscaling adjusts the number of workers between a min and max while running. Auto-termination shuts the cluster down after idle time."
   }
 ]

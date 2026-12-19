@@ -1,5 +1,5 @@
 # PROJECT_MEMORY.md
-Last updated: Phase 4 delivered (2026-12-18)
+Last updated: Phase 6 Batch 1 delivered (2026-12-19)
 
 ## 1. Project Identity
 - **Name:** Data Engineering Learning Hub
@@ -66,7 +66,11 @@ de-hub/
 - Phase 3 code DELIVERED (not yet verified): Practice menu (accuracy, due count, modes, by-module, weak topics, recent attempts), Session runner (one question at a time, Check answer, per-option explanations, concept tested, "Revise lesson" link, bookmark, session score), attempt history, due logic, lesson page "Practice this lesson" button, Home due-questions count + Quick Study.
 - Phase 3 VERIFIED by Jay ("works").
 - Phase 4 code DELIVERED (not yet verified): Cards tab (due/new/well-known counts, daily revision, bookmarked, by module), flip-card session with Know / Need Revision / Don't Know (Leitner scheduling), Notes tab (My notes with add/edit/delete/search grouped by lesson, bookmarked lessons list, built-in Revision notes tab from lesson takeaways + examNotes), save-to-notes from lessons, quiz explanations and flashcards, lesson bookmark + add note + flashcards button, Home flashcards-due count.
-- Not started: Phases 5-8 (see DEVELOPMENT_PROGRESS.md)
+- Phase 4 VERIFIED by Jay ("works").
+- Phase 5 code DELIVERED (not yet verified; streak/week/milestone logic unit-tested in Node by Claude): streak (IST, one increment/day, current/longest, 7-day strip, milestones, auto streak freeze), daily recommendations (refresh after 10:00 IST on open/resume), Progress tab, Settings screen (theme Auto/Light/Dark, freeze toggle, export/import backup, export/import notes, reset), 6-tab bottom nav.
+- Phase 5 VERIFIED by Jay ("works").
+- Phase 6 IN PROGRESS. Batch 1 delivered (not yet verified by Jay): official exam guide verified (Aug 2026 version, see CONTENT_INVENTORY.md); sample content REPLACED by the real curriculum: course.json now has 7 modules / 34 planned lessons covering all 33 objectives; lessons `ready:false` show "coming soon" and are skipped by recommendations/Continue/prev-next/progress %. Written: dbx.m01.l01 and dbx.m01.l02 (lesson + 5 questions + 5-6 flashcards each). `npm run validate` (scripts/validate-content.mjs) checks all content.
+- Not started: Phases 7-8 (see DEVELOPMENT_PROGRESS.md)
 - Jay's project folder on Windows: `D:\DE Hub` (project files live directly in it). Deploy flow: extract ZIP, then `git add .` / `git commit -m "..."` / `git push`.
 
 ### Question JSON schema (public/courses/<courseId>/questions/<moduleId>.json = array)
@@ -76,6 +80,16 @@ Routes: /practice, /practice/<quick|incorrect|bookmarked|all>, /practice/lesson/
 ### Flashcard + notes schema
 Flashcards: public/courses/<courseId>/flashcards/<moduleId>.json = array of `{ id ("dbx.m01.l01.f1"), lessonId, front, back }`. Schedule stored in state.cards[courseId][cardId] = `{box 0-6, due 'YYYY-MM-DD' (IST), history[{t,day,rating}] (cap 20)}`. Leitner: know = box+1, due in INTERVALS[box] = [1,2,4,7,15,30,60] days; revise = box-1, due tomorrow; dont = box 0, due today (re-queued at end of the same session). Daily queue = due cards (oldest first) + up to 10 new, max 20. Logic in src/logic/cards.js (pure, no imports). Routes: /cards, /cards/<daily|bookmarked>, /cards/lesson/<c>/<l>, /cards/module/<c>/<m>.
 Notes: state.notes = `[{id, courseId, lessonId?, title?, text, source: personal|quiz|flashcard|lesson, ref?, createdAt, updatedAt}]`; `ref` ('q:<id>', 'f:<id>', 'l:<id>') prevents saving the same item twice. Routes: /notes, /notes/new/<courseId>/<lessonId> (editor with lesson preselected).
+
+### Streak, recommendations, backup (Phase 5)
+- state.streak = `{days[] (IST days with activity, sorted/unique), frozenDays[], freezes (max 2), grants[] ('<startDay>:<7|14|..>'), freezeEnabled}`. A day is added automatically by `update()` whenever a new `state.activity` entry is appended (lesson completed, question answered, card reviewed). Opening the app adds nothing. Current/longest are computed (src/logic/streak.js `computeStreak`), not stored. `syncStreak()` (run from App on open/resume/new day) auto-uses freezes to bridge missed days (only protects a streak of 2+ days) and grants a freeze for each 7-day streak.
+- state.reco = `{day, courseId, lessonId, weak[]}`, recomputed by `ensureReco` when `recDay()` changes (rolls over at 10:00 IST). Home shows recommended lesson + live due questions/cards + weak topics.
+- state.settings = `{theme: auto|light|dark, lastBackup}`. Theme applied by App via `data-theme` on <html>.
+- Backup file formats: `{kind:'deh-backup', app, exportedAt, data: <full state, v:1>}` and `{kind:'deh-notes', notes[]}`. Restore replaces all data (confirm first; previous state kept at localStorage key `deh.v1.prev`); notes import merges by id. `normalize()` fills missing fields and seeds streak days from old activity/attempts, so older saves load safely.
+- Routes added: /progress, /settings.
+
+### course.json schema (Phase 6)
+`{id, title, examGuide{version,url,scoredQuestions,minutes}, modules:[{id, title (includes exam weight), lessons:[{id, title, objectives:["1.1"], ready:true|false}]}]}`. `ready:false` (or a missing lesson file) = planned, not written. To publish a lesson: write lessons/<id>.json, add questions to questions/<moduleId>.json and cards to flashcards/<moduleId>.json (append to the arrays), set `"ready": true`, update CONTENT_INVENTORY.md, run `npm run validate`.
 
 ### Lesson JSON schema (public/courses/<courseId>/lessons/<lessonId>.json)
 All fields optional except id: `id, domain, concept, why, simple, analogy, example{code,explanation}, howItWorks, connections (text), examNotes[], misconceptions[], takeaways[]`. Missing file = "not written yet" message. Questions/flashcards live in separate files (Phases 3-4). Cross-lesson links: relations.json `[{from,to,note}]` (shown on both lessons, with completion tick).
@@ -98,8 +112,9 @@ All fields optional except id: `id, domain, concept, why, simple, analogy, examp
 - store.js also exports setCurrent, setCompleted (logs to state.activity)
 - src/logic/practice.js: lastAttempts, dueQuestions, buildQueue, overall, weakTopics. src/screens/Practice.jsx (menu), src/screens/Session.jsx (question runner). store.js also exports recordAttempt, toggleBookmark. loader.js also loadCourseQuestions
 - src/logic/cards.js (Leitner scheduling, queue building), src/screens/Cards.jsx (menu), src/screens/CardSession.jsx (flip viewer), src/screens/Notes.jsx (notes + revision notes). store.js also exports recordCardReview, addNote, updateNote, deleteNote. loader.js also loadCourseCards
-- public/courses/databricks-de-associate/flashcards/m01.json (5 SAMPLE cards for dbx.m01.l01)
-- public/courses/databricks-de-associate/questions/m01.json (4 SAMPLE questions for dbx.m01.l01)
+- src/logic/streak.js (markDay, computeStreak, weekView, nextMilestone), src/logic/recommend.js (recDay, computeReco, ensureReco), src/components/StreakCard.jsx, src/screens/Progress.jsx, src/screens/Settings.jsx. store.js also exports syncStreak, setSetting, setFreezeEnabled, exportBackup, exportNotes, mergeNotes, restoreBackup, resetAll
+- public/courses/databricks-de-associate/flashcards/m01.json (11 cards, lessons m01.l01-l02), questions/m01.json (10 questions), lessons/dbx.m01.l01.json and dbx.m01.l02.json, course.json (full 34-lesson plan)
+- scripts/validate-content.mjs (npm run validate), CONTENT_INVENTORY.md (objective-to-lesson map + batch plan + coverage)
 - public/courses/relations.json; public/courses/databricks-de-associate/lessons/dbx.m01.l01.json (SAMPLE lesson)
 - src/components/BottomNav.jsx: 5-tab nav (Home, Learn, Practice, Cards, Notes)
 - src/screens/Home.jsx: dashboard (greeting, streak, course progress, continue, recommended lesson, due counts, quick study)
@@ -110,8 +125,9 @@ All fields optional except id: `id, domain, concept, why, simple, analogy, examp
 - Official Databricks exam guide not yet verified (needed before Phase 6).
 - Claude cannot run/build/deploy; Phase 1 not yet verified by Jay (npm install / npm run dev).
 - Sample course IDs are provisional.
-- Dark mode follows the phone setting only (manual toggle later, Phase 5/8).
+- Streak is only checked on app open/resume (no background job; by design).
+- Local data is per-device/per-browser; the only sync is manual JSON backup/restore.
 
 ## 9. Next Steps
-1. Jay verifies Phase 4 (checklist in DEVELOPMENT_PROGRESS.md) and reports result/errors.
-2. Then **Phase 5 (Daily learning features):** streak logic (state.streak exists but unused: derive from state.activity/attempts/card reviews; IST; one increment per day; current, longest, 7-day view, milestones, optional streak freeze), Home streak display wiring, daily recommendations (refresh on open/resume after 10:00 IST: next lesson, weak topics, due questions, due flashcards), Progress screen/dashboard (completed lessons, accuracy, weak topics, flashcard history, recent activity), backup/restore JSON export/import (can move here from Phase 8) and a manual dark-mode toggle. Needs from Jay: nothing unless Phase 4 had errors.
+1. Jay verifies Batch 1 (checklist in DEVELOPMENT_PROGRESS.md): after deploying, Settings > Reset all data (old test progress used the same IDs as the new lessons), then check the 2 lessons, questions, cards and "coming soon" rows.
+2. Then **Content Batch 2:** m02.l01 to m02.l04 (batch/streaming/incremental loading, COPY INTO, Auto Loader basics, Auto Loader schema enforcement/evolution). Per lesson: lessons/<id>.json, 3-5 questions appended to questions/m02.json, 3-6 flashcards in flashcards/m02.json, relations.json entries, `ready:true` in course.json, update CONTENT_INVENTORY.md, run `npm run validate`. Re-verify current Databricks docs for each feature before writing (ask WebSearch/WebFetch; if unreachable ask Jay for the material). Deliver only the changed/new files as a patch ZIP (course.json is a full replacement file: send complete file). Questions must be original (no exam dumps).

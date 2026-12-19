@@ -6,9 +6,9 @@ I'm Jay. We are BUILDING my "Data Engineering Learning Hub": a free, mobile-firs
 
 DO NOT restart the project or redesign the architecture. First read the attached PROJECT_MEMORY.md, DEVELOPMENT_PROGRESS.md and RESUME_PROMPT.md. Treat them as the source of truth.
 
-Current state: Phases 0-3 complete and verified; app is deployed on GitHub Pages (repo jay-parab/DE-Hub). Phase 4 (flashcards with Leitner scheduling, notes, revision notes, bookmarks, save-to-notes) code delivered; my verification result is: [Jay: write "works" or paste the error here].
-Remaining: Phases 5-8 as listed in DEVELOPMENT_PROGRESS.md.
-Next task: Phase 5 (daily features): streak + freeze (IST), daily recommendations (10 AM IST), progress dashboard, backup/restore.
+Current state: Phases 0-5 complete and verified; app is deployed on GitHub Pages (repo jay-parab/DE-Hub). Phase 6 (course content) is in progress: the official Aug 2026 exam guide was verified, the real 34-lesson curriculum is in course.json, and Batch 1 (m01.l01, m01.l02) is delivered; my verification result is: [Jay: write "works" or paste the error here]. Coverage is tracked in CONTENT_INVENTORY.md (read it).
+Remaining: content Batches 2-9, then Phases 7-8 (PWA/offline/deployment polish, final testing and docs).
+Next task: Content Batch 2: lessons dbx.m02.l01 to dbx.m02.l04 (batch/streaming/incremental loading, COPY INTO, Auto Loader basics, Auto Loader schema enforcement and evolution), following the schemas in PROJECT_MEMORY.md; re-verify Databricks docs first; run `npm run validate` logic mentally/with the script.
 Files you need from me: ask me for src/App.jsx, src/storage/store.js and src/content/loader.js (or my latest ZIP) before changing them. Never guess their contents. My project folder is D:\DE Hub.
 
 Rules: small file batches; complete files with full paths; don't regenerate finished files; keep responses short; at the end of every phase give updated PROJECT_MEMORY.md, DEVELOPMENT_PROGRESS.md, RESUME_PROMPT.md and tell me where to save them. If I say "Prepare checkpoint", stop and give those 3 docs. If I say "Continue from checkpoint", read them and continue from Next Steps.

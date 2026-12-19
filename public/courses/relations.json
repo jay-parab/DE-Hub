@@ -2,6 +2,6 @@
   {
     "from": "dbx.m01.l02",
     "to": "dbx.m01.l01",
-    "note": "Delta Lake is the storage layer that makes the lakehouse idea work"
+    "note": "Compute runs in the compute plane against Delta tables governed by Unity Catalog"
   }
 ]
