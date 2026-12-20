@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m03.l04",
+  "domain": "Data Transformation and Modeling (22%) · Objective 3.4",
+  "concept": "Deduplication removes repeated records, using distinct() for fully identical rows or dropDuplicates(subset) for rows that share chosen key columns. Aggregations summarize data with groupBy and functions such as count, sum, avg, min, max, countDistinct and approx_count_distinct.",
+  "why": "Duplicates inflate counts and totals, and reports built on them are wrong. Aggregations turn row-level data into the metrics the business actually reads.",
+  "simple": "distinct() removes rows that are identical in every column. dropDuplicates(['id']) keeps one row per id. groupBy(...).agg(...) summarizes groups. approx_count_distinct gives a fast estimate of distinct counts on huge data, while countDistinct is exact.",
+  "analogy": "Deduplicating is like removing repeated names from a sign-up sheet. Aggregating is like totalling the sheet by class. An approximate distinct count is like estimating a crowd size by sampling sections instead of counting every head.",
+  "example": {
+    "code": "from pyspark.sql import functions as F\n\nclean = spark.table(\"main.silver.orders\").dropDuplicates([\"order_id\"])\n\nstats = (clean.groupBy(\"region\")\n  .agg(F.count(\"*\").alias(\"orders\"),\n       F.sum(\"amount\").alias(\"revenue\"),\n       F.avg(\"amount\").alias(\"avg_order\"),\n       F.approx_count_distinct(\"customer_id\").alias(\"approx_customers\")))\n\nclean.describe(\"amount\").show()",
+    "explanation": "dropDuplicates keeps one row per order_id. groupBy and agg compute metrics per region, with approx_count_distinct for a cheap customer estimate. describe() prints summary statistics for a column."
+  },
+  "howItWorks": "distinct() compares all columns; dropDuplicates(subset) compares only the listed columns, and which duplicate is kept is not guaranteed unless you control order, for example with a window function and row_number() when you need the latest record. In SQL, SELECT DISTINCT or a ROW_NUMBER() window filter do the same. Aggregations: groupBy(cols).agg(...) with functions count, countDistinct, sum, avg, min, max; count('*') counts rows, while count(col) skips nulls. approx_count_distinct trades a small error (about 5% by default, adjustable with rsd) for much lower memory and time on large data. Summary statistics: describe() gives count, mean, stddev, min and max; summary() adds percentiles. Aggregations cause a shuffle by the grouping key, so cardinality and skew affect speed. Window functions compute values across related rows without collapsing them, which is why they are used to deduplicate by latest timestamp.",
+  "connections": "Deduplication usually happens while building silver tables (cleaning lesson). Shuffles from groupBy connect to the Spark tuning lesson, and aggregated outputs become gold tables.",
+  "examNotes": [
+    "Objective 3.4: deduplicate data and compute aggregations (count, approximate count distinct, summary statistics).",
+    "distinct() = whole-row duplicates; dropDuplicates(cols) = duplicates by chosen columns.",
+    "count('*') counts all rows; count(col) ignores nulls.",
+    "approx_count_distinct is faster and cheaper than countDistinct but approximate.",
+    "describe() and summary() give summary statistics.",
+    "To keep the latest row per key, use a window with row_number() ordered by timestamp."
+  ],
+  "misconceptions": [
+    "dropDuplicates does not guarantee which duplicate survives unless the data is ordered first.",
+    "count(col) is not the same as count('*'); it skips nulls.",
+    "approx_count_distinct is not exact and should not be used where exact counts are required."
+  ],
+  "takeaways": [
+    "distinct for full rows, dropDuplicates for key columns.",
+    "groupBy + agg for metrics; approx_count_distinct for cheap estimates.",
+    "Use row_number() over a window to keep the latest record."
+  ]
+}

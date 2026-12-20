@@ -1,0 +1,622 @@
+[
+  {
+    "id": "dbx.m05.l01.q1",
+    "lessonId": "dbx.m05.l01",
+    "type": "mcq",
+    "concept": "Git folders",
+    "prompt": "What are Databricks Git folders?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Workspace folders linked to a remote Git repository",
+        "why": "Correct. They let you clone, branch, commit and push from Databricks."
+      },
+      {
+        "id": "b",
+        "text": "A new storage format for Delta tables",
+        "why": "Incorrect. Git folders are about source control."
+      },
+      {
+        "id": "c",
+        "text": "A type of compute",
+        "why": "Incorrect. Compute is separate."
+      },
+      {
+        "id": "d",
+        "text": "A Unity Catalog object type",
+        "why": "Incorrect. They are workspace folders, not catalog objects."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Git folders were formerly called Repos."
+  },
+  {
+    "id": "dbx.m05.l01.q2",
+    "lessonId": "dbx.m05.l01",
+    "type": "scenario",
+    "concept": "Feature branch",
+    "prompt": "A developer wants to change a notebook without affecting the main branch. What should they do first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Create a feature branch from main in their Git folder",
+        "why": "Correct. Each developer should work on their own branch."
+      },
+      {
+        "id": "b",
+        "text": "Edit the production Git folder directly",
+        "why": "Incorrect. Production folders are updated by automation."
+      },
+      {
+        "id": "c",
+        "text": "Delete the main branch",
+        "why": "Incorrect. That would remove the shared history."
+      },
+      {
+        "id": "d",
+        "text": "Create a new workspace",
+        "why": "Incorrect. A branch is enough."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Commit and push the branch, then open a pull request."
+  },
+  {
+    "id": "dbx.m05.l01.q3",
+    "lessonId": "dbx.m05.l01",
+    "type": "mcq",
+    "concept": "Pull request",
+    "prompt": "What is the purpose of a pull request?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To propose merging a branch into another branch after review",
+        "why": "Correct. Merging happens through the PR."
+      },
+      {
+        "id": "b",
+        "text": "To delete a Git folder",
+        "why": "Incorrect. A PR does not delete folders."
+      },
+      {
+        "id": "c",
+        "text": "To start a job",
+        "why": "Incorrect. A PR is a Git provider feature."
+      },
+      {
+        "id": "d",
+        "text": "To create a Delta table",
+        "why": "Incorrect. A PR concerns code changes."
+      }
+    ],
+    "answer": "a",
+    "explanation": "The PR is created in your Git provider after you push."
+  },
+  {
+    "id": "dbx.m05.l01.q4",
+    "lessonId": "dbx.m05.l01",
+    "type": "scenario",
+    "concept": "Production folders",
+    "prompt": "How should a production Git folder be updated?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Programmatically when a pull request merges into the deployment branch",
+        "why": "Correct. Automation pulls the merged changes."
+      },
+      {
+        "id": "b",
+        "text": "By each developer editing notebooks inside it",
+        "why": "Incorrect. Production folders are not for interactive edits."
+      },
+      {
+        "id": "c",
+        "text": "By copying notebooks manually",
+        "why": "Incorrect. Manual copies drift from source control."
+      },
+      {
+        "id": "d",
+        "text": "It cannot be updated",
+        "why": "Incorrect. It is updated through merges."
+      }
+    ],
+    "answer": "a",
+    "explanation": "External CI/CD such as GitHub Actions can call the API to update it."
+  },
+  {
+    "id": "dbx.m05.l01.q5",
+    "lessonId": "dbx.m05.l01",
+    "type": "mcq",
+    "concept": "Recommended packaging",
+    "prompt": "What does Databricks recommend to package and deploy CI/CD workflows?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Declarative Automation Bundles",
+        "why": "Correct. Bundles define resources as code."
+      },
+      {
+        "id": "b",
+        "text": "Manual UI exports",
+        "why": "Incorrect. They are not repeatable."
+      },
+      {
+        "id": "c",
+        "text": "Email attachments",
+        "why": "Incorrect. Not a CI/CD method."
+      },
+      {
+        "id": "d",
+        "text": "Dashboards",
+        "why": "Incorrect. Dashboards visualize data."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Production Git folders are an option when you only deploy code."
+  },
+  {
+    "id": "dbx.m05.l02.q1",
+    "lessonId": "dbx.m05.l02",
+    "type": "mcq",
+    "concept": "databricks.yml",
+    "prompt": "Which top-level mapping is required in a bundle's databricks.yml?",
+    "options": [
+      {
+        "id": "a",
+        "text": "bundle with a name",
+        "why": "Correct. The bundle name is required."
+      },
+      {
+        "id": "b",
+        "text": "resources with at least ten jobs",
+        "why": "Incorrect. Resources are not required in that way."
+      },
+      {
+        "id": "c",
+        "text": "secrets with a password",
+        "why": "Incorrect. Secrets are not stored there."
+      },
+      {
+        "id": "d",
+        "text": "clusters with a node type",
+        "why": "Incorrect. Not required."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Targets and resources are added as needed."
+  },
+  {
+    "id": "dbx.m05.l02.q2",
+    "lessonId": "dbx.m05.l02",
+    "type": "scenario",
+    "concept": "Per-environment catalog",
+    "prompt": "Dev should use dev_catalog and prod should use prod_catalog with the same job code. What is the best approach?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Define a variable and override its value in each target",
+        "why": "Correct. Variables with target overrides keep one definition."
+      },
+      {
+        "id": "b",
+        "text": "Copy the whole bundle for each environment",
+        "why": "Incorrect. Copies drift apart."
+      },
+      {
+        "id": "c",
+        "text": "Hard-code the prod catalog and edit it before each deploy",
+        "why": "Incorrect. Manual edits are error-prone."
+      },
+      {
+        "id": "d",
+        "text": "Create separate notebooks for each environment",
+        "why": "Incorrect. Duplicates logic."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Reference the variable as ${var.catalog}."
+  },
+  {
+    "id": "dbx.m05.l02.q3",
+    "lessonId": "dbx.m05.l02",
+    "type": "mcq",
+    "concept": "Variable reference",
+    "prompt": "How is a bundle variable named catalog referenced in configuration?",
+    "options": [
+      {
+        "id": "a",
+        "text": "${var.catalog}",
+        "why": "Correct. The var prefix is used for custom variables."
+      },
+      {
+        "id": "b",
+        "text": "$catalog",
+        "why": "Incorrect. That is not the bundle syntax."
+      },
+      {
+        "id": "c",
+        "text": "{catalog}",
+        "why": "Incorrect. That is not the bundle syntax."
+      },
+      {
+        "id": "d",
+        "text": "var(catalog)",
+        "why": "Incorrect. Not valid."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Values can also be set with --var or BUNDLE_VAR_catalog."
+  },
+  {
+    "id": "dbx.m05.l02.q4",
+    "lessonId": "dbx.m05.l02",
+    "type": "mcq",
+    "concept": "Development mode",
+    "prompt": "What does a target in development mode typically do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prefixes deployed resource names and pauses schedules and triggers",
+        "why": "Correct. This prevents accidental runs and name clashes."
+      },
+      {
+        "id": "b",
+        "text": "Deploys only to production",
+        "why": "Incorrect. Development mode is for testing."
+      },
+      {
+        "id": "c",
+        "text": "Disables variables",
+        "why": "Incorrect. Variables still work."
+      },
+      {
+        "id": "d",
+        "text": "Deletes older versions of the code",
+        "why": "Incorrect. It does not delete code."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Production mode is stricter and is used for production targets."
+  },
+  {
+    "id": "dbx.m05.l02.q5",
+    "lessonId": "dbx.m05.l02",
+    "type": "scenario",
+    "concept": "Bundle identity",
+    "prompt": "Two developers deploy bundles with the same name to the same target under the same identity. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The deployments interfere with each other",
+        "why": "Correct. A bundle's identity is its name, target and deployer."
+      },
+      {
+        "id": "b",
+        "text": "Nothing; each is isolated automatically",
+        "why": "Incorrect. Same identity means same deployment."
+      },
+      {
+        "id": "c",
+        "text": "The CLI rejects the second deploy",
+        "why": "Incorrect. It overwrites or conflicts instead."
+      },
+      {
+        "id": "d",
+        "text": "They merge into one job automatically",
+        "why": "Incorrect. They collide instead."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use distinct names or targets to avoid clashes."
+  },
+  {
+    "id": "dbx.m05.l03.q1",
+    "lessonId": "dbx.m05.l03",
+    "type": "mcq",
+    "concept": "Promotion",
+    "prompt": "What does promoting a bundle across environments mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deploying the same bundle to dev, staging and prod targets",
+        "why": "Correct. The same definition is deployed with per-target overrides."
+      },
+      {
+        "id": "b",
+        "text": "Renaming the repository",
+        "why": "Incorrect. Not related."
+      },
+      {
+        "id": "c",
+        "text": "Copying tables by hand",
+        "why": "Incorrect. Bundles deploy code and resources, not table copies."
+      },
+      {
+        "id": "d",
+        "text": "Editing prod jobs in the UI",
+        "why": "Incorrect. The bundle should be the source of truth."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Test in dev first, then promote."
+  },
+  {
+    "id": "dbx.m05.l03.q2",
+    "lessonId": "dbx.m05.l03",
+    "type": "scenario",
+    "concept": "Prod identity",
+    "prompt": "Who or what should perform production deployments?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CI/CD using a service principal",
+        "why": "Correct. It avoids tying production to a person."
+      },
+      {
+        "id": "b",
+        "text": "A developer's personal account on a laptop",
+        "why": "Incorrect. That is hard to audit and control."
+      },
+      {
+        "id": "c",
+        "text": "Any workspace user",
+        "why": "Incorrect. Access should be restricted."
+      },
+      {
+        "id": "d",
+        "text": "A scheduled notebook with a hard-coded token",
+        "why": "Incorrect. Hard-coded tokens are unsafe."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Store credentials in the CI system's secrets."
+  },
+  {
+    "id": "dbx.m05.l03.q3",
+    "lessonId": "dbx.m05.l03",
+    "type": "mcq",
+    "concept": "Deploy vs run",
+    "prompt": "What does databricks bundle deploy do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Creates or updates the bundle's resources in the target workspace",
+        "why": "Correct. It does not start jobs."
+      },
+      {
+        "id": "b",
+        "text": "Starts the job immediately",
+        "why": "Incorrect. That is bundle run."
+      },
+      {
+        "id": "c",
+        "text": "Deletes the bundle",
+        "why": "Incorrect. That is bundle destroy."
+      },
+      {
+        "id": "d",
+        "text": "Validates only",
+        "why": "Incorrect. That is bundle validate."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Deploy and run are separate commands."
+  },
+  {
+    "id": "dbx.m05.l03.q4",
+    "lessonId": "dbx.m05.l03",
+    "type": "scenario",
+    "concept": "Differences between environments",
+    "prompt": "A job should use a smaller cluster in dev and a larger one in prod. Where should this difference live?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In target overrides or variables in the bundle",
+        "why": "Correct. Differences belong in the target configuration."
+      },
+      {
+        "id": "b",
+        "text": "In separate repositories",
+        "why": "Incorrect. That duplicates code."
+      },
+      {
+        "id": "c",
+        "text": "In a comment in the code",
+        "why": "Incorrect. Comments do not configure anything."
+      },
+      {
+        "id": "d",
+        "text": "In the production UI after each deploy",
+        "why": "Incorrect. Manual changes are overwritten and untracked."
+      }
+    ],
+    "answer": "a",
+    "explanation": "One definition, per-target settings."
+  },
+  {
+    "id": "dbx.m05.l03.q5",
+    "lessonId": "dbx.m05.l03",
+    "type": "mcq",
+    "concept": "Removing resources",
+    "prompt": "Which command removes the resources and artifacts a bundle deployed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "databricks bundle destroy",
+        "why": "Correct. It deletes what the bundle deployed."
+      },
+      {
+        "id": "b",
+        "text": "databricks bundle init",
+        "why": "Incorrect. It creates a project."
+      },
+      {
+        "id": "c",
+        "text": "databricks bundle validate",
+        "why": "Incorrect. It checks configuration."
+      },
+      {
+        "id": "d",
+        "text": "databricks bundle run",
+        "why": "Incorrect. It runs a job or pipeline."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use it carefully, especially for production targets."
+  },
+  {
+    "id": "dbx.m05.l04.q1",
+    "lessonId": "dbx.m05.l04",
+    "type": "mcq",
+    "concept": "Validate",
+    "prompt": "What does databricks bundle validate do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Checks that the bundle configuration is valid",
+        "why": "Correct. It does not deploy or run anything."
+      },
+      {
+        "id": "b",
+        "text": "Deploys the bundle",
+        "why": "Incorrect. That is deploy."
+      },
+      {
+        "id": "c",
+        "text": "Runs the job",
+        "why": "Incorrect. That is run."
+      },
+      {
+        "id": "d",
+        "text": "Creates a new bundle from a template",
+        "why": "Incorrect. That is init."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Run it from the bundle root before deploying."
+  },
+  {
+    "id": "dbx.m05.l04.q2",
+    "lessonId": "dbx.m05.l04",
+    "type": "mcq",
+    "concept": "Selecting a target",
+    "prompt": "Which flag selects the deployment target for a bundle command?",
+    "options": [
+      {
+        "id": "a",
+        "text": "-t (or --target)",
+        "why": "Correct. For example databricks bundle deploy -t prod."
+      },
+      {
+        "id": "b",
+        "text": "-p only",
+        "why": "Incorrect. -p selects a CLI profile, not the bundle target."
+      },
+      {
+        "id": "c",
+        "text": "--mode",
+        "why": "Incorrect. Mode is set in the target configuration."
+      },
+      {
+        "id": "d",
+        "text": "--var",
+        "why": "Incorrect. It sets a variable value."
+      }
+    ],
+    "answer": "a",
+    "explanation": "If omitted, the target marked default: true is used."
+  },
+  {
+    "id": "dbx.m05.l04.q3",
+    "lessonId": "dbx.m05.l04",
+    "type": "scenario",
+    "concept": "Run a job",
+    "prompt": "After deploying to dev, a developer wants to start the job with the key orders_job. Which command?",
+    "options": [
+      {
+        "id": "a",
+        "text": "databricks bundle run -t dev orders_job",
+        "why": "Correct. run takes the resource key."
+      },
+      {
+        "id": "b",
+        "text": "databricks bundle destroy -t dev orders_job",
+        "why": "Incorrect. That deletes resources."
+      },
+      {
+        "id": "c",
+        "text": "databricks bundle init orders_job",
+        "why": "Incorrect. That creates a project."
+      },
+      {
+        "id": "d",
+        "text": "databricks bundle validate orders_job",
+        "why": "Incorrect. That checks configuration."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Deploy first, then run."
+  },
+  {
+    "id": "dbx.m05.l04.q4",
+    "lessonId": "dbx.m05.l04",
+    "type": "scenario",
+    "concept": "CI authentication",
+    "prompt": "How should a CI pipeline authenticate to Databricks to deploy a bundle?",
+    "options": [
+      {
+        "id": "a",
+        "text": "With a service principal whose credentials are stored as CI secrets",
+        "why": "Correct. It is scriptable and auditable."
+      },
+      {
+        "id": "b",
+        "text": "With a password committed to the repository",
+        "why": "Incorrect. Never commit credentials."
+      },
+      {
+        "id": "c",
+        "text": "With no authentication",
+        "why": "Incorrect. The CLI needs credentials."
+      },
+      {
+        "id": "d",
+        "text": "By emailing a token each run",
+        "why": "Incorrect. Insecure."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use environment variables such as DATABRICKS_HOST and client ID/secret."
+  },
+  {
+    "id": "dbx.m05.l04.q5",
+    "lessonId": "dbx.m05.l04",
+    "type": "mcq",
+    "concept": "Typical CI steps",
+    "prompt": "Which order is typical in a CI workflow for bundles?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Validate, deploy, then optionally run",
+        "why": "Correct. Check first, then deploy, then run."
+      },
+      {
+        "id": "b",
+        "text": "Destroy, deploy, validate",
+        "why": "Incorrect. Destroying first removes the resources."
+      },
+      {
+        "id": "c",
+        "text": "Run, validate, init",
+        "why": "Incorrect. Run needs a deployed bundle."
+      },
+      {
+        "id": "d",
+        "text": "Init on every merge",
+        "why": "Incorrect. Init creates a project once."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Tests usually run before deploy."
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m05.l02",
+  "domain": "Implementing CI/CD (10%) · Objective 5.2",
+  "concept": "Declarative Automation Bundles (formerly Databricks Asset Bundles) define jobs, pipelines and other resources as YAML files in a project, so they can be versioned and deployed. A databricks.yml file defines the bundle, its resources, variables and deployment targets, and each target can override settings for its own environment.",
+  "why": "Click-built jobs in the UI are hard to reproduce and differ between workspaces. Defining them as code in a bundle makes dev, staging and production consistent and reviewable.",
+  "simple": "databricks.yml has a bundle name, resources (jobs, pipelines and more), variables, and targets such as dev and prod. A variable is a named value you reference as ${var.name}. Targets set the workspace and can override variable values and resource settings per environment.",
+  "analogy": "A bundle is a blueprint. The same blueprint builds a house in two cities; the target says where to build, and variables say which paint colors and sizes to use there.",
+  "example": {
+    "code": "# databricks.yml\nbundle:\n  name: orders_etl\n\nvariables:\n  catalog:\n    default: dev_catalog\n  schedule_paused:\n    default: true\n\nresources:\n  jobs:\n    orders_job:\n      name: orders-etl-${bundle.target}\n      tasks:\n        - task_key: build_silver\n          notebook_task:\n            notebook_path: ./src/build_silver.py\n            base_parameters:\n              catalog: ${var.catalog}\n\ntargets:\n  dev:\n    default: true\n    mode: development\n    workspace:\n      host: https://dev-workspace.example.net\n  prod:\n    mode: production\n    workspace:\n      host: https://prod-workspace.example.net\n    variables:\n      catalog: prod_catalog\n      schedule_paused: false",
+    "explanation": "The same job is defined once. The prod target points at the production workspace and overrides the catalog variable. The job name includes the target name through a substitution."
+  },
+  "howItWorks": "The simplest databricks.yml defines the bundle name (a required top-level mapping) and a target. Top-level keys include bundle, include (to split configuration into several files), variables, resources, artifacts, targets and sync. Resources are things such as jobs, pipelines, schemas and dashboards declared under resources. Variables are declared with an optional default and description and referenced with ${var.name}; custom variables avoid hard-coding values like catalog names, and values can be set per target, or on the command line with --var, or with environment variables named BUNDLE_VAR_<name>. Targets define deployment environments: each has its own workspace settings (such as host) and can override variables and parts of resources; one target can be marked default: true so you can omit -t. Deployment modes: development mode prefixes deployed resource names and pauses schedules and triggers so test deployments do not run unexpectedly, while production mode is stricter about how resources are deployed. Substitutions such as ${bundle.target} and ${workspace.current_user.userName} insert context values. Overrides in a target are merged into the top-level definition, so you only write what differs. Resource definitions can also be split into separate files and pulled in with include. A bundle's identity is defined by its name, target and the identity of the deployer, so bundles that share these will interfere with one another.",
+  "connections": "Bundles package the jobs from Module 4 and the pipelines from Module 3 as code. The next lessons cover deploying them across environments and the CLI commands used in automation.",
+  "examNotes": [
+    "Objective 5.2: configure environment settings with bundle variables and overrides.",
+    "databricks.yml requires a bundle name; targets define environments.",
+    "Variables: declare with default, reference as ${var.name}; set per target, with --var or BUNDLE_VAR_ environment variables.",
+    "Target settings override the top-level definition.",
+    "mode: development prefixes resource names and pauses schedules; mode: production is for deployments to production.",
+    "Declarative Automation Bundles were formerly Databricks Asset Bundles."
+  ],
+  "misconceptions": [
+    "Variables are not secrets; do not store passwords in them.",
+    "A target override does not replace the whole bundle; it merges the differences.",
+    "Two bundles with the same name, target and deployer collide."
+  ],
+  "takeaways": [
+    "databricks.yml = bundle + resources + variables + targets.",
+    "Use variables and target overrides for per-environment differences.",
+    "Development mode is safe for testing; production mode is for prod."
+  ]
+}

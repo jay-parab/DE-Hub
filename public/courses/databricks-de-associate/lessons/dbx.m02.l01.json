@@ -1,0 +1,31 @@
+{
+  "id": "dbx.m02.l01",
+  "domain": "Data Ingestion and Loading (21%) · Objective 2.1",
+  "concept": "Ingestion means moving data from a source into the lakehouse. Three loading patterns matter: batch (load a defined set of data on a schedule or on demand), streaming (process data continuously as it arrives) and incremental (process only what is new since the last run).",
+  "why": "The pattern you choose sets latency, cost and complexity. Reloading everything every night wastes compute when only a few files are new. A continuous stream is overkill when the business reads reports once a day.",
+  "simple": "Batch loads a chunk of data when you tell it to. Streaming keeps running and handles data as it shows up. Incremental batch is the middle ground: it runs on a schedule but only picks up what is new. On Databricks you can bring data in from local files, cloud storage, message buses, SaaS apps and databases.",
+  "analogy": "Think of mail. Batch is collecting a pile of letters and sorting the whole pile at the end of the month. Incremental batch is checking the mailbox once a day and handling only the new letters. Streaming is standing at the mailbox and opening each letter the moment it drops in.",
+  "example": {
+    "code": "-- Incremental batch: each run processes only files that are new\nCREATE OR REFRESH STREAMING TABLE bronze_customers\nAS SELECT * FROM STREAM read_files(\n  '/Volumes/main/raw/landing/customers/',\n  format => 'csv'\n);",
+    "explanation": "A streaming table remembers which files it has already loaded. If a job refreshes it on a schedule, each run is an incremental batch. If the pipeline runs continuously, the same table behaves as a streaming ingestion."
+  },
+  "howItWorks": "Batch ingestion loads data on a schedule or when triggered, as a full or an incremental extract. Incremental batch ingestion also runs on a schedule, manually or on file arrival, but it automatically detects new records and processes only those. Streaming ingestion runs continuously and processes updates as they arrive, until it is stopped or fails. In pipelines this is the difference between triggered mode (process new data, then stop) and continuous mode. Ways to get data in: (1) Local files: use the Add data / file upload UI to create or modify a table from a small file, or upload files to a Unity Catalog volume. (2) Standard connectors in Lakeflow Connect give you more customization: Auto Loader for cloud object storage, and Kafka, Kinesis, Pub/Sub or Pulsar sources used with Structured Streaming or declarative pipelines. (3) Managed connectors in Lakeflow Connect are fully managed and built on Lakeflow pipelines, for sources such as Salesforce, Workday, ServiceNow, Google Analytics and databases like SQL Server.",
+  "connections": "The ingested data lands in Delta tables governed by Unity Catalog (Platform architecture lesson). The scheduled, triggered runs described here are orchestrated with Lakeflow Jobs in Module 4. The next lessons cover two specific incremental file-loading tools: COPY INTO and Auto Loader.",
+  "examNotes": [
+    "Objective 2.1: describe batch, streaming and incremental loading, and import data from local files and from standard and managed Lakeflow Connect connectors.",
+    "Incremental batch = scheduled or triggered run that processes only new data. Streaming = continuous run. Plain batch can reload full extracts.",
+    "Local file upload is for small, one-off files and creates a Delta table (with a preview and format settings), or lands the file in a volume.",
+    "Standard connectors = more customization (you build the pipeline). Managed connectors = fully managed, more automation, for SaaS apps and databases.",
+    "For SQL users, streaming tables with read_files are the recommended way to ingest files incrementally; COPY INTO is still the exam's tool for this pattern."
+  ],
+  "misconceptions": [
+    "Incremental does not mean streaming. An incremental batch job still starts, finishes and stops.",
+    "A managed connector is not the same as Auto Loader. Auto Loader is the standard cloud-storage connector; managed connectors cover SaaS apps and databases.",
+    "File upload through the UI is not meant for large or recurring loads."
+  ],
+  "takeaways": [
+    "Batch = load on demand or on schedule; streaming = continuous; incremental = only new data since last run.",
+    "Local upload for small one-off files; standard connectors for customization; managed connectors for hands-off SaaS and database ingestion.",
+    "Triggered pipeline runs give incremental batch; continuous pipeline mode gives streaming."
+  ]
+}

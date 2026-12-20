@@ -1,0 +1,260 @@
+[
+  {
+    "id": "dbx.m02.l01.f1",
+    "lessonId": "dbx.m02.l01",
+    "front": "Batch vs incremental batch vs streaming?",
+    "back": "Batch: load data on demand or schedule (can be a full reload). Incremental batch: scheduled/triggered run that processes only new data, then stops. Streaming: runs continuously and processes data as it arrives."
+  },
+  {
+    "id": "dbx.m02.l01.f2",
+    "lessonId": "dbx.m02.l01",
+    "front": "When is the file upload UI the right choice?",
+    "back": "For small, one-off local files. It creates or modifies a Delta table (with preview and format settings) or stores the file in a volume. Not for large or recurring loads."
+  },
+  {
+    "id": "dbx.m02.l01.f3",
+    "lessonId": "dbx.m02.l01",
+    "front": "Standard vs managed Lakeflow Connect connectors?",
+    "back": "Standard: more customization (Auto Loader, Kafka/Kinesis/Pub/Sub with Structured Streaming or declarative pipelines). Managed: fully managed, more automation, for SaaS apps (Salesforce, Workday...) and databases (SQL Server...)."
+  },
+  {
+    "id": "dbx.m02.l01.f4",
+    "lessonId": "dbx.m02.l01",
+    "front": "Pipeline triggered mode vs continuous mode?",
+    "back": "Triggered: process new data, then stop (batch / incremental batch). Continuous: keep running and process data as it arrives (streaming)."
+  },
+  {
+    "id": "dbx.m02.l01.f5",
+    "lessonId": "dbx.m02.l01",
+    "front": "Which connector type ingests files from cloud object storage?",
+    "back": "Auto Loader, the standard cloud-storage connector."
+  },
+  {
+    "id": "dbx.m02.l02.f1",
+    "lessonId": "dbx.m02.l02",
+    "front": "What does COPY INTO do?",
+    "back": "Loads files from cloud storage or a volume into a Delta table. It is retryable and idempotent: already-loaded files are skipped."
+  },
+  {
+    "id": "dbx.m02.l02.f2",
+    "lessonId": "dbx.m02.l02",
+    "front": "FORMAT_OPTIONS vs COPY_OPTIONS?",
+    "back": "FORMAT_OPTIONS = file reader settings (header, delimiter...). COPY_OPTIONS = COPY INTO behavior (mergeSchema, force)."
+  },
+  {
+    "id": "dbx.m02.l02.f3",
+    "lessonId": "dbx.m02.l02",
+    "front": "How do you make COPY INTO reload files it already loaded?",
+    "back": "COPY_OPTIONS ('force' = 'true'). This disables idempotency and can create duplicates."
+  },
+  {
+    "id": "dbx.m02.l02.f4",
+    "lessonId": "dbx.m02.l02",
+    "front": "Which clauses narrow the files COPY INTO loads?",
+    "back": "FILES = (...) for an explicit list, or PATTERN = 'glob' for a pattern."
+  },
+  {
+    "id": "dbx.m02.l02.f5",
+    "lessonId": "dbx.m02.l02",
+    "front": "COPY INTO vs Auto Loader: when to use which?",
+    "back": "COPY INTO: simpler SQL-based incremental loads (thousands of files). Auto Loader: advanced use cases and very large file volumes."
+  },
+  {
+    "id": "dbx.m02.l03.f1",
+    "lessonId": "dbx.m02.l03",
+    "front": "How do you read files with Auto Loader?",
+    "back": "spark.readStream.format(\"cloudFiles\") with cloudFiles.format set to the file type (json, csv, parquet...)."
+  },
+  {
+    "id": "dbx.m02.l03.f2",
+    "lessonId": "dbx.m02.l03",
+    "front": "What guarantees Auto Loader ingests each file once?",
+    "back": "The checkpoint location, which records the files already processed."
+  },
+  {
+    "id": "dbx.m02.l03.f3",
+    "lessonId": "dbx.m02.l03",
+    "front": "Auto Loader file detection modes?",
+    "back": "Directory listing (default, simple) and file notification (uses notification/queue services, scales better; file events are recommended). Both give exactly-once processing."
+  },
+  {
+    "id": "dbx.m02.l03.f4",
+    "lessonId": "dbx.m02.l03",
+    "front": "What does Trigger.AvailableNow do?",
+    "back": "Processes all files that arrived before the query started, then stops. The low-cost way to run Auto Loader as a scheduled batch job."
+  },
+  {
+    "id": "dbx.m02.l03.f5",
+    "lessonId": "dbx.m02.l03",
+    "front": "Which is costly in directory listing mode: availableNow or continuous triggers?",
+    "back": "Continuous triggers such as processingTime, because the whole directory is listed again and again."
+  },
+  {
+    "id": "dbx.m02.l04.f1",
+    "lessonId": "dbx.m02.l04",
+    "front": "Which option enables Auto Loader schema inference and evolution?",
+    "back": "cloudFiles.schemaLocation. The schema history is stored in a _schemas folder there."
+  },
+  {
+    "id": "dbx.m02.l04.f2",
+    "lessonId": "dbx.m02.l04",
+    "front": "How are JSON/CSV column types inferred by default?",
+    "back": "All as strings. Set cloudFiles.inferColumnTypes = true, or use cloudFiles.schemaHints for specific columns."
+  },
+  {
+    "id": "dbx.m02.l04.f3",
+    "lessonId": "dbx.m02.l04",
+    "front": "What happens in the default evolution mode when a new column appears?",
+    "back": "addNewColumns: the column is added to the schema and the stream stops with an UnknownFieldException. Restarting resumes with the new schema."
+  },
+  {
+    "id": "dbx.m02.l04.f4",
+    "lessonId": "dbx.m02.l04",
+    "front": "List the five schema evolution modes.",
+    "back": "addNewColumns (default), addNewColumnsWithTypeWidening, rescue, failOnNewColumns, none."
+  },
+  {
+    "id": "dbx.m02.l04.f5",
+    "lessonId": "dbx.m02.l04",
+    "front": "What is the _rescued_data column?",
+    "back": "A column that keeps data that did not match the schema (for example unexpected types), so data is not lost."
+  },
+  {
+    "id": "dbx.m02.l04.f6",
+    "lessonId": "dbx.m02.l04",
+    "front": "How should Auto Loader streams be run so they recover from schema-change stops?",
+    "back": "Run them with Lakeflow Jobs so they restart automatically."
+  },
+  {
+    "id": "dbx.m02.l05.f1",
+    "lessonId": "dbx.m02.l05",
+    "front": "What do managed Lakeflow Connect connectors ingest?",
+    "back": "Data from enterprise SaaS applications (Salesforce, Workday, ServiceNow...) and databases (SQL Server, MySQL, PostgreSQL, Oracle) into Unity Catalog tables."
+  },
+  {
+    "id": "dbx.m02.l05.f2",
+    "lessonId": "dbx.m02.l05",
+    "front": "Two parts of every managed connector?",
+    "back": "A connection (source access, governed in Unity Catalog) and an ingestion pipeline (built on Lakeflow pipelines, serverless by default)."
+  },
+  {
+    "id": "dbx.m02.l05.f3",
+    "lessonId": "dbx.m02.l05",
+    "front": "What does the ingestion gateway do?",
+    "back": "In standard CDC database connectors it runs continuously on classic compute, extracting changes from the source into staging; the pipeline applies them to tables."
+  },
+  {
+    "id": "dbx.m02.l05.f4",
+    "lessonId": "dbx.m02.l05",
+    "front": "CDC vs query-based database connectors?",
+    "back": "CDC reads the change log and uses a gateway. Query-based reads rows on a schedule using a cursor column and needs no gateway."
+  },
+  {
+    "id": "dbx.m02.l05.f5",
+    "lessonId": "dbx.m02.l05",
+    "front": "What can you not customize in a managed connector?",
+    "back": "The ingestion process itself. You choose objects, destination, schedule, permissions and notifications; for more control use standard connectors."
+  },
+  {
+    "id": "dbx.m02.l06.f1",
+    "lessonId": "dbx.m02.l06",
+    "front": "Required options for a JDBC read?",
+    "back": "url, dbtable (or query), and credentials (user, password) taken from secrets."
+  },
+  {
+    "id": "dbx.m02.l06.f2",
+    "lessonId": "dbx.m02.l06",
+    "front": "Which options enable a parallel JDBC read?",
+    "back": "partitionColumn, lowerBound, upperBound and numPartitions, all set together."
+  },
+  {
+    "id": "dbx.m02.l06.f3",
+    "lessonId": "dbx.m02.l06",
+    "front": "Do lowerBound and upperBound filter rows?",
+    "back": "No. They only set the partition stride; all rows are still read."
+  },
+  {
+    "id": "dbx.m02.l06.f4",
+    "lessonId": "dbx.m02.l06",
+    "front": "Where should credentials come from?",
+    "back": "Databricks secrets via dbutils.secrets.get, never plain text in code."
+  },
+  {
+    "id": "dbx.m02.l06.f5",
+    "lessonId": "dbx.m02.l06",
+    "front": "What does Databricks recommend instead of JDBC when possible?",
+    "back": "Lakehouse Federation, if it supports the source database."
+  },
+  {
+    "id": "dbx.m02.l06.f6",
+    "lessonId": "dbx.m02.l06",
+    "front": "How do you schedule notebook-based ingestion?",
+    "back": "Run the notebook as a task in a Lakeflow Job with a schedule, retries and notifications."
+  },
+  {
+    "id": "dbx.m02.l07.f1",
+    "lessonId": "dbx.m02.l07",
+    "front": "Best tool for large volumes of files in cloud storage?",
+    "back": "Auto Loader (COPY INTO for simpler SQL-based loads)."
+  },
+  {
+    "id": "dbx.m02.l07.f2",
+    "lessonId": "dbx.m02.l07",
+    "front": "Best tool for SaaS apps and supported databases?",
+    "back": "Managed Lakeflow Connect connectors: most automation, least maintenance."
+  },
+  {
+    "id": "dbx.m02.l07.f3",
+    "lessonId": "dbx.m02.l07",
+    "front": "Best option for Kafka or other message buses?",
+    "back": "Structured Streaming or Lakeflow pipelines with the Kafka (or other) source."
+  },
+  {
+    "id": "dbx.m02.l07.f4",
+    "lessonId": "dbx.m02.l07",
+    "front": "Standard vs managed connectors in one line?",
+    "back": "Standard = more customization. Managed = more automation."
+  },
+  {
+    "id": "dbx.m02.l07.f5",
+    "lessonId": "dbx.m02.l07",
+    "front": "Federation vs ingestion?",
+    "back": "Federation queries external data in place (ad hoc, proof of concept). Ingestion copies data into Delta tables for repeated, performant use."
+  },
+  {
+    "id": "dbx.m02.l08.f1",
+    "lessonId": "dbx.m02.l08",
+    "front": "Three ways to store semi-structured data?",
+    "back": "Structs/arrays/maps (typed, known schemas), JSON strings (flexible, untyped), VARIANT (flexible and optimized)."
+  },
+  {
+    "id": "dbx.m02.l08.f2",
+    "lessonId": "dbx.m02.l08",
+    "front": "How to read a nested field from a JSON string?",
+    "back": "Colon operator with dot or bracket notation, e.g. raw:store.bicycle. The result is a string until cast."
+  },
+  {
+    "id": "dbx.m02.l08.f3",
+    "lessonId": "dbx.m02.l08",
+    "front": "explode vs from_json?",
+    "back": "explode turns array elements into rows. from_json parses a JSON string into a struct using a schema."
+  },
+  {
+    "id": "dbx.m02.l08.f4",
+    "lessonId": "dbx.m02.l08",
+    "front": "Which function creates a VARIANT from JSON text?",
+    "back": "parse_json (Databricks Runtime 15.3+ for VARIANT with JSON)."
+  },
+  {
+    "id": "dbx.m02.l08.f5",
+    "lessonId": "dbx.m02.l08",
+    "front": "Key VARIANT limitations?",
+    "back": "Cannot be used for comparisons, grouping, ordering, set operations, or as partition/clustering/Z-order keys; records up to 16 MB."
+  },
+  {
+    "id": "dbx.m02.l08.f6",
+    "lessonId": "dbx.m02.l08",
+    "front": "Best practice for frequently queried nested fields?",
+    "back": "Extract them into regular, correctly typed columns."
+  }
+]

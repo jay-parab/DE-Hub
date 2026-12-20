@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m02.l05",
+  "domain": "Data Ingestion and Loading (21%) · Objective 2.4",
+  "concept": "Lakeflow Connect managed connectors ingest data from enterprise SaaS applications (Salesforce, Workday, ServiceNow and others) and databases (SQL Server, MySQL, PostgreSQL, Oracle) into Unity Catalog tables. Each connector creates a governed ingestion pipeline that runs incrementally, with no custom code.",
+  "why": "Writing and maintaining your own extraction code for each SaaS API or database is slow and fragile. Managed connectors handle authentication, incremental reads, retries and schema changes, so you configure what to ingest instead of how.",
+  "simple": "You create a connection to the source (credentials stored as a Unity Catalog connection), then create an ingestion pipeline that says which objects or tables to copy and where to put them. Databricks runs it on a schedule or continuously, picking up only changes. For most databases, a gateway reads the change log (CDC) and the pipeline applies those changes to your tables.",
+  "analogy": "A managed connector is like a courier service with a standing order. You say what to pick up, from where, and how often. The courier handles keys, routes, retries and only collects what changed. Auto Loader, by comparison, is a dock where files get dropped and you decide what to do with them.",
+  "example": {
+    "code": "# Conceptual setup (done in the UI, API or a bundle)\n# 1. Create a Unity Catalog connection to the source (stores credentials)\n# 2. Create an ingestion pipeline:\n#      source objects/tables : sales.orders, sales.customers\n#      destination catalog   : main\n#      destination schema    : bronze\n#      schedule              : every 1 hour\n# Result: Delta tables main.bronze.orders and main.bronze.customers,\n#         refreshed incrementally by the pipeline.",
+    "explanation": "You choose objects, destination, schedule and notifications. You do not write the extraction logic, because the connector is fully managed. The pipeline is governed by Unity Catalog and runs on serverless compute by default."
+  },
+  "howItWorks": "Every managed connector uses a connection (source details and credentials, governed in Unity Catalog) and an ingestion pipeline built on Lakeflow pipelines. Pipelines run on serverless compute by default and ingest incrementally. There are two families. SaaS connectors (for example Salesforce, Workday, ServiceNow, Google Analytics, SharePoint) pull from application APIs, often using a cursor column to find new or changed records. Database connectors come in two styles: CDC connectors (for example SQL Server, MySQL, PostgreSQL, Oracle) read the database's change log, and in the standard architecture an ingestion gateway runs continuously on classic compute inside your network, extracting changes into a staging volume while the ingestion pipeline applies them to the destination tables; query-based connectors read rows on a schedule using a cursor column and need no gateway. As a managed service, a failing connector automatically retries with exponential backoff. You can choose which objects to ingest, the destination, schedule, permissions and notifications, but you cannot change the ingestion logic itself. If you need that control, use standard connectors (Auto Loader, Structured Streaming, Lakeflow pipelines) instead. Managed connectors can be created in the UI, with the API, or with Declarative Automation Bundles, and are in different release states (GA, preview, beta), so availability varies by connector.",
+  "connections": "Managed connectors are the 'more automation' end of the ingestion options from the batch/streaming/incremental lesson, and the opposite of hands-on tools such as Auto Loader. The destination tables are Unity Catalog tables, so they inherit governance. The next lessons cover JDBC/REST code-based ingestion and how to choose among all these tools.",
+  "examNotes": [
+    "Objective 2.4: configure Lakeflow Connect to ingest from enterprise sources (SaaS applications and databases).",
+    "Managed connector = connection + ingestion pipeline, governed by Unity Catalog, serverless by default, incremental.",
+    "Standard CDC database connectors add an ingestion gateway (classic compute) and staging storage; query-based connectors have no gateway.",
+    "You configure objects, destination, schedule and notifications. You cannot customize the ingestion process itself.",
+    "For more customization use standard connectors: Auto Loader, Structured Streaming or Lakeflow pipelines.",
+    "Connectors can be created via UI, API or Declarative Automation Bundles."
+  ],
+  "misconceptions": [
+    "Managed connectors do not write back to the source system. They ingest into Databricks.",
+    "A managed connector is not just a scheduled COPY INTO. It handles incremental reads, retries and (for databases) change data capture for you.",
+    "Not every managed connector is generally available. Some are in preview or beta."
+  ],
+  "takeaways": [
+    "Managed connectors = fully managed ingestion from SaaS apps and databases into Unity Catalog tables.",
+    "Database CDC connectors use an ingestion gateway plus an ingestion pipeline; query-based ones use neither a gateway nor a log.",
+    "Choose them for automation; choose standard connectors when you need customization."
+  ]
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "dbx.m03.l01.f1",
+    "lessonId": "dbx.m03.l01",
+    "front": "Bronze vs silver vs gold?",
+    "back": "Bronze = raw ingested data; silver = cleaned, validated, conformed; gold = business-level aggregates."
+  },
+  {
+    "id": "dbx.m03.l01.f2",
+    "lessonId": "dbx.m03.l01",
+    "front": "Typical cleaning steps for silver?",
+    "back": "Cast types, handle nulls, standardize values, filter invalid rows, deduplicate."
+  },
+  {
+    "id": "dbx.m03.l01.f3",
+    "lessonId": "dbx.m03.l01",
+    "front": "What happens when a cast fails?",
+    "back": "The value becomes null by default, so check null counts after casting."
+  },
+  {
+    "id": "dbx.m03.l01.f4",
+    "lessonId": "dbx.m03.l01",
+    "front": "Null handling calls?",
+    "back": "na.fill (replace), na.drop (remove rows), coalesce (first non-null), filter with isNull/isNotNull."
+  },
+  {
+    "id": "dbx.m03.l01.f5",
+    "lessonId": "dbx.m03.l01",
+    "front": "Why keep bronze unchanged?",
+    "back": "So you can reprocess from the raw record if cleaning logic changes."
+  },
+  {
+    "id": "dbx.m03.l02.f1",
+    "lessonId": "dbx.m03.l02",
+    "front": "Default join type?",
+    "back": "Inner."
+  },
+  {
+    "id": "dbx.m03.l02.f2",
+    "lessonId": "dbx.m03.l02",
+    "front": "What does a broadcast join do?",
+    "back": "Sends the small table to every executor so the large table avoids a shuffle."
+  },
+  {
+    "id": "dbx.m03.l02.f3",
+    "lessonId": "dbx.m03.l02",
+    "front": "union vs unionByName?",
+    "back": "union matches columns by position; unionByName matches by name. Neither deduplicates."
+  },
+  {
+    "id": "dbx.m03.l02.f4",
+    "lessonId": "dbx.m03.l02",
+    "front": "Left semi vs left anti?",
+    "back": "Semi: left rows that have a match. Anti: left rows with no match."
+  },
+  {
+    "id": "dbx.m03.l02.f5",
+    "lessonId": "dbx.m03.l02",
+    "front": "UNION vs UNION ALL?",
+    "back": "UNION removes duplicates; UNION ALL keeps them."
+  },
+  {
+    "id": "dbx.m03.l03.f1",
+    "lessonId": "dbx.m03.l03",
+    "front": "Core column operations?",
+    "back": "withColumn (add/replace), drop, withColumnRenamed, select, filter/where."
+  },
+  {
+    "id": "dbx.m03.l03.f2",
+    "lessonId": "dbx.m03.l03",
+    "front": "explode vs explode_outer?",
+    "back": "explode drops rows with null or empty arrays; explode_outer keeps them with null."
+  },
+  {
+    "id": "dbx.m03.l03.f3",
+    "lessonId": "dbx.m03.l03",
+    "front": "What does split return?",
+    "back": "An array; index it (for example [0]) to get parts."
+  },
+  {
+    "id": "dbx.m03.l03.f4",
+    "lessonId": "dbx.m03.l03",
+    "front": "Are DataFrames mutable?",
+    "back": "No. Each transformation returns a new DataFrame, and execution is lazy until an action."
+  },
+  {
+    "id": "dbx.m03.l03.f5",
+    "lessonId": "dbx.m03.l03",
+    "front": "filter vs where?",
+    "back": "They are aliases of the same operation."
+  },
+  {
+    "id": "dbx.m03.l04.f1",
+    "lessonId": "dbx.m03.l04",
+    "front": "distinct vs dropDuplicates?",
+    "back": "distinct: identical in all columns. dropDuplicates(cols): duplicates by chosen columns."
+  },
+  {
+    "id": "dbx.m03.l04.f2",
+    "lessonId": "dbx.m03.l04",
+    "front": "count('*') vs count(col)?",
+    "back": "count('*') counts all rows; count(col) skips nulls."
+  },
+  {
+    "id": "dbx.m03.l04.f3",
+    "lessonId": "dbx.m03.l04",
+    "front": "approx_count_distinct vs countDistinct?",
+    "back": "approx is faster and uses less memory but is approximate; countDistinct is exact."
+  },
+  {
+    "id": "dbx.m03.l04.f4",
+    "lessonId": "dbx.m03.l04",
+    "front": "How to keep the latest row per key?",
+    "back": "row_number() over a window partitioned by key and ordered by timestamp desc; keep row 1."
+  },
+  {
+    "id": "dbx.m03.l04.f5",
+    "lessonId": "dbx.m03.l04",
+    "front": "Summary statistics methods?",
+    "back": "describe() (count, mean, stddev, min, max) and summary() (adds percentiles)."
+  },
+  {
+    "id": "dbx.m03.l05.f1",
+    "lessonId": "dbx.m03.l05",
+    "front": "Default shuffle partitions?",
+    "back": "200 in open-source Spark (spark.sql.shuffle.partitions). Set to auto on Databricks for auto-optimized shuffle."
+  },
+  {
+    "id": "dbx.m03.l05.f2",
+    "lessonId": "dbx.m03.l05",
+    "front": "What can AQE do at runtime?",
+    "back": "Coalesce small shuffle partitions, switch sort-merge joins to broadcast joins, and handle skewed joins. On by default."
+  },
+  {
+    "id": "dbx.m03.l05.f3",
+    "lessonId": "dbx.m03.l05",
+    "front": "autoBroadcastJoinThreshold?",
+    "back": "Maximum table size broadcast automatically; 10 MB by default in open-source Spark; -1 disables."
+  },
+  {
+    "id": "dbx.m03.l05.f4",
+    "lessonId": "dbx.m03.l05",
+    "front": "repartition vs coalesce?",
+    "back": "repartition: full shuffle, increase or decrease or by key. coalesce: no full shuffle, only decreases."
+  },
+  {
+    "id": "dbx.m03.l05.f5",
+    "lessonId": "dbx.m03.l05",
+    "front": "What causes spills to disk?",
+    "back": "Partitions too large for executor memory; more (smaller) partitions can help."
+  },
+  {
+    "id": "dbx.m03.l06.f1",
+    "lessonId": "dbx.m03.l06",
+    "front": "View vs materialized view?",
+    "back": "View stores only the query (recomputed each read). Materialized view stores the precomputed result (faster reads, more storage, refreshed)."
+  },
+  {
+    "id": "dbx.m03.l06.f2",
+    "lessonId": "dbx.m03.l06",
+    "front": "What is a streaming table?",
+    "back": "A managed table with streaming processing logic; each record from an incrementally growing source is processed once."
+  },
+  {
+    "id": "dbx.m03.l06.f3",
+    "lessonId": "dbx.m03.l06",
+    "front": "Which object accepts INSERT/UPDATE/DELETE/MERGE?",
+    "back": "A Delta table."
+  },
+  {
+    "id": "dbx.m03.l06.f4",
+    "lessonId": "dbx.m03.l06",
+    "front": "Typical medallion usage?",
+    "back": "Streaming tables for ingestion and silver; materialized views for gold aggregations."
+  },
+  {
+    "id": "dbx.m03.l06.f5",
+    "lessonId": "dbx.m03.l06",
+    "front": "Changing streaming table logic?",
+    "back": "Existing rows keep the old logic until a full refresh."
+  },
+  {
+    "id": "dbx.m03.l07.f1",
+    "lessonId": "dbx.m03.l07",
+    "front": "Three expectation actions?",
+    "back": "Warn (default): keep and record. Drop: remove invalid rows. Fail: stop the update."
+  },
+  {
+    "id": "dbx.m03.l07.f2",
+    "lessonId": "dbx.m03.l07",
+    "front": "Python expectation decorators?",
+    "back": "expect, expect_or_drop, expect_or_fail (and expect_all, expect_all_or_drop, expect_all_or_fail)."
+  },
+  {
+    "id": "dbx.m03.l07.f3",
+    "lessonId": "dbx.m03.l07",
+    "front": "SQL expectation syntax?",
+    "back": "CONSTRAINT name EXPECT (condition) [ON VIOLATION DROP ROW | FAIL UPDATE]."
+  },
+  {
+    "id": "dbx.m03.l07.f4",
+    "lessonId": "dbx.m03.l07",
+    "front": "Where do expectation metrics appear?",
+    "back": "Pipeline UI Data quality tab and the pipeline event log (not recorded for fail)."
+  },
+  {
+    "id": "dbx.m03.l07.f5",
+    "lessonId": "dbx.m03.l07",
+    "front": "Enforcing rules outside pipelines?",
+    "back": "Delta CHECK and NOT NULL constraints, or filter invalid rows into a quarantine table."
+  }
+]

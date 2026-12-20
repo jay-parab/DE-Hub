@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m04.l01",
+  "domain": "Working with Lakeflow Jobs (16%) · Objective 4.1",
+  "concept": "Control flow decides which tasks in a Lakeflow Job run, in what order, and what happens when something fails. The main tools are retries, Run if conditions on dependencies, If/else condition tasks for branching, For each tasks for looping, and disabled tasks.",
+  "why": "Real pipelines hit transient errors, optional steps, and many similar inputs. Control flow lets one job handle these cases automatically instead of someone re-running tasks by hand.",
+  "simple": "Retries re-run a failed task a set number of times. Run if lets a downstream task run depending on upstream results (for example only if something failed, to send an alert). If/else branches on a value. For each repeats a task for each item in a list. Disabled tasks are skipped without being deleted.",
+  "analogy": "A job is like a morning routine with rules. If the kettle fails, try again twice (retries). If the toast burns, run the fire alarm routine (run if failed). If it is a weekday, take the work path, else the weekend path (if/else). For each guest, set a place at the table (for each).",
+  "example": {
+    "code": "# Task values pass results between tasks (inside a notebook task)\ndbutils.jobs.taskValues.set(key=\"bad_records\", value=42)\n\n# Job definition sketch (YAML as in a bundle)\n# tasks:\n#   - task_key: ingest\n#     notebook_task: {notebook_path: /jobs/ingest}\n#     max_retries: 2\n#   - task_key: check\n#     depends_on: [{task_key: ingest}]\n#     condition_task:\n#       op: GREATER_THAN\n#       left: \"{{tasks.ingest.values.bad_records}}\"\n#       right: \"0\"\n#   - task_key: alert\n#     depends_on: [{task_key: check, outcome: \"true\"}]\n#     notebook_task: {notebook_path: /jobs/alert}",
+    "explanation": "ingest retries up to twice if it fails. A task value carries the bad record count to the condition task. The alert task only runs when the condition evaluates to true."
+  },
+  "howItWorks": "Retries: if you set a retry count on a task, the task restarts up to that number of times when it hits an error; if you set both timeout and retries, the timeout applies to each retry. Not every job configuration supports retries, and some features, such as schema evolution with Structured Streaming in Auto Loader, assume you run jobs with retries so the stream can restart. Continuous jobs retry with exponential backoff. Run if dependencies decide whether a task runs based on the outcome of its upstream tasks: All succeeded (default), At least one succeeded, None failed, All done (run regardless of outcome), At least one failed, All failed. A task whose condition is not met is marked Excluded. If/else condition task: runs part of the job graph based on a boolean expression comparing values (task values, job parameters or dynamic value references) with ==, !=, >, >=, <, <=. Downstream tasks depend on the condition's true or false outcome. The condition task needs no cluster and does not support retries or notifications. For each task: runs a nested task in a loop, passing a different set of parameters to each iteration; the nested task is one of the standard task types. Disabled tasks: skip a task at run time without removing it; its configuration and history are kept, and downstream tasks are evaluated against their Run if conditions. Task values (dbutils.jobs.taskValues.set and get) let a task pass small results to later tasks.",
+  "connections": "Retries and restarts support the Auto Loader schema evolution behavior from Module 2. Task dependencies and task types are covered next, and triggers decide when the whole job starts.",
+  "examNotes": [
+    "Objective 4.1: control flow in Lakeflow Jobs: retries, branching and looping.",
+    "Retries: a task restarts up to the configured number of times after an error; timeout applies to each retry.",
+    "Run if options: all succeeded (default), at least one succeeded, none failed, all done, at least one failed, all failed.",
+    "If/else condition tasks compare values with ==, !=, >, >=, <, <=; downstream tasks depend on true or false outcome.",
+    "For each runs a nested task once per input item with different parameters.",
+    "Disabled tasks are skipped but keep configuration and history."
+  ],
+  "misconceptions": [
+    "Run if does not branch on data values; use an If/else task for that.",
+    "An If/else condition task does not run on a cluster and cannot be retried.",
+    "Disabling a task is not deleting it."
+  ],
+  "takeaways": [
+    "Retries for transient errors; Run if for outcomes; If/else for values; For each for loops.",
+    "Default Run if is all succeeded.",
+    "Use task values to pass results to conditions."
+  ]
+}

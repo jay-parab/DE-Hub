@@ -1,0 +1,122 @@
+[
+  {
+    "id": "dbx.m05.l01.f1",
+    "lessonId": "dbx.m05.l01",
+    "front": "What are Git folders?",
+    "back": "Workspace folders linked to a remote Git repository (formerly Repos); clone, branch, commit, push, pull."
+  },
+  {
+    "id": "dbx.m05.l01.f2",
+    "lessonId": "dbx.m05.l01",
+    "front": "Standard Git folders workflow?",
+    "back": "Clone, create a feature branch from main, commit and push, open a pull request, merge, pull again."
+  },
+  {
+    "id": "dbx.m05.l01.f3",
+    "lessonId": "dbx.m05.l01",
+    "front": "Rule for production Git folders?",
+    "back": "Updated programmatically when PRs merge into the deployment branch; not edited interactively."
+  },
+  {
+    "id": "dbx.m05.l01.f4",
+    "lessonId": "dbx.m05.l01",
+    "front": "What do Databricks recommend for CI/CD packaging?",
+    "back": "Declarative Automation Bundles."
+  },
+  {
+    "id": "dbx.m05.l01.f5",
+    "lessonId": "dbx.m05.l01",
+    "front": "Why pull regularly?",
+    "back": "Avoid integration problems and conflicts; pulling notebook changes resets notebook state."
+  },
+  {
+    "id": "dbx.m05.l02.f1",
+    "lessonId": "dbx.m05.l02",
+    "front": "What is databricks.yml?",
+    "back": "The bundle configuration file: bundle name (required), resources, variables, targets and more."
+  },
+  {
+    "id": "dbx.m05.l02.f2",
+    "lessonId": "dbx.m05.l02",
+    "front": "How to reference a bundle variable?",
+    "back": "${var.name}; set per target, with --var, or via BUNDLE_VAR_name environment variable."
+  },
+  {
+    "id": "dbx.m05.l02.f3",
+    "lessonId": "dbx.m05.l02",
+    "front": "What do targets do?",
+    "back": "Define environments (dev, prod) with workspace settings and overrides; one can be default: true."
+  },
+  {
+    "id": "dbx.m05.l02.f4",
+    "lessonId": "dbx.m05.l02",
+    "front": "Development vs production mode?",
+    "back": "Development prefixes resource names and pauses schedules and triggers; production mode is for production deployments."
+  },
+  {
+    "id": "dbx.m05.l02.f5",
+    "lessonId": "dbx.m05.l02",
+    "front": "Formerly named?",
+    "back": "Declarative Automation Bundles were formerly Databricks Asset Bundles."
+  },
+  {
+    "id": "dbx.m05.l03.f1",
+    "lessonId": "dbx.m05.l03",
+    "front": "Promotion across environments?",
+    "back": "Deploy the same bundle to dev, staging and prod targets with per-target overrides."
+  },
+  {
+    "id": "dbx.m05.l03.f2",
+    "lessonId": "dbx.m05.l03",
+    "front": "Who should deploy to production?",
+    "back": "CI/CD using a service principal, with credentials in CI secrets."
+  },
+  {
+    "id": "dbx.m05.l03.f3",
+    "lessonId": "dbx.m05.l03",
+    "front": "deploy vs run?",
+    "back": "deploy creates or updates resources; run starts a job or pipeline."
+  },
+  {
+    "id": "dbx.m05.l03.f4",
+    "lessonId": "dbx.m05.l03",
+    "front": "Where do environment differences belong?",
+    "back": "Target overrides and variables, not separate code copies."
+  },
+  {
+    "id": "dbx.m05.l03.f5",
+    "lessonId": "dbx.m05.l03",
+    "front": "Remove deployed resources?",
+    "back": "databricks bundle destroy."
+  },
+  {
+    "id": "dbx.m05.l04.f1",
+    "lessonId": "dbx.m05.l04",
+    "front": "Core bundle CLI commands?",
+    "back": "init, validate, deploy, run, destroy (plus summary, generate)."
+  },
+  {
+    "id": "dbx.m05.l04.f2",
+    "lessonId": "dbx.m05.l04",
+    "front": "Select a target?",
+    "back": "-t <target>; default target is used if omitted."
+  },
+  {
+    "id": "dbx.m05.l04.f3",
+    "lessonId": "dbx.m05.l04",
+    "front": "What does validate do?",
+    "back": "Checks bundle configuration; deploys and runs nothing."
+  },
+  {
+    "id": "dbx.m05.l04.f4",
+    "lessonId": "dbx.m05.l04",
+    "front": "CLI authentication in CI?",
+    "back": "Service principal OAuth credentials via environment variables, stored as CI secrets."
+  },
+  {
+    "id": "dbx.m05.l04.f5",
+    "lessonId": "dbx.m05.l04",
+    "front": "Typical CI order?",
+    "back": "Validate (and test), deploy, then optionally run."
+  }
+]

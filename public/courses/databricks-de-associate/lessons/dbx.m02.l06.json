@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m02.l06",
+  "domain": "Data Ingestion and Loading (21%) · Objective 2.5",
+  "concept": "When no connector fits, you can write ingestion code in a notebook: read from a database with the Spark JDBC data source, or call a REST API with an HTTP client library, and write the result to a Delta table. A Lakeflow Job then runs that notebook on a schedule.",
+  "why": "Some sources are small, unusual or in-house, with no managed or standard connector. Code-based ingestion gives you full control, at the price of writing and maintaining it yourself, including credentials, paging, retries and incremental logic.",
+  "simple": "For a database: spark.read.format('jdbc') with the JDBC URL, the table or query, and credentials from secrets. For a REST API: use Python requests to fetch JSON (handling pages and errors), turn it into a DataFrame, and write it to a table. Then schedule the notebook as a task in a Lakeflow Job.",
+  "analogy": "This is cooking from scratch instead of ordering a meal kit. You choose every ingredient and step, which is flexible, but you shop, cook and clean up yourself. The job scheduler is the alarm clock that makes you cook at the same time every day.",
+  "example": {
+    "code": "user = dbutils.secrets.get(scope=\"jdbc\", key=\"username\")\npwd  = dbutils.secrets.get(scope=\"jdbc\", key=\"password\")\n\ndf = (spark.read.format(\"jdbc\")\n  .option(\"url\", \"jdbc:postgresql://host:5432/shop\")\n  .option(\"dbtable\", \"public.orders\")\n  .option(\"user\", user)\n  .option(\"password\", pwd)\n  .option(\"partitionColumn\", \"order_id\")\n  .option(\"lowerBound\", 1)\n  .option(\"upperBound\", 1000000)\n  .option(\"numPartitions\", 8)\n  .load())\n\ndf.write.mode(\"append\").saveAsTable(\"main.bronze.orders\")",
+    "explanation": "Credentials come from Databricks secrets, never from the code. partitionColumn with lowerBound, upperBound and numPartitions makes Spark read the table in parallel. The bounds only decide the partition ranges; they do not filter rows."
+  },
+  "howItWorks": "JDBC (Java Database Connectivity) is the Spark data source for relational databases. Required options are the JDBC URL and either dbtable (a table name, or any valid FROM-clause subquery in parentheses with an alias) or query. Without partition options, Spark reads through a single connection, which can be slow. To read in parallel, set partitionColumn, lowerBound, upperBound and numPartitions together; Spark then issues one query per partition. lowerBound and upperBound set the partition stride and do not filter rows. You cannot combine query with partitionColumn; use a dbtable subquery instead. fetchsize controls how many rows each round trip returns. Store usernames and passwords in Databricks secrets, and make sure the cluster can reach the database over the network. Databricks recommends Lakehouse Federation instead of JDBC when your source database supports it, because it gives Unity Catalog governance and query pushdown. ODBC is a similar standard used mostly by external tools and clients to connect to Databricks. REST APIs are called from Python (for example with the requests library): handle authentication, pagination, rate limits and errors, then create a DataFrame from the JSON and write it to a Delta table. Because this is custom code, you also own the incremental logic, for example by keeping a watermark of the last loaded timestamp. A Lakeflow Job runs the notebook as a task on a schedule or trigger, with retries and notifications.",
+  "connections": "This is the 'custom code' end of the ingestion options, opposite to managed connectors. The orchestration piece is Lakeflow Jobs (Module 4: tasks, schedules, retries). Secrets and networking tie back to Unity Catalog governance and the compute plane from Module 1.",
+  "examNotes": [
+    "Objective 2.5: use JDBC/ODBC or REST clients in notebooks to ingest, orchestrated with Lakeflow Jobs.",
+    "JDBC options: url, dbtable or query, user, password. Parallel reads need partitionColumn + lowerBound + upperBound + numPartitions together.",
+    "lowerBound/upperBound do not filter rows; they only set the partition stride.",
+    "Store credentials with Databricks secrets (dbutils.secrets.get), never in plain text.",
+    "If Lakehouse Federation supports the source database, Databricks recommends it over JDBC.",
+    "Notebook ingestion is custom: you handle pagination, retries and incremental logic yourself; a Lakeflow Job provides the schedule."
+  ],
+  "misconceptions": [
+    "A JDBC read with no partition options is not parallel. It uses a single connection.",
+    "numPartitions alone does not split a JDBC read on a column; it needs partitionColumn and the bounds as well.",
+    "Putting a password in the notebook is not acceptable even for a quick test; use secrets."
+  ],
+  "takeaways": [
+    "JDBC for databases, requests (REST) for APIs; both are code you own.",
+    "Parallel JDBC reads need partitionColumn, lowerBound, upperBound and numPartitions together.",
+    "Use secrets for credentials and a Lakeflow Job to schedule the notebook."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m03.l02",
+  "domain": "Data Transformation and Modeling (22%) · Objective 3.2",
+  "concept": "Joins combine DataFrames by matching keys (inner, left, right, full, cross); a broadcast join sends a small table to every executor to avoid a shuffle; a union stacks DataFrames with the same columns on top of each other.",
+  "why": "Real data lives in separate tables: orders, customers, products. Choosing the right join type decides which rows survive, and choosing the right strategy decides whether a query takes seconds or hours.",
+  "simple": "Inner join keeps only matching rows. Left join keeps all left rows and fills non-matches with nulls. Cross join pairs every row with every row. Union appends rows from one DataFrame to another. Broadcast a small table so the big one does not need to shuffle.",
+  "analogy": "An inner join is the guests who appear on both the invitation list and the arrival list. A left join is the full invitation list with a mark for who arrived. A broadcast join is handing every waiter a copy of the small seating chart instead of sending guests across the room to look at one.",
+  "example": {
+    "code": "from pyspark.sql import functions as F\n\no = spark.table(\"main.silver.orders\")\nc = spark.table(\"main.silver.customers\")\n\n# multi-key left join with a broadcast hint\nj = o.join(F.broadcast(c), on=[\"customer_id\", \"region\"], how=\"left\")\n\n# stack two DataFrames with the same schema by column name\nall_orders = o.unionByName(spark.table(\"main.silver.orders_archive\"))",
+    "explanation": "The join uses two key columns, and broadcast() hints that the customers table is small enough to send to all executors. unionByName matches columns by name instead of position."
+  },
+  "howItWorks": "Join types: inner (default), left (left_outer), right, full (outer), left semi (rows in left with a match), left anti (rows in left with no match), and cross (Cartesian product). Join on a column name list to avoid duplicate key columns, or on an expression such as a.id == b.id, which keeps both columns. Multi-key joins combine conditions with & or a list of column names. Spark picks a join strategy: a broadcast hash join when one side is small (below spark.sql.autoBroadcastJoinThreshold, 10 MB by default) or when you add the broadcast() hint; otherwise a shuffle (sort-merge) join. Union: union() matches columns by position; unionByName() matches by name (and allowFlexibleSchema options exist for missing columns); neither removes duplicates, so use distinct() or dropDuplicates() afterwards if needed. In SQL use JOIN ... ON, CROSS JOIN, UNION ALL (keeps duplicates) and UNION (removes duplicates).",
+  "connections": "The broadcast threshold is revisited in the Spark tuning lesson. Join-based silver tables come from cleaning (previous lesson) and feed gold tables.",
+  "examNotes": [
+    "Objective 3.2: combine DataFrames with inner, left, broadcast and cross joins, multi-key joins and unions.",
+    "Default join type is inner.",
+    "broadcast(df) sends a small DataFrame to all executors and avoids shuffling the large side.",
+    "union() is by position; unionByName() is by column name. Neither deduplicates.",
+    "SQL UNION removes duplicates; UNION ALL keeps them.",
+    "Left anti join finds rows with no match; left semi keeps rows that have a match without adding columns."
+  ],
+  "misconceptions": [
+    "union does not match by column name; it matches by position.",
+    "A cross join is not the same as an inner join without a condition in intent; it multiplies row counts and is usually unwanted.",
+    "A broadcast hint does not guarantee a broadcast if the table is too large to collect."
+  ],
+  "takeaways": [
+    "Inner keeps matches; left keeps all left rows; cross multiplies.",
+    "Broadcast small tables to avoid shuffles.",
+    "unionByName is safer than union when column order may differ."
+  ]
+}

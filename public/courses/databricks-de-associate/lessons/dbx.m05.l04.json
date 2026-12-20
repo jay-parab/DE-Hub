@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m05.l04",
+  "domain": "Implementing CI/CD (10%) · Objective 5.4",
+  "concept": "The Databricks CLI bundle commands automate the lifecycle: init creates a project from a template, validate checks configuration, deploy pushes resources to a target, run starts a job or pipeline, and destroy removes deployed resources. They are used both locally and inside CI/CD pipelines such as GitHub Actions.",
+  "why": "Automation needs scriptable, repeatable commands. The CLI lets CI run the same validate and deploy steps on every merge instead of relying on someone clicking through the UI.",
+  "simple": "Run databricks bundle validate to catch configuration mistakes early. databricks bundle deploy -t <target> creates or updates the resources. databricks bundle run -t <target> <resource_key> starts a job or pipeline. In CI, install the CLI, authenticate with a service principal, then run validate and deploy.",
+  "analogy": "The CLI is a remote control with a few clear buttons: check the blueprint (validate), build it (deploy), switch it on (run), tear it down (destroy). CI is a robot that presses the same buttons every time code is merged.",
+  "example": {
+    "code": "# CI job steps (GitHub Actions style)\n- uses: databricks/setup-cli@main\n- run: databricks bundle validate -t prod\n  env:\n    DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}\n    DATABRICKS_CLIENT_ID: ${{ secrets.SP_CLIENT_ID }}\n    DATABRICKS_CLIENT_SECRET: ${{ secrets.SP_CLIENT_SECRET }}\n- run: databricks bundle deploy -t prod\n  env: { ... same variables ... }\n- run: databricks bundle run -t prod orders_job",
+    "explanation": "The CLI is set up in the pipeline, credentials come from encrypted secrets for a service principal, and the standard commands validate, deploy and optionally run the job."
+  },
+  "howItWorks": "The CLI bundle commands create, validate, deploy, run and destroy bundles. databricks bundle init creates a bundle from a template. databricks bundle validate, run from the bundle project root, verifies that the configuration files are valid before deploying or running anything. databricks bundle deploy deploys resources and artifacts to the target workspace; without -t it uses the target marked default: true, and -t <target> selects another. databricks bundle run -t <target> <resource_key> runs a job or pipeline defined in the bundle (for example the job key hello_job). databricks bundle destroy deletes the resources and artifacts deployed by the bundle. Other helpful commands include databricks bundle summary to see deployed resources and databricks bundle generate to create configuration from an existing job or pipeline. Authentication in automation: use a service principal with OAuth machine-to-machine credentials, supplied through environment variables (DATABRICKS_HOST, DATABRICKS_CLIENT_ID, DATABRICKS_CLIENT_SECRET) or a configuration profile; store credentials in the CI system's secrets, never in the repository. A typical CI workflow runs on pull requests (validate and tests) and on merge to main (deploy to staging or prod). External CI tools such as GitHub Actions, Azure DevOps or Jenkins can all call the CLI. The workspace also offers a UI for bundles in Git folders (preview) for ad hoc work.",
+  "connections": "This lesson ties together Git (first lesson), bundle configuration (second) and promotion (third). Authentication with service principals connects to the identity and governance material in Module 7.",
+  "examNotes": [
+    "Objective 5.4: use the Databricks CLI to validate, deploy and manage bundles in automation.",
+    "Commands: bundle init, validate, deploy, run, destroy (also summary and generate).",
+    "-t selects the target; the default target is used if -t is omitted.",
+    "bundle run takes the resource key of a job or pipeline.",
+    "In CI, authenticate with a service principal using secrets; never commit credentials.",
+    "validate before deploy; deploy does not run the job."
+  ],
+  "misconceptions": [
+    "validate does not deploy or run anything; it only checks configuration.",
+    "deploy and run are separate steps.",
+    "Personal access tokens of an individual are not the recommended identity for production automation."
+  ],
+  "takeaways": [
+    "init, validate, deploy, run, destroy.",
+    "Select environments with -t.",
+    "CI uses a service principal and secrets."
+  ]
+}

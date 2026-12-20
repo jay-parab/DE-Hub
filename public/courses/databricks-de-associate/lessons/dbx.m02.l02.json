@@ -1,0 +1,31 @@
+{
+  "id": "dbx.m02.l02",
+  "domain": "Data Ingestion and Loading (21%) · Objective 2.2",
+  "concept": "COPY INTO is a SQL command that loads files from cloud storage or a Unity Catalog volume into a Delta table. It is retryable and idempotent: files that were already loaded are skipped on the next run.",
+  "why": "Loading files with a plain INSERT or CTAS every time would reload everything or force you to track which files you have already processed. COPY INTO keeps track for you, so you can schedule the same statement repeatedly and only new files are loaded.",
+  "simple": "You point COPY INTO at a folder, tell it the file format, and it appends the contents of new files into the target table. Run it again tomorrow and it loads only the files that arrived since.",
+  "analogy": "Imagine an inbox clerk with a ticked-off list. Every morning the clerk goes through the inbox tray, files only the letters that are not yet ticked, and ticks them. If the clerk is interrupted and starts again, nothing is filed twice.",
+  "example": {
+    "code": "CREATE TABLE IF NOT EXISTS main.bronze.orders;\n\nCOPY INTO main.bronze.orders\nFROM '/Volumes/main/raw/landing/orders/'\nFILEFORMAT = CSV\nFORMAT_OPTIONS ('header' = 'true', 'inferSchema' = 'true')\nCOPY_OPTIONS ('mergeSchema' = 'true');",
+    "explanation": "The empty placeholder table lets COPY INTO infer the schema because mergeSchema is true. FILEFORMAT says what the files are, FORMAT_OPTIONS are reader options for that format, and COPY_OPTIONS control COPY INTO itself. Run the same statement again and already loaded files are skipped."
+  },
+  "howItWorks": "COPY INTO reads files from a source location (cloud object storage reached through a Unity Catalog external location, or a volume) and writes them into a Delta target table. The target table must exist; it can be an empty placeholder when schema inference is used with mergeSchema. FILEFORMAT is required and supports formats such as CSV, JSON, XML, Avro, ORC, Parquet, text and binary files. You can narrow the input with FILES = (...) or PATTERN = 'glob'. FORMAT_OPTIONS pass options to the file reader (for example header for CSV). COPY_OPTIONS change how the command behaves, such as mergeSchema to evolve the table schema, or force = true to disable idempotency and reload files that were already loaded. VALIDATE can check the data without writing it. Because the operation is idempotent and retryable, it is safe to put in a scheduled job.",
+  "connections": "The target is a Delta table in Unity Catalog and the source often sits in a volume (Platform architecture lesson). COPY INTO is the SQL-first option for incremental file loading; the next lessons cover Auto Loader, which suits larger and more advanced cases. Both are usually run by Lakeflow Jobs (Module 4).",
+  "examNotes": [
+    "Objective 2.2: use COPY INTO to incrementally load files from cloud object storage into Unity Catalog tables.",
+    "Idempotent: files already loaded are skipped, so re-running does not create duplicates. COPY_OPTIONS ('force' = 'true') turns this off.",
+    "FORMAT_OPTIONS = reader settings (header, delimiter...). COPY_OPTIONS = behaviour of COPY INTO (mergeSchema, force).",
+    "Good fit: SQL users and sources with thousands of files. Auto Loader is recommended for more advanced use cases and very large file counts.",
+    "Reading from cloud storage through Unity Catalog needs access via an external location or volume (READ FILES permission on an external location)."
+  ],
+  "misconceptions": [
+    "COPY INTO is not a streaming command. It runs, loads new files and ends.",
+    "Idempotent does not mean it updates changed files. It skips files it has already loaded.",
+    "COPY INTO does not delete the source files after loading."
+  ],
+  "takeaways": [
+    "COPY INTO loads files into a Delta table and skips files it has already loaded.",
+    "FILEFORMAT, FORMAT_OPTIONS and COPY_OPTIONS each have a different job.",
+    "Use it for scheduled SQL-based incremental loads; use Auto Loader for more advanced, larger-scale ingestion."
+  ]
+}

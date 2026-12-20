@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m02.l04",
+  "domain": "Data Ingestion and Loading (21%) · Objective 2.3",
+  "concept": "Schema enforcement means incoming data must match the expected schema. Schema evolution means the schema is allowed to change over time. Auto Loader can infer the schema, track it, evolve it when new columns appear, and rescue data that does not fit instead of losing it.",
+  "why": "Source systems change. A new column appears, or a value arrives with the wrong type. Without a plan, pipelines either break at 2 a.m. or silently drop data. Auto Loader's schema settings let you decide on purpose what happens.",
+  "simple": "Give Auto Loader a schemaLocation and it infers the schema and remembers it. When a new column shows up, the evolution mode decides whether the stream adds the column, rescues the extra data, fails, or ignores it. Anything that does not match is kept in a special _rescued_data column, so nothing is thrown away.",
+  "analogy": "Picture a form scanner at a clinic. The form template is the schema. If a new box appears on the form, you can update the template (addNewColumns), keep the new box's content in a side folder (rescue), stop the line until someone decides (failOnNewColumns), or ignore the box (none). Handwriting that cannot be read as a number goes in the side folder rather than in the bin.",
+  "example": {
+    "code": "(spark.readStream\n  .format(\"cloudFiles\")\n  .option(\"cloudFiles.format\", \"json\")\n  .option(\"cloudFiles.schemaLocation\", \"/Volumes/main/raw/chk/orders_schema\")\n  .option(\"cloudFiles.inferColumnTypes\", \"true\")\n  .option(\"cloudFiles.schemaHints\", \"order_date DATE\")\n  .option(\"cloudFiles.schemaEvolutionMode\", \"addNewColumns\")\n  .load(\"/Volumes/main/raw/landing/orders/\"))",
+    "explanation": "schemaLocation turns on inference and evolution. inferColumnTypes gives real types instead of strings. schemaHints pins order_date to DATE. addNewColumns is the default evolution mode, written out here for clarity."
+  },
+  "howItWorks": "Setting cloudFiles.schemaLocation enables schema inference and evolution; the schema history is stored in a _schemas folder at that location (it can be the same directory as the checkpoint). Auto Loader infers the schema by sampling data (by default up to 50 GB or 1,000 files). For JSON, CSV and XML, every column is inferred as a string unless you set cloudFiles.inferColumnTypes to true or give schemaHints. Data that does not match the schema, such as a type mismatch, is placed in the rescued data column (_rescued_data) instead of being lost. Evolution modes, set with cloudFiles.schemaEvolutionMode: addNewColumns (default) updates the schema with new columns, but the stream stops with an UnknownFieldException, and when it is restarted it continues with the new schema; existing column types do not change. addNewColumnsWithTypeWidening also widens supported types such as int to long (preview feature). rescue never changes the schema and puts new columns into the rescued data column. failOnNewColumns fails and stays failed until the schema is updated or the data is changed. none ignores new columns and does not evolve the schema. Because addNewColumns stops the stream, Databricks recommends running Auto Loader with Lakeflow Jobs so it restarts automatically.",
+  "connections": "This builds directly on the Auto Loader basics lesson: the checkpoint tracks files, while the schemaLocation tracks the schema. The target Delta tables enforce their own schema on write (Delta Lake, Platform architecture lesson). Automatic restarts after a schema change are a job-configuration task covered in Module 4 (retries and control flow).",
+  "examNotes": [
+    "Objective 2.3: use Auto Loader with schema enforcement and schema evolution.",
+    "cloudFiles.schemaLocation is what enables inference and evolution; the inferred schema is stored in _schemas under that location.",
+    "JSON/CSV/XML columns default to string unless inferColumnTypes = true or schemaHints are set.",
+    "Default evolution mode is addNewColumns: the stream fails once (UnknownFieldException) after adding the new columns, then resumes when restarted.",
+    "_rescued_data holds data that did not match the schema, so values are preserved rather than dropped.",
+    "Modes to recognise: addNewColumns, addNewColumnsWithTypeWidening, rescue, failOnNewColumns, none."
+  ],
+  "misconceptions": [
+    "The UnknownFieldException in addNewColumns mode is not a bug or data loss. It is the expected stop that lets the stream restart with the updated schema.",
+    "Auto Loader does not change the data type of an existing column in addNewColumns mode.",
+    "The rescued data column is not for deleted rows. It stores values that did not fit the schema."
+  ],
+  "takeaways": [
+    "schemaLocation enables inference and evolution; inferColumnTypes and schemaHints control types.",
+    "addNewColumns (default) adds columns, stops the stream once, then continues after restart.",
+    "rescue and the _rescued_data column keep unexpected data instead of losing it."
+  ]
+}

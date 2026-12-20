@@ -1,0 +1,622 @@
+[
+  {
+    "id": "dbx.m04.l01.q1",
+    "lessonId": "dbx.m04.l01",
+    "type": "mcq",
+    "concept": "Retry behavior",
+    "prompt": "What does configuring retries on a job task do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Restarts the task up to the set number of times if it errors",
+        "why": "Correct. Retries re-run a failed task."
+      },
+      {
+        "id": "b",
+        "text": "Runs the task on a schedule",
+        "why": "Incorrect. Scheduling is configured with triggers."
+      },
+      {
+        "id": "c",
+        "text": "Skips the task when the job starts",
+        "why": "Incorrect. Skipping is done by disabling a task."
+      },
+      {
+        "id": "d",
+        "text": "Runs the task for each item in a list",
+        "why": "Incorrect. That is a For each task."
+      }
+    ],
+    "answer": "a",
+    "explanation": "If timeout and retries are both set, the timeout applies to each retry."
+  },
+  {
+    "id": "dbx.m04.l01.q2",
+    "lessonId": "dbx.m04.l01",
+    "type": "scenario",
+    "concept": "Failure alert",
+    "prompt": "A job should send an alert only when an upstream task fails. Which setting fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run if: at least one failed (or all failed) on the alert task",
+        "why": "Correct. Run if conditions react to upstream outcomes."
+      },
+      {
+        "id": "b",
+        "text": "A For each task",
+        "why": "Incorrect. For each loops over inputs."
+      },
+      {
+        "id": "c",
+        "text": "Disabling the upstream task",
+        "why": "Incorrect. Disabling skips the task; it does not alert."
+      },
+      {
+        "id": "d",
+        "text": "A file arrival trigger",
+        "why": "Incorrect. Triggers start jobs, not branch tasks."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Run if lets a downstream task react to success, failure or completion."
+  },
+  {
+    "id": "dbx.m04.l01.q3",
+    "lessonId": "dbx.m04.l01",
+    "type": "mcq",
+    "concept": "Default run if",
+    "prompt": "What is the default Run if condition for a task with dependencies?",
+    "options": [
+      {
+        "id": "a",
+        "text": "All succeeded",
+        "why": "Correct. The task runs only if all upstream tasks succeeded."
+      },
+      {
+        "id": "b",
+        "text": "All done",
+        "why": "Incorrect. All done runs regardless of outcome and must be chosen."
+      },
+      {
+        "id": "c",
+        "text": "At least one failed",
+        "why": "Incorrect. It must be selected explicitly."
+      },
+      {
+        "id": "d",
+        "text": "None of the above; tasks always run",
+        "why": "Incorrect. Dependencies are respected by default."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Other options include at least one succeeded, none failed, all done, at least one failed and all failed."
+  },
+  {
+    "id": "dbx.m04.l01.q4",
+    "lessonId": "dbx.m04.l01",
+    "type": "scenario",
+    "concept": "Branching on a value",
+    "prompt": "A job should run a cleanup task only if the number of bad records reported by an earlier task is greater than 0. Which task type fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "If/else condition task using a task value",
+        "why": "Correct. It compares a value with an operator and branches on true or false."
+      },
+      {
+        "id": "b",
+        "text": "For each task",
+        "why": "Incorrect. It repeats a task over inputs."
+      },
+      {
+        "id": "c",
+        "text": "Run Job task",
+        "why": "Incorrect. It triggers another job."
+      },
+      {
+        "id": "d",
+        "text": "Dashboard task",
+        "why": "Incorrect. It refreshes a dashboard."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Task values pass results from one task to later tasks and conditions."
+  },
+  {
+    "id": "dbx.m04.l01.q5",
+    "lessonId": "dbx.m04.l01",
+    "type": "mcq",
+    "concept": "For each task",
+    "prompt": "What does a For each task do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Runs a nested task in a loop, passing different parameters each iteration",
+        "why": "Correct. The nested task is a standard task type."
+      },
+      {
+        "id": "b",
+        "text": "Runs all tasks in the job twice",
+        "why": "Incorrect. It loops a nested task over inputs."
+      },
+      {
+        "id": "c",
+        "text": "Disables a task",
+        "why": "Incorrect. Tasks are disabled separately."
+      },
+      {
+        "id": "d",
+        "text": "Retries a failed task",
+        "why": "Incorrect. Retries are a task setting."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use it to process many similar inputs with one task definition."
+  },
+  {
+    "id": "dbx.m04.l02.q1",
+    "lessonId": "dbx.m04.l02",
+    "type": "mcq",
+    "concept": "Job structure",
+    "prompt": "What is a Lakeflow Job's task graph?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A directed acyclic graph of tasks and dependencies",
+        "why": "Correct. Tasks depend on others and cannot form cycles."
+      },
+      {
+        "id": "b",
+        "text": "A single linear script only",
+        "why": "Incorrect. Jobs can run tasks in parallel."
+      },
+      {
+        "id": "c",
+        "text": "A table in Unity Catalog",
+        "why": "Incorrect. A job is not a table."
+      },
+      {
+        "id": "d",
+        "text": "A list of clusters",
+        "why": "Incorrect. Compute is configured per task."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Independent tasks run in parallel."
+  },
+  {
+    "id": "dbx.m04.l02.q2",
+    "lessonId": "dbx.m04.l02",
+    "type": "scenario",
+    "concept": "Parallel tasks",
+    "prompt": "Two ingest tasks have no dependency on each other and a transform task depends on both. How does the job run them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Both ingests run in parallel; the transform waits for both",
+        "why": "Correct. Dependencies define the order."
+      },
+      {
+        "id": "b",
+        "text": "The ingests run one after another in alphabetical order",
+        "why": "Incorrect. Independent tasks run in parallel."
+      },
+      {
+        "id": "c",
+        "text": "The transform runs first",
+        "why": "Incorrect. It depends on both ingests."
+      },
+      {
+        "id": "d",
+        "text": "The job fails because of multiple dependencies",
+        "why": "Incorrect. Multiple dependencies are allowed."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use Depends on to define upstream tasks."
+  },
+  {
+    "id": "dbx.m04.l02.q3",
+    "lessonId": "dbx.m04.l02",
+    "type": "mcq",
+    "concept": "Task types",
+    "prompt": "Which task type runs a Lakeflow pipeline?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pipeline task",
+        "why": "Correct. It triggers an update of a pipeline."
+      },
+      {
+        "id": "b",
+        "text": "Notebook task",
+        "why": "Incorrect. A notebook task runs a notebook."
+      },
+      {
+        "id": "c",
+        "text": "If/else task",
+        "why": "Incorrect. It branches job logic."
+      },
+      {
+        "id": "d",
+        "text": "Run Job task",
+        "why": "Incorrect. It triggers another job."
+      }
+    ],
+    "answer": "a",
+    "explanation": "SQL tasks run queries on a warehouse and dashboard tasks refresh dashboards."
+  },
+  {
+    "id": "dbx.m04.l02.q4",
+    "lessonId": "dbx.m04.l02",
+    "type": "mcq",
+    "concept": "Repair run",
+    "prompt": "What does a repair run do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Re-runs only the failed tasks and their dependents",
+        "why": "Correct. Successful tasks are not repeated."
+      },
+      {
+        "id": "b",
+        "text": "Deletes the job",
+        "why": "Incorrect. A repair keeps the job."
+      },
+      {
+        "id": "c",
+        "text": "Rebuilds the cluster image",
+        "why": "Incorrect. It is unrelated to compute images."
+      },
+      {
+        "id": "d",
+        "text": "Changes the job schedule",
+        "why": "Incorrect. Schedules are triggers."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Repair saves time and cost after partial failures."
+  },
+  {
+    "id": "dbx.m04.l02.q5",
+    "lessonId": "dbx.m04.l02",
+    "type": "scenario",
+    "concept": "Passing results",
+    "prompt": "A task computes a row count and a later task needs it. How should the count be passed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As a task value set in one task and read by the next",
+        "why": "Correct. Task values pass small results between tasks."
+      },
+      {
+        "id": "b",
+        "text": "By writing it into the job name",
+        "why": "Incorrect. Names are not used to pass data."
+      },
+      {
+        "id": "c",
+        "text": "By creating a new workspace",
+        "why": "Incorrect. That is unrelated."
+      },
+      {
+        "id": "d",
+        "text": "By disabling the first task",
+        "why": "Incorrect. A disabled task does not run."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Job parameters are set for the whole job; task values come from task outputs."
+  },
+  {
+    "id": "dbx.m04.l03.q1",
+    "lessonId": "dbx.m04.l03",
+    "type": "mcq",
+    "concept": "Trigger types",
+    "prompt": "Which is a valid Lakeflow Jobs trigger type?",
+    "options": [
+      {
+        "id": "a",
+        "text": "File arrival",
+        "why": "Correct. It starts a job when new files land in a monitored Unity Catalog location."
+      },
+      {
+        "id": "b",
+        "text": "Cluster restart",
+        "why": "Incorrect. It is not a trigger type."
+      },
+      {
+        "id": "c",
+        "text": "Notebook save",
+        "why": "Incorrect. It does not start jobs."
+      },
+      {
+        "id": "d",
+        "text": "Git branch rename",
+        "why": "Incorrect. It is not a trigger type."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Other types: scheduled, table update, continuous."
+  },
+  {
+    "id": "dbx.m04.l03.q2",
+    "lessonId": "dbx.m04.l03",
+    "type": "mcq",
+    "concept": "File arrival default",
+    "prompt": "What is the default minimum time between file arrival triggers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "60 seconds",
+        "why": "Correct. This can be changed in the trigger settings."
+      },
+      {
+        "id": "b",
+        "text": "1 second",
+        "why": "Incorrect. The default is longer."
+      },
+      {
+        "id": "c",
+        "text": "24 hours",
+        "why": "Incorrect. That is far longer than the default."
+      },
+      {
+        "id": "d",
+        "text": "There is no minimum",
+        "why": "Incorrect. A default minimum exists."
+      }
+    ],
+    "answer": "a",
+    "explanation": "A delay between arrival and start can also be configured."
+  },
+  {
+    "id": "dbx.m04.l03.q3",
+    "lessonId": "dbx.m04.l03",
+    "type": "scenario",
+    "concept": "Downstream job",
+    "prompt": "A job should run whenever an upstream Unity Catalog table receives new data, without a cluster waiting. Which trigger fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Table update trigger",
+        "why": "Correct. It runs when watched tables are updated."
+      },
+      {
+        "id": "b",
+        "text": "Scheduled trigger every second",
+        "why": "Incorrect. It would waste compute."
+      },
+      {
+        "id": "c",
+        "text": "Continuous trigger",
+        "why": "Incorrect. It keeps the job running."
+      },
+      {
+        "id": "d",
+        "text": "File arrival on the table path",
+        "why": "Incorrect. Table update is the matching trigger."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Table update triggers can fire when one table or all watched tables update."
+  },
+  {
+    "id": "dbx.m04.l03.q4",
+    "lessonId": "dbx.m04.l03",
+    "type": "mcq",
+    "concept": "Continuous trigger",
+    "prompt": "How does a continuous trigger behave?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A new run starts when the current run completes, keeping the job always running",
+        "why": "Correct. Failures retry with exponential backoff."
+      },
+      {
+        "id": "b",
+        "text": "The job runs once a day",
+        "why": "Incorrect. That is a schedule."
+      },
+      {
+        "id": "c",
+        "text": "The job runs only when files arrive",
+        "why": "Incorrect. That is a file arrival trigger."
+      },
+      {
+        "id": "d",
+        "text": "The job never retries",
+        "why": "Incorrect. Continuous jobs retry with backoff."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use it for jobs that must always be running, such as streaming."
+  },
+  {
+    "id": "dbx.m04.l03.q5",
+    "lessonId": "dbx.m04.l03",
+    "type": "mcq",
+    "concept": "Concurrent runs",
+    "prompt": "By default, how many runs of a job can be active at once?",
+    "options": [
+      {
+        "id": "a",
+        "text": "One",
+        "why": "Correct. The limit can be raised in advanced settings."
+      },
+      {
+        "id": "b",
+        "text": "Unlimited",
+        "why": "Incorrect. A default limit of one applies."
+      },
+      {
+        "id": "c",
+        "text": "Two",
+        "why": "Incorrect. The default is one."
+      },
+      {
+        "id": "d",
+        "text": "Exactly the number of tasks",
+        "why": "Incorrect. Tasks are not runs."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Queueing settings decide what happens to extra triggered runs."
+  },
+  {
+    "id": "dbx.m04.l04.q1",
+    "lessonId": "dbx.m04.l04",
+    "type": "scenario",
+    "concept": "Fixed deadline",
+    "prompt": "A report must be ready at 07:00 every day and data always arrives overnight. Which trigger is the simplest fit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Scheduled trigger",
+        "why": "Correct. A fixed deadline and predictable data suit a schedule."
+      },
+      {
+        "id": "b",
+        "text": "File arrival trigger",
+        "why": "Incorrect. It would work but ties timing to arrival rather than the deadline."
+      },
+      {
+        "id": "c",
+        "text": "Continuous trigger",
+        "why": "Incorrect. It costs more than needed."
+      },
+      {
+        "id": "d",
+        "text": "Manual run only",
+        "why": "Incorrect. It does not automate the report."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Time-based triggers fit predictable timing and business deadlines."
+  },
+  {
+    "id": "dbx.m04.l04.q2",
+    "lessonId": "dbx.m04.l04",
+    "type": "scenario",
+    "concept": "Irregular arrivals",
+    "prompt": "A partner drops files at unpredictable times, and many hourly runs find nothing. What is a better choice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A file arrival trigger",
+        "why": "Correct. It runs only when there are new files."
+      },
+      {
+        "id": "b",
+        "text": "A faster schedule",
+        "why": "Incorrect. It would create more empty runs."
+      },
+      {
+        "id": "c",
+        "text": "Disabling retries",
+        "why": "Incorrect. That does not address timing."
+      },
+      {
+        "id": "d",
+        "text": "A For each task",
+        "why": "Incorrect. It loops over inputs inside a job."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Data-driven triggers avoid empty runs and idle compute."
+  },
+  {
+    "id": "dbx.m04.l04.q3",
+    "lessonId": "dbx.m04.l04",
+    "type": "mcq",
+    "concept": "Latency and cost",
+    "prompt": "Which trigger gives the lowest delay but keeps compute running?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Continuous",
+        "why": "Correct. The job is always running."
+      },
+      {
+        "id": "b",
+        "text": "Scheduled daily",
+        "why": "Incorrect. It has the highest delay."
+      },
+      {
+        "id": "c",
+        "text": "Manual",
+        "why": "Incorrect. A person must start it."
+      },
+      {
+        "id": "d",
+        "text": "Table update",
+        "why": "Incorrect. It starts after an update; it does not stay running."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Continuous is for latency-critical or streaming workloads."
+  },
+  {
+    "id": "dbx.m04.l04.q4",
+    "lessonId": "dbx.m04.l04",
+    "type": "scenario",
+    "concept": "Chaining through data",
+    "prompt": "Job B should start after job A updates a shared table, but the team does not know which processes write to it. What fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A table update trigger on job B",
+        "why": "Correct. It reacts to the table being updated, whoever updates it."
+      },
+      {
+        "id": "b",
+        "text": "A schedule with a guessed time",
+        "why": "Incorrect. It can run too early or too late."
+      },
+      {
+        "id": "c",
+        "text": "A continuous trigger on job A",
+        "why": "Incorrect. It does not trigger job B."
+      },
+      {
+        "id": "d",
+        "text": "A larger cluster",
+        "why": "Incorrect. Compute size does not control order."
+      }
+    ],
+    "answer": "a",
+    "explanation": "This is a clean data-driven dependency."
+  },
+  {
+    "id": "dbx.m04.l04.q5",
+    "lessonId": "dbx.m04.l04",
+    "type": "mcq",
+    "concept": "Empty runs",
+    "prompt": "Why can a scheduled trigger waste compute?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It starts on schedule even if there is no new data",
+        "why": "Correct. Data-driven triggers avoid this."
+      },
+      {
+        "id": "b",
+        "text": "It cannot use serverless compute",
+        "why": "Incorrect. Schedules work with serverless compute."
+      },
+      {
+        "id": "c",
+        "text": "It disables retries",
+        "why": "Incorrect. Retries still work."
+      },
+      {
+        "id": "d",
+        "text": "It only runs on weekends",
+        "why": "Incorrect. Schedules can be any cadence."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Incremental ingestion also keeps empty scheduled runs cheap."
+  }
+]

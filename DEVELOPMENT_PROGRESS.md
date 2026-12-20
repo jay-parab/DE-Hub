@@ -49,19 +49,19 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 - [ ] Jay verification: Home shows streak card with 7-day strip and today ticked (you have activity from testing); Progress tab shows milestones, module bars, accuracy, recent activity; Home "Today's recommended study" shows lesson + due items; Progress > Settings: switch theme; Export full backup downloads a .json; Reset all data then Import that file restores everything; Export notes only works
 - (Freeze behaviour can only be fully seen after missing days; it needs a 7-day streak to earn the first freeze.)
 
-## Phase 6: Course content (Databricks) (in progress; coverage 2/34 lessons, 2/33 objectives)
+## Phase 6: Course content (Databricks) (in progress; coverage 25/34 lessons, 24/33 objectives)
 - [x] Verify current official exam guide (Aug 2026 version; 7 sections, 33 objectives)
 - [x] Curriculum outline (34 lessons, all 33 objectives mapped) + CONTENT_INVENTORY.md
 - [x] Content validator (npm run validate)
 - [x] App support for planned/"coming soon" lessons (ready flag)
 - [x] Batch 1: m01.l01, m01.l02 (Delivered; NOT yet verified by Jay)
 - [ ] Jay verification of Batch 1: Settings > Reset all data; Learn shows 7 modules, 34 lessons (2 playable, rest "coming soon"); open both lessons; practice 10 questions; flip 11 cards; `npm run validate` prints "Content check passed"
-- [ ] Batch 2: m02.l01-l04
-- [ ] Batch 3: m02.l05-l08
-- [ ] Batch 4: m03.l01-l04
-- [ ] Batch 5: m03.l05-l07
-- [ ] Batch 6: m04.l01-l04
-- [ ] Batch 7: m05.l01-l04
+- [x] Batch 2: m02.l01-l04 (Verified by Jay; earlier validator: validator passed: 6 lessons, 30 questions, 32 cards)
+- [x] Batch 3: m02.l05-l08 (Delivered; NOT yet verified by Jay; validator passed: 10 lessons, 50 questions, 54 cards)
+- [x] Batch 4: m03.l01-l04 (Delivered; NOT yet verified by Jay; validator passed: 14 lessons, 70 questions, 74 cards)
+- [x] Batch 5: m03.l05-l07 (Delivered; NOT yet verified by Jay; validator passed: 17 lessons, 85 questions, 89 cards)
+- [x] Batch 6: m04.l01-l04 (Delivered; NOT yet verified by Jay; validator passed: 21 lessons, 105 questions, 108 cards)
+- [x] Batch 7: m05.l01-l04 (Delivered; NOT yet verified by Jay; validator passed: 25 lessons, 125 questions, 128 cards)
 - [ ] Batch 8: m06.l01-l05
 - [ ] Batch 9: m07.l01-l04
 
@@ -81,4 +81,10 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 - 2026-12-18: Phase 3 delivered as patch ZIP; Jay verified.
 - 2026-12-18: Phase 4 delivered as patch ZIP; Jay verified.
 - 2026-12-19: Phase 5 delivered as patch ZIP; Jay verified.
+- 2026-12-20: Phase 6 Batch 7 delivered (m05.l01-l04; Section 5 complete).
+- 2026-12-20: Phase 6 Batch 6 delivered (m04.l01-l04; Section 4 complete).
+- 2026-12-20: Phase 6 Batch 5 delivered (m03.l05-l07; Section 3 complete).
+- 2026-12-20: Phase 6 Batch 4 delivered (m03.l01-l04).
+- 2026-12-19: Phase 6 Batch 3 delivered (m02.l05-l08; Section 2 complete).
+- 2026-12-19: Phase 6 Batch 2 delivered (ingestion: m02.l01-l04).
 - 2026-12-19: Phase 6 Batch 1 delivered (real curriculum + 2 lessons + validator).

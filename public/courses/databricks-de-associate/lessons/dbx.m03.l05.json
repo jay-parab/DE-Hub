@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m03.l05",
+  "domain": "Data Transformation and Modeling (22%) · Objective 3.5",
+  "concept": "Basic Spark tuning means adjusting a few settings that control parallelism and data movement: the number of shuffle partitions (spark.sql.shuffle.partitions), the automatic broadcast join threshold, partition counts through repartition or coalesce, and executor memory. Adaptive query execution (AQE) adjusts several of these at runtime.",
+  "why": "Spark splits work into partitions that run in parallel. Too few partitions leave cores idle or cause memory spills; too many create tiny tasks with scheduling overhead. Shuffles (moving data between executors for joins and aggregations) are the most expensive step, so how they are configured matters.",
+  "simple": "Check how many partitions a shuffle produces (default 200). On Databricks, AQE is on by default and can coalesce small shuffle partitions, switch a sort-merge join to a broadcast join and handle skew. Setting spark.sql.shuffle.partitions to auto enables auto-optimized shuffle. For small tables, a broadcast join avoids a shuffle entirely.",
+  "analogy": "Think of a kitchen with many cooks. Partitions are the portions of work handed out. Too few portions and most cooks stand idle; too many and cooks spend their time collecting tiny orders. A shuffle is when every cook has to carry ingredients across the kitchen to regroup them, so you want to do that as little as possible.",
+  "example": {
+    "code": "# number of partitions created after a shuffle (joins, groupBy)\nspark.conf.set(\"spark.sql.shuffle.partitions\", \"auto\")\n\n# size limit for automatically broadcasting a table in a join\nspark.conf.set(\"spark.sql.autoBroadcastJoinThreshold\", 50 * 1024 * 1024)\n\ndf = spark.table(\"main.silver.orders\")\nprint(df.rdd.getNumPartitions())\n\nwider = df.repartition(64, \"customer_id\")   # full shuffle, can increase\nnarrow = df.coalesce(8)                     # no full shuffle, only decrease",
+    "explanation": "shuffle.partitions set to auto lets auto-optimized shuffle choose a number from the query plan and input size. The threshold lets larger tables be broadcast automatically. repartition can raise or rebalance partitions with a shuffle; coalesce only reduces them without a full shuffle."
+  },
+  "howItWorks": "spark.sql.shuffle.partitions sets how many partitions joins and aggregations produce after a shuffle; the open-source default is 200. On Databricks, setting it to auto enables auto-optimized shuffle, which determines the number from the query plan and input data size. Adaptive query execution (AQE), enabled by default, re-optimizes during execution: it coalesces small post-shuffle partitions, dynamically switches a sort-merge join to a broadcast hash join when a side turns out to be small, and splits skewed partitions in skew joins. spark.sql.autoBroadcastJoinThreshold is the maximum table size that is broadcast automatically (10 MB by default in open-source Spark); Databricks also has an adaptive threshold used at runtime (30 MB by default) for switching to a broadcast join. Setting a threshold of -1 disables automatic broadcasting. repartition(n, cols) performs a full shuffle and can increase or decrease the partition count or distribute by key; coalesce(n) merges existing partitions without a full shuffle and can only decrease them. Parallelism is bounded by the total cores in the cluster and the number of partitions: a stage with fewer partitions than cores leaves cores idle. Memory: executors hold data for tasks, and if a partition is too large to fit, Spark spills to disk, which slows the job; more partitions make each smaller. Caching (cache or persist) keeps a DataFrame in memory for reuse, and should be removed with unpersist when no longer needed. Broadcast, shuffle partitions and skew issues are visible in the Spark UI and in explain() output.",
+  "connections": "Joins and aggregations from the previous lessons are the operations that cause shuffles. Cluster size and autoscaling from the compute lesson set the available parallelism. Spark UI troubleshooting appears again in Module 6.",
+  "examNotes": [
+    "Objective 3.5: basic Spark tuning (shuffle partitions, parallelism, memory, auto-broadcast threshold).",
+    "spark.sql.shuffle.partitions default is 200 in open-source Spark; 'auto' enables auto-optimized shuffle on Databricks.",
+    "AQE is on by default and can coalesce partitions, switch join strategies and handle skew.",
+    "spark.sql.autoBroadcastJoinThreshold default is 10 MB; -1 disables automatic broadcast joins.",
+    "repartition = full shuffle, can increase or decrease; coalesce = no full shuffle, only decreases.",
+    "Spills to disk happen when partitions are too large for executor memory."
+  ],
+  "misconceptions": [
+    "More partitions is not always faster; tiny tasks add scheduling overhead.",
+    "coalesce cannot increase the number of partitions.",
+    "Raising the broadcast threshold too high can cause memory errors on the driver and executors."
+  ],
+  "takeaways": [
+    "Tune shuffle partitions (or use auto) and rely on AQE where available.",
+    "Broadcast small tables; threshold controls automatic broadcasting.",
+    "repartition shuffles; coalesce only reduces."
+  ]
+}

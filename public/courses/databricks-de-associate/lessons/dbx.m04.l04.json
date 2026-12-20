@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m04.l04",
+  "domain": "Working with Lakeflow Jobs (16%) · Objective 4.4",
+  "concept": "Choosing a trigger means deciding between time-based (scheduled) and data-driven (file arrival, table update) starts, based on how predictable the data is, how fresh it must be, and what it costs.",
+  "why": "A schedule that is too frequent wastes compute when there is no new data; one that is too infrequent leaves reports stale. Data-driven triggers run only when there is work to do.",
+  "simple": "If data arrives at predictable times and consumers expect results at fixed times (a morning report), use a schedule. If data arrives unpredictably and you want it processed soon after, use a file arrival or table update trigger. For very low latency or streaming, use continuous mode.",
+  "analogy": "A schedule is a bus that leaves at 9:00 whether or not anyone is on board. A file arrival trigger is a taxi that comes when called. A continuous trigger is a driver who waits at the stand all day.",
+  "example": {
+    "code": "Scenario -> Trigger\n\nFinance report must be ready at 07:00 daily        -> Scheduled (cron, fixed time)\nPartner drops CSVs at random times                  -> File arrival on the landing volume\nDownstream job after upstream table is refreshed    -> Table update on the source table\nStreaming job that must never stop                  -> Continuous\nOne-off backfill                                    -> Manual run (Run now)\nHourly feed but data often missing                  -> File arrival (avoids empty runs)",
+    "explanation": "Each row pairs a situation with the trigger that matches its timing and cost profile."
+  },
+  "howItWorks": "Compare the options on four factors. Predictability: time-based triggers suit predictable cadence and business deadlines; data-driven triggers suit irregular arrival. Latency: file arrival and table update start soon after the event (subject to the minimum time between triggers), while a schedule waits for its next tick; continuous gives the lowest delay by always running. Cost: scheduled runs on idle periods waste compute when no new data arrived; data-driven runs only when needed, and table update triggers avoid a continuously running cluster; continuous keeps compute busy. Dependencies: a table update trigger is a clean way to chain jobs through data without knowing which process updates the table. Complexity and limits: file arrival and table update triggers need Unity Catalog storage locations or tables and the right permissions; schedules are simple and widely supported but may run with nothing to process. Combining: a job can use incremental ingestion (Auto Loader with Trigger.AvailableNow or streaming tables) so scheduled runs are cheap even when no new data exists, because only new files are processed. Whatever the trigger, add retries, notifications and timeouts for reliability.",
+  "connections": "This lesson applies the trigger types from the previous lesson to the incremental ingestion tools of Module 2 and to the batch versus streaming trade-offs from the first ingestion lesson.",
+  "examNotes": [
+    "Objective 4.4: choose between time-based and data-driven triggers.",
+    "Scheduled = predictable timing and deadlines; file arrival / table update = irregular, event-driven data.",
+    "Data-driven triggers avoid empty runs and idle compute.",
+    "Continuous = lowest latency but always-on compute cost.",
+    "Table update triggers chain jobs through data without a continuously running cluster.",
+    "Incremental ingestion keeps scheduled runs cheap because only new data is processed."
+  ],
+  "misconceptions": [
+    "A schedule is not always cheaper; empty runs still start compute.",
+    "A data-driven trigger is not instant; there is a minimum time between triggers.",
+    "A continuous job is not the same as a frequent schedule; it never waits for a tick."
+  ],
+  "takeaways": [
+    "Choose by predictability, latency, cost and dependencies.",
+    "Event-driven for irregular arrivals; schedule for fixed business deadlines.",
+    "Pair triggers with incremental ingestion for efficiency."
+  ]
+}

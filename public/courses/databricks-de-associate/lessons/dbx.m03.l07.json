@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m03.l07",
+  "domain": "Data Transformation and Modeling (22%) · Objective 3.7",
+  "concept": "Data quality checks validate data as it moves through silver and gold. In Lakeflow pipelines, expectations are SQL constraints attached to a table or view that can warn (keep the invalid rows and record metrics), drop invalid rows, or fail the update. Outside pipelines, you can apply the same rules with filters and Delta constraints.",
+  "why": "Bad data that reaches gold quietly produces wrong reports. Quality rules make bad records visible, stop them from spreading, or halt processing before damage is done.",
+  "simple": "Write a rule such as price >= 0 and choose an action: expect keeps invalid rows and logs counts, expect_or_drop removes them, expect_or_fail stops the update. In plain Spark or SQL you filter invalid rows into a quarantine table, and in Delta you can add CHECK and NOT NULL constraints that reject bad writes.",
+  "analogy": "Think of airport security with three policies: a warning light that logs suspicious bags but lets them through, a checkpoint that removes the bag and lets the passenger continue, and an alarm that stops the whole line until someone investigates.",
+  "example": {
+    "code": "-- Lakeflow pipelines (SQL)\nCREATE OR REFRESH STREAMING TABLE silver_orders (\n  CONSTRAINT valid_id     EXPECT (order_id IS NOT NULL) ON VIOLATION DROP ROW,\n  CONSTRAINT non_negative EXPECT (amount >= 0),\n  CONSTRAINT valid_date   EXPECT (order_date <= current_date()) ON VIOLATION FAIL UPDATE\n)\nAS SELECT * FROM STREAM bronze_orders;\n\n-- Delta table constraints (outside pipelines)\nALTER TABLE main.silver.orders ADD CONSTRAINT amount_ok CHECK (amount >= 0);\nALTER TABLE main.silver.orders ALTER COLUMN order_id SET NOT NULL;",
+    "explanation": "Three actions in one table: rows without an order_id are dropped, negative amounts are only logged (default warn), and a future order date fails the update. The Delta constraints reject any write that violates them."
+  },
+  "howItWorks": "Expectations in Lakeflow pipelines have a name, a constraint (a SQL boolean expression) and an action. Warn (default, the expect decorator or EXPECT clause): invalid records are retained and written to the target, and the count of invalid records is reported as a metric. Drop (expect_or_drop, ON VIOLATION DROP ROW): invalid records are dropped before data is written to the target, and the count of dropped records is logged. Fail (expect_or_fail, ON VIOLATION FAIL UPDATE): invalid records stop the update, which is rolled back for table updates, and manual intervention is needed before reprocessing. Group decorators (expect_all, expect_all_or_drop, expect_all_or_fail) apply several rules at once. Metrics for warn and drop appear in the pipeline UI (Data quality tab) and the event log; fail does not record metrics because the update fails. Expectations apply to materialized views, streaming tables and temporary views in pipelines. Outside pipelines: Delta tables support CHECK constraints and NOT NULL constraints, which reject writes that violate them, and you can build validation yourself by filtering invalid rows into a quarantine table and counting rejects. Typical rules: non-null keys, value ranges, valid dates, allowed status values, referential checks against another table, and uniqueness after deduplication.",
+  "connections": "Expectations are defined in the same pipelines that create streaming tables and materialized views (previous lesson). Failed updates and retries are handled in Module 4 (Lakeflow Jobs), and monitoring of quality metrics appears in Module 6.",
+  "examNotes": [
+    "Objective 3.7: apply data quality checks and validation rules for silver and gold tables.",
+    "Three expectation actions: warn (default; keep and record), drop (remove invalid rows), fail (stop the update).",
+    "Python: expect, expect_or_drop, expect_or_fail. SQL: CONSTRAINT name EXPECT (condition) [ON VIOLATION DROP ROW | FAIL UPDATE].",
+    "expect_all variants apply multiple rules together.",
+    "Quality metrics for warn and drop are in the pipeline UI and event log.",
+    "Delta CHECK and NOT NULL constraints reject violating writes outside pipelines."
+  ],
+  "misconceptions": [
+    "The default expectation action does not drop rows; it keeps them and records metrics.",
+    "Dropped rows are not stored anywhere by default; keep them in a quarantine table if you need them.",
+    "A Delta CHECK constraint is not the same as an expectation; it fails the write instead of recording metrics."
+  ],
+  "takeaways": [
+    "Warn keeps and logs, drop removes, fail stops.",
+    "Define rules as SQL boolean conditions per dataset.",
+    "Use Delta constraints or quarantine tables outside pipelines."
+  ]
+}

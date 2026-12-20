@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m02.l07",
+  "domain": "Data Ingestion and Loading (21%) · Objective 2.6",
+  "concept": "Choosing an ingestion tool means matching the source and the requirements (data type, volume, frequency, latency, governance, effort) to the right option: managed connectors, Auto Loader, COPY INTO, Structured Streaming or Lakeflow pipelines with standard connectors, JDBC or REST code, or partner tools.",
+  "why": "Using the wrong tool costs money or time: a custom script for a Salesforce feed adds maintenance, a streaming cluster for a nightly file drop wastes compute, and a file upload for a daily feed does not scale.",
+  "simple": "Start from the source. Files in cloud storage: Auto Loader (or COPY INTO for simpler SQL loads). SaaS app or database with a managed connector: use the managed connector. Event bus such as Kafka: Structured Streaming or Lakeflow pipelines with a Kafka source. A small, odd source with no connector: notebook code with JDBC or REST. Then adjust for latency, volume and how much customization you need.",
+  "analogy": "It is like choosing transport. A managed connector is a taxi (door to door, little control). Auto Loader is a bus line on a fixed route that handles lots of passengers. JDBC or REST code is driving yourself: full control, but you do the work. A file upload is walking, fine for short, one-off trips.",
+  "example": {
+    "code": "Scenario -> Choice\n\nDaily CSV drops into S3, millions of files  -> Auto Loader (AvailableNow job)\nSalesforce opportunities, hourly            -> Managed SaaS connector\nOLTP database with change tracking          -> Managed CDC database connector\nKafka clickstream, seconds latency          -> Structured Streaming / Lakeflow pipeline (Kafka)\nSmall one-off Excel/CSV from a colleague     -> File upload UI\nSmall internal REST API, no connector       -> Notebook (requests) + Lakeflow Job",
+    "explanation": "Each row pairs a source type and a requirement with the simplest tool that meets it. When several tools fit, prefer the one with more automation unless you need customization."
+  },
+  "howItWorks": "Decision factors: (1) Source type: cloud object storage, SaaS application, relational database, message bus or local file. (2) Latency: seconds-level needs point to streaming (continuous); hourly or daily needs point to triggered, incremental batch. (3) Volume and file count: Auto Loader scales to very large numbers of files; COPY INTO suits simpler loads of thousands of files. (4) Customization: managed connectors give more automation and less control; standard connectors (Auto Loader, Structured Streaming, Lakeflow pipelines) give more customization. (5) Governance: managed and standard connectors write into Unity Catalog tables and are governed there; ad hoc code needs extra care with credentials and lineage. (6) Effort and maintenance: fully managed options reduce long-term maintenance. Partner tools (found through Partner Connect) are another option when an organization already uses them. Lakehouse Federation lets you query an external database in place, which suits ad hoc reporting or proofs of concept, while ingestion copies the data into Delta tables for repeated, performant use. Pipeline modes follow latency: triggered pipelines for scheduled incremental runs, continuous pipelines for streaming.",
+  "connections": "This lesson ties together the batch/streaming lesson (patterns), COPY INTO and Auto Loader (file-based tools), managed connectors (automation) and JDBC/REST (custom code). Cost and compute choices connect to the compute lesson in Module 1.",
+  "examNotes": [
+    "Objective 2.6: select the right ingestion approach based on volume, frequency, data type and governance.",
+    "Files in cloud storage -> Auto Loader (large scale, advanced) or COPY INTO (simpler SQL loads).",
+    "SaaS apps and supported databases -> managed Lakeflow Connect connectors (most automation).",
+    "Message buses (Kafka, Kinesis, Pub/Sub, Pulsar) -> Structured Streaming or Lakeflow pipelines.",
+    "More customization -> standard connectors. More automation -> managed connectors.",
+    "Federation queries data in place; ingestion copies it into Delta tables."
+  ],
+  "misconceptions": [
+    "Streaming is not automatically better. If data is only needed daily, a scheduled incremental batch is cheaper.",
+    "Auto Loader is not for databases or SaaS apps. It reads files from cloud object storage.",
+    "Managed connectors are not always the right answer. If you need custom logic during extraction, use standard connectors."
+  ],
+  "takeaways": [
+    "Choose by source type first, then latency, volume, customization and governance.",
+    "Auto Loader for files, managed connectors for SaaS/databases, streaming sources for message buses.",
+    "Prefer more automation unless you specifically need more customization."
+  ]
+}

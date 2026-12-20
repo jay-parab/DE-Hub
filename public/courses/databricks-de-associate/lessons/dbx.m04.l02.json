@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m04.l02",
+  "domain": "Working with Lakeflow Jobs (16%) · Objective 4.2",
+  "concept": "A Lakeflow Job is a directed acyclic graph (DAG) of tasks. Each task has a type (notebook, Python script or wheel, SQL, pipeline, dashboard, dbt, JAR, Run Job, If/else, For each), runs on compute, and can depend on other tasks.",
+  "why": "Orchestration ties separate steps (ingest, transform, refresh a dashboard) into one reliable, repeatable workflow with clear order, parallelism and monitoring.",
+  "simple": "Create a job, add tasks, and use Depends on to say which tasks must finish first. Tasks without dependencies between them run in parallel. Pick a task type that matches the work: a notebook for PySpark, a SQL task for a query, a pipeline task to run a Lakeflow pipeline, a dashboard task to refresh a dashboard.",
+  "analogy": "A job is a recipe with steps. Chop vegetables and boil water can happen at the same time (parallel); make the sauce must wait until both are done (dependency). Each step uses a tool suited to it: a knife, a pot or an oven (task types).",
+  "example": {
+    "code": "# bundle-style sketch of a DAG\ntasks:\n  - task_key: ingest_orders\n    notebook_task: {notebook_path: /jobs/ingest_orders}\n  - task_key: ingest_customers\n    notebook_task: {notebook_path: /jobs/ingest_customers}\n  - task_key: build_silver\n    depends_on: [{task_key: ingest_orders}, {task_key: ingest_customers}]\n    pipeline_task: {pipeline_id: <pipeline-id>}\n  - task_key: gold_report\n    depends_on: [{task_key: build_silver}]\n    sql_task: {warehouse_id: <warehouse-id>, query: {query_id: <query-id>}}\n  - task_key: refresh_dashboard\n    depends_on: [{task_key: gold_report}]\n    dashboard_task: {dashboard_id: <dashboard-id>}",
+    "explanation": "The two ingest tasks run in parallel. build_silver waits for both, then a SQL task builds the gold output, and a dashboard task refreshes the dashboard last."
+  },
+  "howItWorks": "A job has one or more tasks; you create a job by configuring the first task. Each task has associated compute that runs its logic: with serverless, Databricks configures the compute; otherwise you choose job compute. Task types include Notebook, Python script, Python wheel, SQL, Pipeline, Dashboard, Power BI, dbt, JAR, Spark Submit, Run Job, If/else and For each. Dependencies: the Depends on field lists upstream tasks; a task starts only when its dependencies meet its Run if condition (default all succeeded). Tasks with no dependency between them run in parallel; the graph must have no cycles. Pipeline tasks trigger a Lakeflow pipeline update; SQL tasks run queries, alerts or files on a SQL warehouse; dashboard tasks refresh a dashboard; Run Job triggers another job. Parameters: job parameters are set at job level and passed to tasks; task parameters customize one task; task values pass results between tasks. Configure per task: retries, timeout, notifications, and compute. Jobs can be defined in the UI, with the API, or as code with Declarative Automation Bundles (Module 5). Repair run: if some tasks fail, you can repair the run to re-execute only failed and dependent tasks instead of the whole job.",
+  "connections": "Control flow (previous lesson) refines these dependencies. Triggers (next lessons) decide when the DAG starts. Pipelines and SQL tasks come from the transformation lessons, and bundles in Module 5 define jobs as code.",
+  "examNotes": [
+    "Objective 4.2: configure notebook, SQL, dashboard and pipeline tasks and their dependencies in the job DAG.",
+    "Jobs are DAGs; independent tasks run in parallel; Depends on defines order.",
+    "Task types: notebook, Python script/wheel, SQL, pipeline, dashboard, dbt, JAR, Run Job, If/else, For each.",
+    "Job parameters apply to the whole job; task values pass results between tasks.",
+    "Repair run re-runs only failed tasks and their dependents.",
+    "Each task has compute: serverless is configured by Databricks."
+  ],
+  "misconceptions": [
+    "A job graph cannot contain cycles.",
+    "Tasks without dependencies are not run one after another; they run in parallel.",
+    "A pipeline task runs a Lakeflow pipeline; it is not a notebook task."
+  ],
+  "takeaways": [
+    "DAG = tasks + Depends on.",
+    "Match task type to the work: notebook, SQL, pipeline, dashboard.",
+    "Repair run avoids re-running successful tasks."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "dbx.m03.l03",
+  "domain": "Data Transformation and Modeling (22%) · Objective 3.3",
+  "concept": "Reshaping means changing the structure of a DataFrame: adding, dropping, renaming and splitting columns, filtering rows, and turning array columns into rows with explode.",
+  "why": "Source data rarely arrives in the shape analysts need. Reshaping makes columns usable, removes noise and flattens nested data into tidy rows and columns.",
+  "simple": "Use withColumn to add or change a column, drop to remove one, withColumnRenamed to rename, split to break a string into an array, filter or where to keep rows, and explode to give each array element its own row.",
+  "analogy": "It is like tidying a spreadsheet: add a helper column, delete unused ones, rename headers, split 'First Last' into two cells, hide rows you do not need, and unfold a cell containing a list into one row per item.",
+  "example": {
+    "code": "from pyspark.sql import functions as F\n\ndf = (spark.table(\"main.bronze.events\")\n  .withColumn(\"parts\", F.split(\"full_name\", \" \"))\n  .withColumn(\"first_name\", F.col(\"parts\")[0])\n  .withColumn(\"last_name\", F.col(\"parts\")[1])\n  .drop(\"parts\", \"full_name\")\n  .withColumnRenamed(\"ts\", \"event_time\")\n  .filter(F.col(\"event_type\") == \"purchase\")\n  .withColumn(\"sku\", F.explode(\"skus\")))",
+    "explanation": "split makes an array of name parts, indexing picks the pieces, drop removes helpers, withColumnRenamed renames, filter keeps purchases, and explode turns the skus array into one row per sku."
+  },
+  "howItWorks": "Core transformations return new DataFrames; DataFrames are immutable. select picks or computes columns; withColumn adds or replaces one column; withColumnRenamed renames; drop removes columns; filter and where are aliases for row filtering; selectExpr and expr allow SQL expressions. String and array helpers: split(col, pattern) returns an array; array indexing uses [0]; explode(array) returns one row per element and drops rows with null or empty arrays, while explode_outer keeps them with a null; posexplode adds the position. Struct fields are read with dot notation, and nested data can be flattened with select('struct.*'). In SQL the same operations are SELECT expressions, aliasing with AS, WHERE, and LATERAL VIEW explode(...) or SELECT explode(...). Transformations are lazy: nothing runs until an action such as write, count or display triggers the plan.",
+  "connections": "This builds on the semi-structured ingestion lesson (arrays, structs, from_json) and on cleaning for silver tables. Heavy use of explode increases row counts, which matters for the aggregation and tuning lessons.",
+  "examNotes": [
+    "Objective 3.3: add, drop, split, rename and filter columns, and explode arrays.",
+    "DataFrames are immutable; each transformation returns a new one.",
+    "explode drops rows whose array is null or empty; explode_outer keeps them.",
+    "filter and where are the same operation.",
+    "Transformations are lazy; actions trigger execution."
+  ],
+  "misconceptions": [
+    "withColumn does not modify the original DataFrame in place.",
+    "explode does not just reshape; it multiplies the number of rows.",
+    "split returns an array, not separate columns; you must index into it."
+  ],
+  "takeaways": [
+    "withColumn, drop, withColumnRenamed, filter for column and row changes.",
+    "split makes arrays; explode makes rows.",
+    "Use explode_outer when empty arrays must be kept."
+  ]
+}

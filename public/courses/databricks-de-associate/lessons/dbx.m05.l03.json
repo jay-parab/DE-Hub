@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m05.l03",
+  "domain": "Implementing CI/CD (10%) · Objective 5.3",
+  "concept": "Promoting assets across environments means deploying the same bundle to different targets (for example dev, staging and prod) so jobs, pipelines and other resources are created or updated in each workspace consistently.",
+  "why": "Changes should be tested before reaching production. Deploying the same definition to each environment, with only settings changed per target, reduces surprises and makes releases repeatable.",
+  "simple": "Develop in dev and deploy the bundle to the dev target. After review and testing, deploy the same bundle to staging, then to prod. Each deployment creates or updates the jobs and pipelines defined in the bundle in that target workspace, using that target's variables and settings.",
+  "analogy": "It is like shipping a product through test, pre-production and the shop floor with the same blueprint each time. Only the labels (names, catalogs, schedules) change between stages.",
+  "example": {
+    "code": "# Promotion sketch\ndatabricks bundle validate -t dev\ndatabricks bundle deploy   -t dev      # developer testing\ndatabricks bundle run      -t dev orders_job\n\n# after merge to main, CI deploys onward\ndatabricks bundle deploy   -t staging\ndatabricks bundle deploy   -t prod",
+    "explanation": "The same bundle is deployed to three targets. Each target decides the workspace and overrides such as the catalog or schedule state."
+  },
+  "howItWorks": "A bundle is first deployed to a developer's personal development workspace or target for testing, then promoted. A typical pipeline: developers work on feature branches (Git folders or locally), open a pull request, and CI validates the bundle and runs tests; after merge to the main branch, CI deploys to staging and, after approval, to production. Deployment creates or updates resources (jobs, pipelines, schemas and so on) in the workspace of the chosen target, using that target's overrides; deployed files and state are stored under the target workspace's bundle root path. Because the same definition is deployed to every target, differences between environments should live in target overrides and variables (catalog or schema names, cluster or compute sizes, schedules, permissions), not in separate copies of the code. Development mode prefixes names and pauses schedules so that dev copies do not collide with production; for production, run deployments from CI with a service principal rather than a person, and restrict who can deploy. Deployments are idempotent: running deploy again with unchanged files updates only what changed. To remove deployed resources from a target, use databricks bundle destroy. Asset promotion is not copying files by hand or editing jobs in the production UI; the bundle is the source of truth.",
+  "connections": "Bundles from the previous lesson define what is deployed; Git branches and pull requests (first lesson) trigger the deployments; the CLI lesson covers the exact commands used in automation.",
+  "examNotes": [
+    "Objective 5.3: deploy bundles to promote jobs, pipelines and assets across environments.",
+    "Deploy the same bundle to dev, staging and prod using different targets.",
+    "Per-environment differences belong in target overrides and variables.",
+    "Typical order: validate, deploy to dev, test, then promote on merge.",
+    "Production deployments should come from CI with a service principal.",
+    "databricks bundle destroy removes deployed resources."
+  ],
+  "misconceptions": [
+    "Promotion does not mean editing the production job in the UI.",
+    "Deployment does not run the job; databricks bundle run does.",
+    "Dev deployments are not production; development mode prefixes names and pauses schedules."
+  ],
+  "takeaways": [
+    "One bundle, many targets.",
+    "Test in dev, promote after merge.",
+    "CI performs production deploys."
+  ]
+}

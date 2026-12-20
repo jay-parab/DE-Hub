@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m03.l06",
+  "domain": "Data Transformation and Modeling (22%) · Objective 3.6",
+  "concept": "The gold layer holds business-ready data. Databricks offers four main objects for building it: tables (stored Delta data), views (a saved query, no stored data), materialized views (a saved query whose result is precomputed and stored) and streaming tables (tables with streaming processing logic for incremental data).",
+  "why": "Choosing the wrong object costs time or money. A view recomputes on every read; a materialized view stores results for fast reads at the price of storage and refresh; a streaming table processes each new record once, which suits growing append-only sources.",
+  "simple": "Use a view when you want a reusable query with no extra storage. Use a materialized view when a query is expensive and read often. Use a streaming table to ingest or transform append-only data incrementally. Use a regular table when you manage writes yourself with INSERT, UPDATE, DELETE or MERGE.",
+  "analogy": "A view is a recipe card: it tells you how to make the dish every time you ask. A materialized view is the dish cooked ahead and kept warm: fast to serve, but it takes fridge space and must be refreshed. A streaming table is a conveyor belt where each new item is processed once as it arrives.",
+  "example": {
+    "code": "-- Materialized view: precomputed, refreshed on a schedule or when the pipeline runs\nCREATE MATERIALIZED VIEW main.gold.daily_sales AS\nSELECT order_date, region, SUM(amount) AS revenue\nFROM main.silver.orders\nGROUP BY order_date, region;\n\n-- Streaming table: incrementally processes new data from a source\nCREATE OR REFRESH STREAMING TABLE main.bronze.events AS\nSELECT * FROM STREAM read_files('/Volumes/main/raw/events/', format => 'json');\n\n-- View: no stored data\nCREATE VIEW main.gold.v_big_orders AS\nSELECT * FROM main.silver.orders WHERE amount > 1000;",
+    "explanation": "The materialized view stores the aggregated result for fast reads. The streaming table remembers which files it has processed and only handles new ones. The view stores only the query."
+  },
+  "howItWorks": "Table: a structured dataset stored in a specific location; the default type is a Unity Catalog managed table, queried and changed with SQL or DataFrame APIs (INSERT, UPDATE, DELETE, MERGE INTO). View: a virtual table defined by a query that does not store data; useful for simplifying complex queries, encapsulating business logic and providing a consistent interface without duplicating storage. Materialized view: defined by a query like a view, but it precomputes and stores the result, so queries can run faster than against a view at the cost of extra storage; it uses batch semantics, is recomputed or incrementally refreshed to match its query, and is managed by the pipeline or SQL that defines it. Streaming table: a Unity Catalog managed table that includes processing logic using flows; it uses streaming semantics, processes each record once from an incrementally growing source, so results are cumulative, and if you change the transformation, existing rows keep the old logic until a full refresh. Only streaming tables are the target of AUTO CDC (SCD type 1 or 2). Both materialized views and streaming tables can be created with Databricks SQL (standalone) or with Lakeflow pipelines, and both are refreshed by running the pipeline or a refresh command. A common pattern: streaming tables for bronze and silver ingestion, materialized views for gold aggregations read by BI tools.",
+  "connections": "Streaming tables use the same incremental file loading as Auto Loader and read_files (Module 2). Materialized views and streaming tables are refreshed by Lakeflow pipelines and scheduled with Lakeflow Jobs (Module 4). Unity Catalog governs all four object types.",
+  "examNotes": [
+    "Objective 3.6: build gold objects: materialized views, views, streaming tables and tables.",
+    "View = saved query, stores no data, recomputed on each read.",
+    "Materialized view = precomputed and stored result, batch semantics, faster reads, extra storage.",
+    "Streaming table = streaming semantics, each input record processed once, good for append-only incremental sources.",
+    "Table = stored Delta data you change with DML (INSERT, UPDATE, DELETE, MERGE).",
+    "Changing streaming table logic does not rewrite existing rows without a full refresh."
+  ],
+  "misconceptions": [
+    "A view does not store data and is not faster than the underlying query.",
+    "A materialized view is not automatically always up to date; it reflects its last refresh.",
+    "Streaming tables are not only for real-time; they are also used for incremental batch ingestion."
+  ],
+  "takeaways": [
+    "View = no storage; materialized view = stored result; streaming table = incremental once-only processing.",
+    "Gold aggregations are usually materialized views.",
+    "Pick by read pattern, freshness and cost."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m02.l08",
+  "domain": "Data Ingestion and Loading (21%) · Objective 2.7",
+  "concept": "Semi-structured data (JSON, XML, nested records) does not have a fixed flat schema. In Databricks you can ingest it as typed columns with structs and arrays, as raw JSON strings queried with the colon operator, or as the flexible VARIANT type, and flatten it later with functions such as from_json and explode.",
+  "why": "Source data often has nested objects, arrays and fields that appear and disappear. If you force it into a rigid flat table up front, you may lose data or break when the shape changes. The right storage pattern balances flexibility against query speed.",
+  "simple": "You have three choices. Structs, arrays and maps: keep the nested shape with real types; best for known schemas and fast queries. JSON strings: store the raw text and query it with the colon operator; very flexible, no types. VARIANT: store the nested data in an optimized binary-like encoding, flexible and faster than strings. Whatever you choose, pull frequently used fields out into regular columns.",
+  "analogy": "Think of a suitcase. A rigid table is a suitcase with fixed compartments for exactly the clothes you planned. A JSON string is a duffel bag where everything is thrown in. VARIANT is a vacuum-packed bag: still flexible, but compact and quick to unpack. Pulling out your most-used items into a front pocket is extracting columns.",
+  "example": {
+    "code": "-- 1. Raw JSON string: query fields with the colon operator\nSELECT raw:customer.name, raw:items[0].sku\nFROM bronze.events_raw;\n\n-- 2. Parse JSON strings into a typed struct, then flatten the array\nSELECT e.id, item.sku, item.qty\nFROM (\n  SELECT from_json(raw, 'id STRING, items ARRAY<STRUCT<sku: STRING, qty: INT>>') AS e\n  FROM bronze.events_raw\n)\nLATERAL VIEW explode(e.items) t AS item;\n\n-- 3. VARIANT column\nCREATE TABLE bronze.events_v (v VARIANT);\nINSERT INTO bronze.events_v SELECT parse_json(raw) FROM bronze.events_raw;",
+    "explanation": "The colon operator reads fields straight from a JSON string. from_json applies a schema and returns a struct; explode turns an array into one row per element. VARIANT stores the whole document and is created with parse_json."
+  },
+  "howItWorks": "Ingestion: Auto Loader and COPY INTO can read JSON files; by default Auto Loader infers JSON columns as strings unless you enable type inference or provide hints, and records that do not fit land in the rescued data column. For ingesting a whole document into one column, the VARIANT type (Databricks Runtime 15.3 and above for JSON; 16.4 and above for XML and CSV) can be loaded with Auto Loader using the singleVariantColumn option, with COPY INTO, with parse_json on JSON strings, or from Kafka payloads. Query patterns: for JSON strings use the colon operator with dot or bracket notation to extract nested fields (the result is a string, cast it to the type you need). For structs, use dot notation. For arrays, use explode to produce one row per element and element_at or index syntax to read one item. from_json turns a JSON string into a struct using a schema, and to_json does the reverse. Flattening: Databricks recommends extracting frequently queried fields into regular, correctly typed columns to speed up queries and improve storage layout, even when you keep the raw data too. Limits of VARIANT: it cannot be used for comparisons, grouping, ordering or set operations, nor as clustering, partition or Z-order keys; malformed records cannot be encoded as VARIANT, and a record can be at most 16 MB.",
+  "connections": "This builds on Auto Loader schema handling (rescued data, schema hints) and prepares the Module 3 transformation lessons, where explode, struct access and higher-order functions are used heavily. Typed columns vs raw storage ties to the Delta Lake table design from Module 1.",
+  "examNotes": [
+    "Objective 2.7: ingest semi-structured and unstructured data (such as JSON and nested records) into Delta tables.",
+    "Three storage options: structs/arrays/maps (typed, best for known schemas), JSON strings (max flexibility, no types), VARIANT (flexible and optimized).",
+    "Colon operator reads from a JSON string; dot notation reads struct fields; explode flattens an array into rows.",
+    "from_json(string, schema) parses to a struct; to_json converts a struct to a string; parse_json creates VARIANT.",
+    "Recommended: extract frequently queried fields into regular typed columns.",
+    "VARIANT cannot be used for grouping, ordering, comparisons or as partition/clustering keys."
+  ],
+  "misconceptions": [
+    "Values extracted from a JSON string with the colon operator are strings until you cast them.",
+    "VARIANT is not a replacement for typed columns. Frequently queried fields should still be extracted.",
+    "explode does not keep rows whose array is empty or null (use explode_outer to keep them)."
+  ],
+  "takeaways": [
+    "Choose structs for known schemas, JSON strings for raw flexibility, VARIANT for flexible and faster semi-structured data.",
+    "Colon operator for JSON strings, dot for structs, explode for arrays, from_json to parse.",
+    "Extract hot fields into typed columns for performance."
+  ]
+}

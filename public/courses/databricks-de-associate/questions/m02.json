@@ -1,0 +1,1243 @@
+[
+  {
+    "id": "dbx.m02.l01.q1",
+    "lessonId": "dbx.m02.l01",
+    "type": "mcq",
+    "concept": "Incremental batch ingestion",
+    "prompt": "Which statement best describes incremental batch ingestion?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It runs on a schedule, on demand or on file arrival and processes only data that is new since the last run",
+        "why": "Correct. It detects new records automatically and then the run finishes."
+      },
+      {
+        "id": "b",
+        "text": "It reloads the entire source every time it runs",
+        "why": "Incorrect. That describes a full batch reload, not incremental processing."
+      },
+      {
+        "id": "c",
+        "text": "It runs continuously and never stops",
+        "why": "Incorrect. A job that runs continuously is streaming ingestion."
+      },
+      {
+        "id": "d",
+        "text": "It can only be done by uploading a file in the UI",
+        "why": "Incorrect. Incremental batch is done with tools such as COPY INTO, Auto Loader and streaming tables."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Incremental batch ingestion processes only new data on each triggered run, then stops. Streaming runs continuously; a plain batch can reload everything."
+  },
+  {
+    "id": "dbx.m02.l01.q2",
+    "lessonId": "dbx.m02.l01",
+    "type": "scenario",
+    "concept": "Choosing streaming vs batch",
+    "prompt": "A company needs events from a Kafka topic to appear in a table within seconds of being produced. Which loading pattern fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A weekly full batch load",
+        "why": "Incorrect. Weekly loads cannot meet a seconds-level latency requirement."
+      },
+      {
+        "id": "b",
+        "text": "Streaming ingestion that runs continuously",
+        "why": "Correct. Continuous streaming processes events as they arrive."
+      },
+      {
+        "id": "c",
+        "text": "Manual file upload in the UI",
+        "why": "Incorrect. Manual upload is for small one-off files, not event streams."
+      },
+      {
+        "id": "d",
+        "text": "A nightly incremental batch job",
+        "why": "Incorrect. Nightly runs mean data is up to a day old."
+      }
+    ],
+    "answer": "b",
+    "explanation": "Low-latency requirements point to streaming ingestion. Scheduled batch and incremental batch runs add delay by design."
+  },
+  {
+    "id": "dbx.m02.l01.q3",
+    "lessonId": "dbx.m02.l01",
+    "type": "scenario",
+    "concept": "Importing local files",
+    "prompt": "An analyst has a small CSV file on their laptop and wants a Delta table from it quickly. Which approach is the best fit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use the file upload (Add data) UI to create a table from the file",
+        "why": "Correct. The UI supports small local files and shows a preview with format settings."
+      },
+      {
+        "id": "b",
+        "text": "Set up a managed Lakeflow Connect connector",
+        "why": "Incorrect. Managed connectors are for SaaS apps and databases, which is far more than needed."
+      },
+      {
+        "id": "c",
+        "text": "Configure a Kafka stream",
+        "why": "Incorrect. Kafka is for event streams, not a single local file."
+      },
+      {
+        "id": "d",
+        "text": "Run Auto Loader in file notification mode",
+        "why": "Incorrect. This is for ongoing ingestion from cloud storage, not a one-off local file."
+      }
+    ],
+    "answer": "a",
+    "explanation": "For a small, one-off local file, the upload UI is the simplest way to create or modify a table."
+  },
+  {
+    "id": "dbx.m02.l01.q4",
+    "lessonId": "dbx.m02.l01",
+    "type": "mcq",
+    "concept": "Managed connector sources",
+    "prompt": "Which data source is the best fit for a Lakeflow Connect managed connector?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Salesforce account",
+        "why": "Correct. Managed connectors cover SaaS applications such as Salesforce, and databases such as SQL Server."
+      },
+      {
+        "id": "b",
+        "text": "A folder of JSON files in cloud object storage",
+        "why": "Incorrect. That is the job of Auto Loader, the standard cloud storage connector."
+      },
+      {
+        "id": "c",
+        "text": "A Kafka topic",
+        "why": "Incorrect. Kafka is ingested with Structured Streaming or declarative pipelines using standard connectors."
+      },
+      {
+        "id": "d",
+        "text": "A CSV file on a laptop",
+        "why": "Incorrect. Use the file upload UI for local files."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Managed connectors are fully managed and built for enterprise SaaS applications and databases."
+  },
+  {
+    "id": "dbx.m02.l01.q5",
+    "lessonId": "dbx.m02.l01",
+    "type": "mcq",
+    "concept": "Standard vs managed connectors",
+    "prompt": "What best distinguishes standard connectors from managed connectors in Lakeflow Connect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Managed connectors give more customization than standard connectors",
+        "why": "Incorrect. It is the other way around."
+      },
+      {
+        "id": "b",
+        "text": "Standard connectors give more pipeline customization; managed connectors are fully managed with more automation",
+        "why": "Correct. Standard connectors let you build and tune pipelines; managed connectors automate them."
+      },
+      {
+        "id": "c",
+        "text": "Standard connectors only work with local files",
+        "why": "Incorrect. Standard connectors cover cloud storage and message buses such as Kafka and Kinesis."
+      },
+      {
+        "id": "d",
+        "text": "There is no difference between them",
+        "why": "Incorrect. They differ in customization and in how much is managed for you."
+      }
+    ],
+    "answer": "b",
+    "explanation": "Standard connectors trade effort for control, while managed connectors trade control for automation."
+  },
+  {
+    "id": "dbx.m02.l02.q1",
+    "lessonId": "dbx.m02.l02",
+    "type": "mcq",
+    "concept": "COPY INTO idempotency",
+    "prompt": "What does it mean that COPY INTO is idempotent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Running it again skips files that were already loaded",
+        "why": "Correct. Already loaded files are not loaded a second time."
+      },
+      {
+        "id": "b",
+        "text": "Running it again duplicates the data from every file",
+        "why": "Incorrect. That would be the opposite of idempotent behavior."
+      },
+      {
+        "id": "c",
+        "text": "It must run as a continuous stream",
+        "why": "Incorrect. COPY INTO is a batch-style command that runs and finishes."
+      },
+      {
+        "id": "d",
+        "text": "It deletes source files after loading them",
+        "why": "Incorrect. COPY INTO does not delete or move source files."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Idempotent means repeating the command has no extra effect on already loaded files, so scheduled re-runs only load new files."
+  },
+  {
+    "id": "dbx.m02.l02.q2",
+    "lessonId": "dbx.m02.l02",
+    "type": "scenario",
+    "concept": "Scheduled COPY INTO",
+    "prompt": "A nightly job runs the same COPY INTO statement against a folder where new CSV files land every day. What happens to the files loaded the previous night?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are loaded again and create duplicate rows",
+        "why": "Incorrect. COPY INTO tracks loaded files, so no duplicates are created by default."
+      },
+      {
+        "id": "b",
+        "text": "They are deleted from the folder",
+        "why": "Incorrect. Source files are left in place."
+      },
+      {
+        "id": "c",
+        "text": "They are skipped; only the new files are loaded",
+        "why": "Correct. Idempotent loading skips files that have already been loaded."
+      },
+      {
+        "id": "d",
+        "text": "The statement fails because the table already has data",
+        "why": "Incorrect. COPY INTO appends to existing tables without failing for that reason."
+      }
+    ],
+    "answer": "c",
+    "explanation": "COPY INTO remembers which files it has loaded and loads only new ones, which is why it is safe to schedule."
+  },
+  {
+    "id": "dbx.m02.l02.q3",
+    "lessonId": "dbx.m02.l02",
+    "type": "sql",
+    "concept": "FORMAT_OPTIONS vs COPY_OPTIONS",
+    "prompt": "In this statement, what does FORMAT_OPTIONS control?",
+    "code": "COPY INTO main.bronze.orders\nFROM '/Volumes/main/raw/landing/orders/'\nFILEFORMAT = CSV\nFORMAT_OPTIONS ('header' = 'true')\nCOPY_OPTIONS ('mergeSchema' = 'true');",
+    "options": [
+      {
+        "id": "a",
+        "text": "Settings passed to the file reader, such as treating the first row as a header",
+        "why": "Correct. FORMAT_OPTIONS configures how the files of the given format are read."
+      },
+      {
+        "id": "b",
+        "text": "How COPY INTO itself behaves, such as evolving the table schema",
+        "why": "Incorrect. That is the job of COPY_OPTIONS."
+      },
+      {
+        "id": "c",
+        "text": "Which users may read the target table",
+        "why": "Incorrect. Permissions are managed with GRANT in Unity Catalog."
+      },
+      {
+        "id": "d",
+        "text": "The size of the compute used for the load",
+        "why": "Incorrect. Compute size is a compute setting, not part of COPY INTO."
+      }
+    ],
+    "answer": "a",
+    "explanation": "FORMAT_OPTIONS are reader options for the file format. COPY_OPTIONS change the behavior of COPY INTO, such as mergeSchema or force."
+  },
+  {
+    "id": "dbx.m02.l02.q4",
+    "lessonId": "dbx.m02.l02",
+    "type": "mcq",
+    "concept": "Reloading files with COPY INTO",
+    "prompt": "Which COPY_OPTIONS setting makes COPY INTO reload files that it has already loaded?",
+    "options": [
+      {
+        "id": "a",
+        "text": "'mergeSchema' = 'true'",
+        "why": "Incorrect. mergeSchema lets the target schema evolve; it does not change which files are loaded."
+      },
+      {
+        "id": "b",
+        "text": "'force' = 'true'",
+        "why": "Correct. force disables idempotency so files are loaded regardless of earlier loads."
+      },
+      {
+        "id": "c",
+        "text": "'header' = 'true'",
+        "why": "Incorrect. header is a CSV reader option set in FORMAT_OPTIONS."
+      },
+      {
+        "id": "d",
+        "text": "'idempotent' = 'false'",
+        "why": "Incorrect. There is no such option."
+      }
+    ],
+    "answer": "b",
+    "explanation": "Setting force to true turns off the skip-already-loaded behavior. Use it with care because it can create duplicate rows."
+  },
+  {
+    "id": "dbx.m02.l02.q5",
+    "lessonId": "dbx.m02.l02",
+    "type": "scenario",
+    "concept": "COPY INTO vs Auto Loader",
+    "prompt": "A team needs advanced ingestion for a folder that receives a very large number of files and wants fine control over schema handling. Which tool does Databricks recommend for these advanced cases?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Auto Loader",
+        "why": "Correct. Auto Loader is recommended for advanced use cases and large file volumes."
+      },
+      {
+        "id": "b",
+        "text": "Manual file upload in the UI",
+        "why": "Incorrect. The UI is for small one-off files."
+      },
+      {
+        "id": "c",
+        "text": "COPY INTO with the force option",
+        "why": "Incorrect. COPY INTO suits simpler SQL-based loads of thousands of files, and force would reload files."
+      },
+      {
+        "id": "d",
+        "text": "A JDBC connection",
+        "why": "Incorrect. JDBC reads from databases, not from file folders."
+      }
+    ],
+    "answer": "a",
+    "explanation": "COPY INTO is a good fit for simpler, SQL-based incremental loads. Auto Loader is the recommended tool for larger-scale and more advanced file ingestion."
+  },
+  {
+    "id": "dbx.m02.l03.q1",
+    "lessonId": "dbx.m02.l03",
+    "type": "mcq",
+    "concept": "Auto Loader source format",
+    "prompt": "Which format string tells Spark to read files with Auto Loader?",
+    "options": [
+      {
+        "id": "a",
+        "text": "autoloader",
+        "why": "Incorrect. This is not a valid format name."
+      },
+      {
+        "id": "b",
+        "text": "cloudFiles",
+        "why": "Correct. spark.readStream.format(\"cloudFiles\") uses Auto Loader."
+      },
+      {
+        "id": "c",
+        "text": "delta",
+        "why": "Incorrect. delta reads Delta tables, not new raw files from a folder."
+      },
+      {
+        "id": "d",
+        "text": "jdbc",
+        "why": "Incorrect. jdbc reads from relational databases."
+      }
+    ],
+    "answer": "b",
+    "explanation": "Auto Loader is the cloudFiles streaming source. The actual file type (JSON, CSV, Parquet and so on) is set with cloudFiles.format."
+  },
+  {
+    "id": "dbx.m02.l03.q2",
+    "lessonId": "dbx.m02.l03",
+    "type": "scenario",
+    "concept": "Trigger.AvailableNow",
+    "prompt": "A team wants to run Auto Loader once a night as a low-cost job that processes all newly arrived files and then stops. Which trigger should they use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "processingTime = 1 second",
+        "why": "Incorrect. This keeps the stream running continuously, which costs more."
+      },
+      {
+        "id": "b",
+        "text": "continuous",
+        "why": "Incorrect. Continuous processing keeps compute running all the time."
+      },
+      {
+        "id": "c",
+        "text": "availableNow",
+        "why": "Correct. availableNow processes everything that arrived before the run started, then stops."
+      },
+      {
+        "id": "d",
+        "text": "The checkpoint trigger",
+        "why": "Incorrect. There is no such trigger; checkpoints track progress."
+      }
+    ],
+    "answer": "c",
+    "explanation": "Trigger.AvailableNow gives incremental batch behavior: catch up on all available files and stop, which suits scheduled jobs."
+  },
+  {
+    "id": "dbx.m02.l03.q3",
+    "lessonId": "dbx.m02.l03",
+    "type": "mcq",
+    "concept": "Default file detection mode",
+    "prompt": "What is Auto Loader's default mode for detecting new files?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Directory listing",
+        "why": "Correct. By default Auto Loader lists the input directory to find new files."
+      },
+      {
+        "id": "b",
+        "text": "File notification",
+        "why": "Incorrect. File notification must be enabled; it is not the default."
+      },
+      {
+        "id": "c",
+        "text": "Kafka polling",
+        "why": "Incorrect. Kafka is a different source entirely."
+      },
+      {
+        "id": "d",
+        "text": "JDBC change tracking",
+        "why": "Incorrect. JDBC reads databases, not files in storage."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Directory listing is the default and the simplest to start with. File notification mode is the more scalable option."
+  },
+  {
+    "id": "dbx.m02.l03.q4",
+    "lessonId": "dbx.m02.l03",
+    "type": "mcq",
+    "concept": "Exactly-once file processing",
+    "prompt": "What allows Auto Loader to ingest each file only once, even after the job is restarted?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The checkpoint location, which records the files already processed",
+        "why": "Correct. Progress is stored in the checkpoint."
+      },
+      {
+        "id": "b",
+        "text": "The cluster's local disk cache",
+        "why": "Incorrect. Cache is lost when a cluster ends and is not used for this."
+      },
+      {
+        "id": "c",
+        "text": "The schemaLocation only",
+        "why": "Incorrect. The schema location stores the inferred schema, not file progress."
+      },
+      {
+        "id": "d",
+        "text": "A DELETE statement run on the source folder",
+        "why": "Incorrect. Auto Loader does not rely on deleting source files."
+      }
+    ],
+    "answer": "a",
+    "explanation": "The checkpoint tracks which files have been processed, so a restarted stream continues without duplicating data."
+  },
+  {
+    "id": "dbx.m02.l03.q5",
+    "lessonId": "dbx.m02.l03",
+    "type": "scenario",
+    "concept": "File notification mode",
+    "prompt": "An Auto Loader stream is slow because its input directory has grown to millions of files. Which change is most likely to help?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Switch to file notification mode so the whole directory is not listed each run",
+        "why": "Correct. Notification mode learns about new files from events and scales better."
+      },
+      {
+        "id": "b",
+        "text": "Convert the source files to a different compression format",
+        "why": "Incorrect. This does not fix slow file discovery."
+      },
+      {
+        "id": "c",
+        "text": "Delete the checkpoint folder",
+        "why": "Incorrect. That would make the stream ingest every file again."
+      },
+      {
+        "id": "d",
+        "text": "Switch to a SQL warehouse",
+        "why": "Incorrect. The bottleneck is file discovery, not the compute type."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Directory listing scans the directory, so ingestion time grows with its size. File notification mode avoids that and is recommended for large directories."
+  },
+  {
+    "id": "dbx.m02.l04.q1",
+    "lessonId": "dbx.m02.l04",
+    "type": "mcq",
+    "concept": "Enabling schema inference and evolution",
+    "prompt": "Which Auto Loader option enables schema inference and evolution?",
+    "options": [
+      {
+        "id": "a",
+        "text": "cloudFiles.schemaLocation",
+        "why": "Correct. Setting a schema location turns on inference and evolution and stores the schema history there."
+      },
+      {
+        "id": "b",
+        "text": "spark.sql.shuffle.partitions",
+        "why": "Incorrect. This is a Spark tuning setting for shuffles."
+      },
+      {
+        "id": "c",
+        "text": "cloudFiles.maxFilesPerTrigger",
+        "why": "Incorrect. This rate-limits how many files are processed per batch."
+      },
+      {
+        "id": "d",
+        "text": "cloudFiles.useNotifications",
+        "why": "Incorrect. This switches file detection mode, not schema handling."
+      }
+    ],
+    "answer": "a",
+    "explanation": "cloudFiles.schemaLocation is where Auto Loader keeps the inferred schema and its history, which enables inference and evolution."
+  },
+  {
+    "id": "dbx.m02.l04.q2",
+    "lessonId": "dbx.m02.l04",
+    "type": "scenario",
+    "concept": "Default evolution mode behavior",
+    "prompt": "An Auto Loader stream using default settings stops with an UnknownFieldException after the source system adds a new column. What is the correct interpretation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Data was lost and the checkpoint must be rebuilt",
+        "why": "Incorrect. No data was lost and the checkpoint is fine."
+      },
+      {
+        "id": "b",
+        "text": "The schema location was deleted",
+        "why": "Incorrect. The stream could not have updated the schema without it."
+      },
+      {
+        "id": "c",
+        "text": "This is expected: the new column was added to the schema, and restarting resumes with the updated schema",
+        "why": "Correct. This is how addNewColumns, the default mode, behaves."
+      },
+      {
+        "id": "d",
+        "text": "The stream can never be restarted",
+        "why": "Incorrect. Restarting is exactly the expected next step."
+      }
+    ],
+    "answer": "c",
+    "explanation": "In addNewColumns mode the stream stops once after updating the schema. After a restart it continues, which is why running it in a job with automatic retries is recommended."
+  },
+  {
+    "id": "dbx.m02.l04.q3",
+    "lessonId": "dbx.m02.l04",
+    "type": "mcq",
+    "concept": "Rescued data column",
+    "prompt": "What does the _rescued_data column contain?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Duplicate rows removed from the source",
+        "why": "Incorrect. Deduplication is a separate transformation step."
+      },
+      {
+        "id": "b",
+        "text": "Data that did not match the expected schema, such as values with an unexpected type",
+        "why": "Correct. It preserves non-conforming data instead of dropping it."
+      },
+      {
+        "id": "c",
+        "text": "Rows that were deleted from the table",
+        "why": "Incorrect. Deleted rows are tracked in the Delta transaction log, not here."
+      },
+      {
+        "id": "d",
+        "text": "Metadata about the checkpoint",
+        "why": "Incorrect. Checkpoint metadata is stored in the checkpoint location."
+      }
+    ],
+    "answer": "b",
+    "explanation": "The rescued data column keeps values that could not be parsed into the schema so that nothing is silently lost."
+  },
+  {
+    "id": "dbx.m02.l04.q4",
+    "lessonId": "dbx.m02.l04",
+    "type": "mcq",
+    "concept": "Schema evolution modes",
+    "prompt": "Which schema evolution mode keeps the schema unchanged and places data from new columns into the rescued data column?",
+    "options": [
+      {
+        "id": "a",
+        "text": "addNewColumns",
+        "why": "Incorrect. This mode adds the new columns to the schema."
+      },
+      {
+        "id": "b",
+        "text": "rescue",
+        "why": "Correct. The schema stays fixed and unexpected columns land in the rescued data column."
+      },
+      {
+        "id": "c",
+        "text": "failOnNewColumns",
+        "why": "Incorrect. This mode fails the stream when a new column appears."
+      },
+      {
+        "id": "d",
+        "text": "none",
+        "why": "Incorrect. This mode ignores new columns instead of rescuing them."
+      }
+    ],
+    "answer": "b",
+    "explanation": "rescue never evolves the schema. New columns are captured in the rescued data column so the data is preserved."
+  },
+  {
+    "id": "dbx.m02.l04.q5",
+    "lessonId": "dbx.m02.l04",
+    "type": "mcq",
+    "concept": "Default type inference for JSON",
+    "prompt": "By default, how does Auto Loader infer column types when reading JSON files?",
+    "options": [
+      {
+        "id": "a",
+        "text": "All columns are inferred as strings, unless inferColumnTypes is set to true",
+        "why": "Correct. This avoids schema problems caused by type mismatches."
+      },
+      {
+        "id": "b",
+        "text": "Numbers become integers and dates become timestamps automatically",
+        "why": "Incorrect. Real types are inferred only when inferColumnTypes is true."
+      },
+      {
+        "id": "c",
+        "text": "Every column becomes binary",
+        "why": "Incorrect. Binary is not the default for JSON."
+      },
+      {
+        "id": "d",
+        "text": "The stream fails until you provide a full schema",
+        "why": "Incorrect. Auto Loader infers a schema when a schemaLocation is set."
+      }
+    ],
+    "answer": "a",
+    "explanation": "For formats that do not encode types (JSON, CSV, XML), columns are strings by default. Set cloudFiles.inferColumnTypes to true or use schemaHints to get typed columns."
+  },
+  {
+    "id": "dbx.m02.l05.q1",
+    "lessonId": "dbx.m02.l05",
+    "type": "mcq",
+    "concept": "Managed connector purpose",
+    "prompt": "What do Lakeflow Connect managed connectors ingest data from?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enterprise SaaS applications and databases",
+        "why": "Correct. They are fully managed connectors for sources such as Salesforce and SQL Server."
+      },
+      {
+        "id": "b",
+        "text": "Only files in cloud object storage",
+        "why": "Incorrect. Files in cloud storage are the job of Auto Loader."
+      },
+      {
+        "id": "c",
+        "text": "Only local files on a laptop",
+        "why": "Incorrect. Local files use the upload UI."
+      },
+      {
+        "id": "d",
+        "text": "Only Delta tables in the same workspace",
+        "why": "Incorrect. Those need no ingestion connector."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Managed connectors bring SaaS application and database data into Unity Catalog tables through governed ingestion pipelines."
+  },
+  {
+    "id": "dbx.m02.l05.q2",
+    "lessonId": "dbx.m02.l05",
+    "type": "mcq",
+    "concept": "Managed connector components",
+    "prompt": "Which two things does every managed connector use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Kafka topic and a checkpoint",
+        "why": "Incorrect. Kafka sources use standard connectors."
+      },
+      {
+        "id": "b",
+        "text": "A connection and an ingestion pipeline",
+        "why": "Correct. The connection holds source access details; the pipeline does the ingestion."
+      },
+      {
+        "id": "c",
+        "text": "A JDBC driver and a REST client",
+        "why": "Incorrect. These are code-based ingestion tools you write yourself."
+      },
+      {
+        "id": "d",
+        "text": "A COPY INTO statement and a volume",
+        "why": "Incorrect. COPY INTO is a separate, SQL-based file loading command."
+      }
+    ],
+    "answer": "b",
+    "explanation": "A managed connector is built from a Unity Catalog connection plus an ingestion pipeline."
+  },
+  {
+    "id": "dbx.m02.l05.q3",
+    "lessonId": "dbx.m02.l05",
+    "type": "scenario",
+    "concept": "Customization limits",
+    "prompt": "A team needs to apply custom parsing logic while extracting records from a SaaS source. What is the limitation of a managed connector here?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It cannot connect to SaaS sources",
+        "why": "Incorrect. SaaS sources are exactly what it is built for."
+      },
+      {
+        "id": "b",
+        "text": "It ingests only once and cannot be scheduled",
+        "why": "Incorrect. Pipelines can run on schedules or continuously."
+      },
+      {
+        "id": "c",
+        "text": "You choose objects, destination and schedule, but cannot change the ingestion process itself",
+        "why": "Correct. The connectors are fully managed, so the extraction logic is not customizable."
+      },
+      {
+        "id": "d",
+        "text": "It requires you to write Spark code for every table",
+        "why": "Incorrect. Managed connectors need no custom code."
+      }
+    ],
+    "answer": "c",
+    "explanation": "If you need control over the ingestion logic, use standard connectors such as Structured Streaming or Lakeflow pipelines."
+  },
+  {
+    "id": "dbx.m02.l05.q4",
+    "lessonId": "dbx.m02.l05",
+    "type": "mcq",
+    "concept": "Database CDC architecture",
+    "prompt": "In the standard architecture of a CDC database connector, what does the ingestion gateway do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It continuously extracts changes from the source database and stages them",
+        "why": "Correct. The gateway runs on classic compute and extracts changes for the pipeline to apply."
+      },
+      {
+        "id": "b",
+        "text": "It converts the destination tables to JSON",
+        "why": "Incorrect. Destination tables stay Delta tables."
+      },
+      {
+        "id": "c",
+        "text": "It replaces Unity Catalog governance",
+        "why": "Incorrect. Unity Catalog still governs the pipeline and tables."
+      },
+      {
+        "id": "d",
+        "text": "It runs the downstream transformations",
+        "why": "Incorrect. Transformations are separate from ingestion."
+      }
+    ],
+    "answer": "a",
+    "explanation": "The gateway reads changes from the source and stages them; the ingestion pipeline applies them to the destination tables."
+  },
+  {
+    "id": "dbx.m02.l05.q5",
+    "lessonId": "dbx.m02.l05",
+    "type": "scenario",
+    "concept": "Choosing managed connectors",
+    "prompt": "A company wants hourly Salesforce data in Unity Catalog with minimal maintenance and no custom extraction code. Which option fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A managed Lakeflow Connect Salesforce connector",
+        "why": "Correct. It is fully managed and ingests incrementally on a schedule."
+      },
+      {
+        "id": "b",
+        "text": "A hand-written REST notebook",
+        "why": "Incorrect. This works but adds the maintenance the team wants to avoid."
+      },
+      {
+        "id": "c",
+        "text": "Auto Loader on a Salesforce URL",
+        "why": "Incorrect. Auto Loader reads files from cloud object storage."
+      },
+      {
+        "id": "d",
+        "text": "COPY INTO from the Salesforce API",
+        "why": "Incorrect. COPY INTO loads files, not API data."
+      }
+    ],
+    "answer": "a",
+    "explanation": "For a supported SaaS source and a goal of low maintenance, a managed connector is the most automated choice."
+  },
+  {
+    "id": "dbx.m02.l06.q1",
+    "lessonId": "dbx.m02.l06",
+    "type": "mcq",
+    "concept": "JDBC required options",
+    "prompt": "Which option identifies the source table in a Spark JDBC read?",
+    "options": [
+      {
+        "id": "a",
+        "text": "dbtable",
+        "why": "Correct. dbtable names the table, or a parenthesized subquery with an alias."
+      },
+      {
+        "id": "b",
+        "text": "cloudFiles.format",
+        "why": "Incorrect. That is an Auto Loader option."
+      },
+      {
+        "id": "c",
+        "text": "checkpointLocation",
+        "why": "Incorrect. That is a streaming write option."
+      },
+      {
+        "id": "d",
+        "text": "mergeSchema",
+        "why": "Incorrect. That is a schema evolution option."
+      }
+    ],
+    "answer": "a",
+    "explanation": "A JDBC read needs the URL plus dbtable (or query) and credentials."
+  },
+  {
+    "id": "dbx.m02.l06.q2",
+    "lessonId": "dbx.m02.l06",
+    "type": "scenario",
+    "concept": "Parallel JDBC read",
+    "prompt": "A JDBC read of a very large table is slow because it uses one connection. Which set of options enables a parallel read?",
+    "options": [
+      {
+        "id": "a",
+        "text": "fetchsize only",
+        "why": "Incorrect. fetchsize controls rows per round trip, not parallelism."
+      },
+      {
+        "id": "b",
+        "text": "partitionColumn, lowerBound, upperBound and numPartitions",
+        "why": "Correct. These four options must be set together to split the read."
+      },
+      {
+        "id": "c",
+        "text": "numPartitions only",
+        "why": "Incorrect. numPartitions needs a partition column and bounds to split the read."
+      },
+      {
+        "id": "d",
+        "text": "lowerBound and upperBound only",
+        "why": "Incorrect. Without partitionColumn and numPartitions they do not define a split."
+      }
+    ],
+    "answer": "b",
+    "explanation": "Spark runs one query per partition range when all four partition options are set."
+  },
+  {
+    "id": "dbx.m02.l06.q3",
+    "lessonId": "dbx.m02.l06",
+    "type": "mcq",
+    "concept": "Meaning of bounds",
+    "prompt": "What do lowerBound and upperBound do in a JDBC read?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They filter out rows outside the range",
+        "why": "Incorrect. All rows are still returned."
+      },
+      {
+        "id": "b",
+        "text": "They set the partition stride used to split the read",
+        "why": "Correct. They decide the ranges of each partition and do not filter data."
+      },
+      {
+        "id": "c",
+        "text": "They limit the number of columns returned",
+        "why": "Incorrect. Column selection is done with the query."
+      },
+      {
+        "id": "d",
+        "text": "They set the maximum fetch size",
+        "why": "Incorrect. That is the fetchsize option."
+      }
+    ],
+    "answer": "b",
+    "explanation": "The bounds only determine how the partition ranges are computed."
+  },
+  {
+    "id": "dbx.m02.l06.q4",
+    "lessonId": "dbx.m02.l06",
+    "type": "scenario",
+    "concept": "Credential handling",
+    "prompt": "Where should a notebook get the database password for a JDBC connection?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hard-coded in a notebook cell",
+        "why": "Incorrect. This exposes the password in code and version history."
+      },
+      {
+        "id": "b",
+        "text": "From a Databricks secret, using dbutils.secrets.get",
+        "why": "Correct. Secrets keep credentials out of code."
+      },
+      {
+        "id": "c",
+        "text": "From a column in the target table",
+        "why": "Incorrect. Credentials do not belong in data tables."
+      },
+      {
+        "id": "d",
+        "text": "From a widget with the default value filled in",
+        "why": "Incorrect. Default values are stored in the notebook in plain text."
+      }
+    ],
+    "answer": "b",
+    "explanation": "Use a secret scope and read it with dbutils.secrets.get."
+  },
+  {
+    "id": "dbx.m02.l06.q5",
+    "lessonId": "dbx.m02.l06",
+    "type": "mcq",
+    "concept": "Orchestrating notebook ingestion",
+    "prompt": "A notebook ingests data from a REST API. What is the standard way to run it every night?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As a task in a Lakeflow Job with a schedule",
+        "why": "Correct. Jobs provide schedules, retries and notifications."
+      },
+      {
+        "id": "b",
+        "text": "By keeping the notebook open in the browser",
+        "why": "Incorrect. This is not reliable or scalable."
+      },
+      {
+        "id": "c",
+        "text": "By converting it into a COPY INTO statement",
+        "why": "Incorrect. COPY INTO loads files, not REST responses."
+      },
+      {
+        "id": "d",
+        "text": "By uploading it to a volume",
+        "why": "Incorrect. Placing a file in a volume does not run it."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Lakeflow Jobs orchestrate notebooks and add retries and alerting."
+  },
+  {
+    "id": "dbx.m02.l07.q1",
+    "lessonId": "dbx.m02.l07",
+    "type": "scenario",
+    "concept": "Files in cloud storage",
+    "prompt": "Millions of JSON files arrive in cloud storage each day and must be ingested incrementally. Which tool is the best fit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Auto Loader",
+        "why": "Correct. Auto Loader is the cloud storage connector built for large file volumes."
+      },
+      {
+        "id": "b",
+        "text": "A manual file upload",
+        "why": "Incorrect. Manual upload does not scale to millions of files."
+      },
+      {
+        "id": "c",
+        "text": "A managed Salesforce connector",
+        "why": "Incorrect. The source is files, not a SaaS app."
+      },
+      {
+        "id": "d",
+        "text": "A JDBC read",
+        "why": "Incorrect. JDBC reads from databases."
+      }
+    ],
+    "answer": "a",
+    "explanation": "For large-scale incremental file ingestion, Auto Loader is the recommended tool."
+  },
+  {
+    "id": "dbx.m02.l07.q2",
+    "lessonId": "dbx.m02.l07",
+    "type": "scenario",
+    "concept": "Message bus source",
+    "prompt": "Events from Kafka must be available in a table within seconds. Which approach fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A nightly COPY INTO",
+        "why": "Incorrect. That is a batch tool and too slow."
+      },
+      {
+        "id": "b",
+        "text": "Structured Streaming or a Lakeflow pipeline with a Kafka source",
+        "why": "Correct. Streaming sources suit low-latency message bus data."
+      },
+      {
+        "id": "c",
+        "text": "A weekly file upload",
+        "why": "Incorrect. Weekly uploads cannot meet a seconds-level requirement."
+      },
+      {
+        "id": "d",
+        "text": "A managed SharePoint connector",
+        "why": "Incorrect. SharePoint is a different source type."
+      }
+    ],
+    "answer": "b",
+    "explanation": "Message bus sources use standard connectors through Structured Streaming or Lakeflow pipelines."
+  },
+  {
+    "id": "dbx.m02.l07.q3",
+    "lessonId": "dbx.m02.l07",
+    "type": "mcq",
+    "concept": "Customization vs automation",
+    "prompt": "Which statement correctly compares standard and managed connectors?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Managed connectors offer more customization",
+        "why": "Incorrect. It is the other way around."
+      },
+      {
+        "id": "b",
+        "text": "Standard connectors offer more customization; managed connectors offer more automation",
+        "why": "Correct. This is the trade-off between the two."
+      },
+      {
+        "id": "c",
+        "text": "Both give identical control over ingestion logic",
+        "why": "Incorrect. Managed connectors fix the ingestion process."
+      },
+      {
+        "id": "d",
+        "text": "Standard connectors cannot write to Unity Catalog",
+        "why": "Incorrect. They write to Unity Catalog tables."
+      }
+    ],
+    "answer": "b",
+    "explanation": "Pick standard connectors when you need control and managed connectors when you want hands-off ingestion."
+  },
+  {
+    "id": "dbx.m02.l07.q4",
+    "lessonId": "dbx.m02.l07",
+    "type": "scenario",
+    "concept": "Latency and cost",
+    "prompt": "Reports need data only once a day. Which choice is the most cost-effective?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A continuously running streaming pipeline",
+        "why": "Incorrect. It keeps compute running when the data is only needed daily."
+      },
+      {
+        "id": "b",
+        "text": "A scheduled incremental batch run",
+        "why": "Correct. It processes only new data and then stops."
+      },
+      {
+        "id": "c",
+        "text": "A full reload of the source every hour",
+        "why": "Incorrect. It does more work than needed."
+      },
+      {
+        "id": "d",
+        "text": "A second copy of the pipeline for redundancy",
+        "why": "Incorrect. It doubles cost without meeting a requirement."
+      }
+    ],
+    "answer": "b",
+    "explanation": "Match the pipeline mode to the latency requirement: triggered runs for daily needs."
+  },
+  {
+    "id": "dbx.m02.l07.q5",
+    "lessonId": "dbx.m02.l07",
+    "type": "mcq",
+    "concept": "Federation vs ingestion",
+    "prompt": "When is Lakehouse Federation a better fit than ingesting the data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "For ad hoc reporting or proofs of concept on external data",
+        "why": "Correct. Federation queries the source in place without copying it."
+      },
+      {
+        "id": "b",
+        "text": "For repeated, high-performance queries over large data",
+        "why": "Incorrect. Ingesting into Delta tables is better for that."
+      },
+      {
+        "id": "c",
+        "text": "For loading millions of files from cloud storage",
+        "why": "Incorrect. That is Auto Loader's job."
+      },
+      {
+        "id": "d",
+        "text": "For streaming Kafka events",
+        "why": "Incorrect. Streaming sources use standard connectors."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Federation avoids copying data and suits quick or exploratory work; ingestion suits repeated production use."
+  },
+  {
+    "id": "dbx.m02.l08.q1",
+    "lessonId": "dbx.m02.l08",
+    "type": "mcq",
+    "concept": "Querying JSON strings",
+    "prompt": "Which syntax reads a nested field directly from a JSON string column named raw?",
+    "options": [
+      {
+        "id": "a",
+        "text": "raw:store.bicycle",
+        "why": "Correct. The colon operator extracts fields from JSON strings."
+      },
+      {
+        "id": "b",
+        "text": "raw.store.bicycle()",
+        "why": "Incorrect. This is not valid for JSON strings."
+      },
+      {
+        "id": "c",
+        "text": "explode(raw)",
+        "why": "Incorrect. explode works on arrays and maps."
+      },
+      {
+        "id": "d",
+        "text": "raw[store][bicycle]",
+        "why": "Incorrect. This syntax does not extract JSON fields in SQL."
+      }
+    ],
+    "answer": "a",
+    "explanation": "The colon operator with dot or bracket notation extracts values from JSON strings; the result is a string."
+  },
+  {
+    "id": "dbx.m02.l08.q2",
+    "lessonId": "dbx.m02.l08",
+    "type": "mcq",
+    "concept": "Flattening arrays",
+    "prompt": "Which function turns each element of an array column into its own row?",
+    "options": [
+      {
+        "id": "a",
+        "text": "explode",
+        "why": "Correct. explode produces one row per array element."
+      },
+      {
+        "id": "b",
+        "text": "from_json",
+        "why": "Incorrect. from_json parses a JSON string into a struct."
+      },
+      {
+        "id": "c",
+        "text": "parse_json",
+        "why": "Incorrect. parse_json creates a VARIANT value."
+      },
+      {
+        "id": "d",
+        "text": "to_json",
+        "why": "Incorrect. to_json converts a struct into a string."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use explode to flatten arrays into rows; explode_outer keeps rows with empty or null arrays."
+  },
+  {
+    "id": "dbx.m02.l08.q3",
+    "lessonId": "dbx.m02.l08",
+    "type": "scenario",
+    "concept": "Choosing a storage pattern",
+    "prompt": "Incoming JSON events change shape often, and the team wants flexible storage without a fixed schema but better performance than plain strings. Which type fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "VARIANT",
+        "why": "Correct. VARIANT stores semi-structured data flexibly with an optimized encoding."
+      },
+      {
+        "id": "b",
+        "text": "DECIMAL",
+        "why": "Incorrect. DECIMAL stores numbers."
+      },
+      {
+        "id": "c",
+        "text": "BINARY",
+        "why": "Incorrect. BINARY stores raw bytes without field-level access."
+      },
+      {
+        "id": "d",
+        "text": "A fixed STRUCT with every possible field",
+        "why": "Incorrect. A fixed struct suits known, stable schemas."
+      }
+    ],
+    "answer": "a",
+    "explanation": "VARIANT is designed for flexible, evolving semi-structured data."
+  },
+  {
+    "id": "dbx.m02.l08.q4",
+    "lessonId": "dbx.m02.l08",
+    "type": "mcq",
+    "concept": "Variant limitations",
+    "prompt": "Which operation is not supported on a VARIANT column?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Grouping and ordering by the column",
+        "why": "Correct. VARIANT cannot be used for comparisons, grouping, ordering or set operations."
+      },
+      {
+        "id": "b",
+        "text": "Storing it in a Delta table",
+        "why": "Incorrect. VARIANT is supported by Delta tables."
+      },
+      {
+        "id": "c",
+        "text": "Creating it with parse_json",
+        "why": "Incorrect. parse_json is a normal way to create it."
+      },
+      {
+        "id": "d",
+        "text": "Loading it with Auto Loader",
+        "why": "Incorrect. Auto Loader can load data as a single VARIANT column."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Extract the fields you need to group or sort by into regular columns."
+  },
+  {
+    "id": "dbx.m02.l08.q5",
+    "lessonId": "dbx.m02.l08",
+    "type": "scenario",
+    "concept": "Performance best practice",
+    "prompt": "A table stores raw JSON strings, and queries that filter on customer_id are slow. What is the recommended improvement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Extract customer_id into its own typed column",
+        "why": "Correct. Extracting frequently queried fields improves query speed and storage layout."
+      },
+      {
+        "id": "b",
+        "text": "Store every field as a longer string",
+        "why": "Incorrect. This does not help filtering."
+      },
+      {
+        "id": "c",
+        "text": "Delete the raw JSON column",
+        "why": "Incorrect. The raw data is useful and not the cause of the slowdown."
+      },
+      {
+        "id": "d",
+        "text": "Convert the table to CSV",
+        "why": "Incorrect. CSV is not a performance improvement here."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Databricks recommends pulling frequently used fields out into regular columns even when you keep the raw data."
+  }
+]

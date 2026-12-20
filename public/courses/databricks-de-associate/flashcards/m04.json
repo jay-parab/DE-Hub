@@ -1,0 +1,116 @@
+[
+  {
+    "id": "dbx.m04.l01.f1",
+    "lessonId": "dbx.m04.l01",
+    "front": "Retries in a task?",
+    "back": "Restart the failed task up to N times. If timeout is also set, it applies to each retry."
+  },
+  {
+    "id": "dbx.m04.l01.f2",
+    "lessonId": "dbx.m04.l01",
+    "front": "Run if options?",
+    "back": "All succeeded (default), at least one succeeded, none failed, all done, at least one failed, all failed."
+  },
+  {
+    "id": "dbx.m04.l01.f3",
+    "lessonId": "dbx.m04.l01",
+    "front": "If/else task?",
+    "back": "Branches on a boolean comparison (==, !=, >, >=, <, <=) of task values, job parameters or dynamic values; no cluster, no retries."
+  },
+  {
+    "id": "dbx.m04.l01.f4",
+    "lessonId": "dbx.m04.l01",
+    "front": "For each task?",
+    "back": "Runs a nested task in a loop, with different parameters per iteration."
+  },
+  {
+    "id": "dbx.m04.l01.f5",
+    "lessonId": "dbx.m04.l01",
+    "front": "Disabled task?",
+    "back": "Skipped at run time but keeps configuration and history; downstream Run if conditions still apply."
+  },
+  {
+    "id": "dbx.m04.l02.f1",
+    "lessonId": "dbx.m04.l02",
+    "front": "Job structure?",
+    "back": "A DAG of tasks; Depends on sets order; independent tasks run in parallel; no cycles."
+  },
+  {
+    "id": "dbx.m04.l02.f2",
+    "lessonId": "dbx.m04.l02",
+    "front": "Common task types?",
+    "back": "Notebook, Python script/wheel, SQL, pipeline, dashboard, dbt, JAR, Run Job, If/else, For each."
+  },
+  {
+    "id": "dbx.m04.l02.f3",
+    "lessonId": "dbx.m04.l02",
+    "front": "Job parameters vs task values?",
+    "back": "Job parameters are set for the whole job; task values pass small results between tasks."
+  },
+  {
+    "id": "dbx.m04.l02.f4",
+    "lessonId": "dbx.m04.l02",
+    "front": "Repair run?",
+    "back": "Re-runs only failed tasks and their dependents."
+  },
+  {
+    "id": "dbx.m04.l02.f5",
+    "lessonId": "dbx.m04.l02",
+    "front": "Pipeline task vs notebook task?",
+    "back": "Pipeline task triggers a Lakeflow pipeline update; notebook task runs a notebook."
+  },
+  {
+    "id": "dbx.m04.l03.f1",
+    "lessonId": "dbx.m04.l03",
+    "front": "Trigger types?",
+    "back": "Scheduled, table update, file arrival, continuous (plus model update, job completion, manual)."
+  },
+  {
+    "id": "dbx.m04.l03.f2",
+    "lessonId": "dbx.m04.l03",
+    "front": "File arrival trigger?",
+    "back": "Starts a job when new files arrive in a monitored Unity Catalog storage location; default 60 s minimum between triggers."
+  },
+  {
+    "id": "dbx.m04.l03.f3",
+    "lessonId": "dbx.m04.l03",
+    "front": "Table update trigger?",
+    "back": "Starts a job when watched source tables are updated (one or all); no continuously running cluster."
+  },
+  {
+    "id": "dbx.m04.l03.f4",
+    "lessonId": "dbx.m04.l03",
+    "front": "Continuous trigger?",
+    "back": "Starts a new run when the current one completes; retries failures with exponential backoff."
+  },
+  {
+    "id": "dbx.m04.l03.f5",
+    "lessonId": "dbx.m04.l03",
+    "front": "Default concurrent runs?",
+    "back": "One active run per job (can be raised in advanced settings)."
+  },
+  {
+    "id": "dbx.m04.l04.f1",
+    "lessonId": "dbx.m04.l04",
+    "front": "When to use a schedule?",
+    "back": "Predictable timing and fixed business deadlines."
+  },
+  {
+    "id": "dbx.m04.l04.f2",
+    "lessonId": "dbx.m04.l04",
+    "front": "When to use file arrival or table update?",
+    "back": "Irregular arrival or when downstream work depends on new data; avoids empty runs."
+  },
+  {
+    "id": "dbx.m04.l04.f3",
+    "lessonId": "dbx.m04.l04",
+    "front": "When to use continuous?",
+    "back": "Lowest latency or streaming workloads; always-on compute cost."
+  },
+  {
+    "id": "dbx.m04.l04.f4",
+    "lessonId": "dbx.m04.l04",
+    "front": "Why pair triggers with incremental ingestion?",
+    "back": "Only new data is processed, so even scheduled runs stay cheap when nothing is new."
+  }
+]

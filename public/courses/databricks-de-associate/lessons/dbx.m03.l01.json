@@ -1,0 +1,31 @@
+{
+  "id": "dbx.m03.l01",
+  "domain": "Data Transformation and Modeling (22%) · Objective 3.1",
+  "concept": "The medallion architecture organizes tables in layers: bronze holds raw ingested data, silver holds cleaned and validated data, and gold holds business-ready aggregates. Cleaning bronze into silver means fixing nulls, data types, bad values and duplicates, then writing a Delta table.",
+  "why": "Raw data is messy: wrong types, missing values, inconsistent formats. If analysts query bronze directly, every report repeats the same cleanup and gets different answers. Silver is the one trusted, cleaned copy.",
+  "simple": "Read the bronze table, cast columns to the right types, handle nulls (drop, fill or flag), standardize values, filter out invalid rows, and write the result to a silver table. Keep bronze unchanged so you can always reprocess.",
+  "analogy": "Bronze is the delivery truck unloading raw goods at the warehouse door. Silver is the stocked, labeled shelf after checking and sorting. Gold is the ready-made meal kit packed for a particular customer.",
+  "example": {
+    "code": "from pyspark.sql import functions as F\n\nbronze = spark.table(\"main.bronze.orders\")\n\nsilver = (bronze\n  .withColumn(\"order_date\", F.to_date(\"order_date\", \"yyyy-MM-dd\"))\n  .withColumn(\"amount\", F.col(\"amount\").cast(\"decimal(10,2)\"))\n  .na.fill({\"status\": \"unknown\"})\n  .filter(F.col(\"order_id\").isNotNull() & (F.col(\"amount\") >= 0)))\n\nsilver.write.mode(\"overwrite\").saveAsTable(\"main.silver.orders\")",
+    "explanation": "Types are cast, missing status values are filled, and rows with no order_id or negative amounts are removed before writing the silver Delta table. SQL can do the same with CAST, COALESCE and WHERE."
+  },
+  "howItWorks": "Medallion layers: bronze = raw, append-only copy of source data, often with ingestion metadata; silver = cleaned, conformed, deduplicated, with enforced types; gold = aggregated, business-level tables for reporting. Common cleaning steps: cast types (cast, to_date, to_timestamp), handle nulls (na.drop, na.fill, coalesce, or filtering with isNull/isNotNull), trim and standardize strings, remove invalid rows, and deduplicate. In PySpark use select, withColumn, filter and the pyspark.sql.functions module; in SQL use SELECT with CAST, COALESCE, CASE and WHERE. Writing: df.write.mode(...).saveAsTable(name) writes a Delta table by default; modes include append, overwrite, and errorifexists. Unparseable values often become null after a cast, so check null counts after casting to find bad data. Keeping bronze raw lets you reprocess if the cleaning logic changes.",
+  "connections": "Bronze is what the ingestion lessons produce (Auto Loader, COPY INTO, connectors). Silver feeds the gold lessons later in this module, and Delta Lake behavior from Module 1 explains why overwrite and append are safe.",
+  "examNotes": [
+    "Objective 3.1: clean bronze data using PySpark or SQL (nulls, types) and write silver tables.",
+    "Bronze = raw; silver = cleaned and validated; gold = business-level aggregates.",
+    "cast() to a type that cannot parse a value returns null rather than failing in default Spark SQL behavior, so check nulls after casting.",
+    "na.fill, na.drop and coalesce handle nulls; filter with isNull/isNotNull.",
+    "saveAsTable writes a Delta table by default; mode controls append, overwrite or error."
+  ],
+  "misconceptions": [
+    "Silver is not an aggregated layer. Aggregation belongs mostly in gold.",
+    "Cleaning does not mean modifying bronze in place. Bronze stays as the raw record.",
+    "A failed cast does not always raise an error; it can silently produce nulls."
+  ],
+  "takeaways": [
+    "Bronze raw, silver cleaned, gold business-ready.",
+    "Cast types, handle nulls, filter invalid rows, then saveAsTable.",
+    "Always check null counts after casting."
+  ]
+}

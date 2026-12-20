@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m05.l01",
+  "domain": "Implementing CI/CD (10%) · Objective 5.1",
+  "concept": "Databricks Git folders (formerly Repos) connect a workspace folder to a remote Git repository, so you can clone, create and switch branches, commit, push, pull and open pull requests without leaving Databricks.",
+  "why": "Without version control, code changes are untracked and hard to review or roll back. Git gives history, peer review and a safe path from development to production.",
+  "simple": "Clone the repository into a Git folder. Create a feature branch from main, edit notebooks and files, commit and push the branch, then open a pull request in your Git provider. After review, merge it into the main branch, and automation promotes the change.",
+  "analogy": "Git is a shared logbook with copies. Your branch is a private copy where you can experiment safely. A pull request is submitting your changes for review before they are written into the master logbook.",
+  "example": {
+    "code": "# Typical flow in the Git folders UI / remote repo\n1. Clone the remote repository into a Git folder under your user folder\n2. Create branch feature/orders-cleanup from main\n3. Edit notebooks and files in the branch\n4. Commit with a message, then Push to the remote\n5. Open a pull request on GitHub / GitLab / Azure DevOps\n6. Review, resolve conflicts if any, merge into main\n7. Pull main again before the next piece of work",
+    "explanation": "Each developer works on their own branch in their own Git folder. Merging happens through a pull request, not by editing main directly."
+  },
+  "howItWorks": "Git folders map a workspace folder to a remote repository. The usual flow: clone the repository, create a feature branch from the main branch (you can use several feature branches), edit, commit and push, then create a pull request in the Git provider and merge after review. Databricks recommends that each developer work on their own branch. Pull regularly, especially before starting new work, to avoid integration issues; pulling changes to a notebook's source resets its state. If the same lines changed in two branches you must resolve merge conflicts before merging. In CI/CD, three flows are described: the admin flow (a workspace admin creates top-level folders that host production Git folders), the user flow (a user creates a Git folder under their own user folder from the remote repository), and the merge flow (after pushing, users open pull requests; when merged, automation updates production Git folders). Production Git folders contain production deployment branches, hold the source for automated workflows and should be updated programmatically only when pull requests merge, for example by GitHub Actions or another external CI/CD tool calling the Repos API. For production jobs you can reference a remote Git branch directly in the job definition, or point at a production Git folder. For packaging and deploying jobs, pipelines and other resources, Databricks recommends Declarative Automation Bundles (covered next).",
+  "connections": "Git folders hold the code that bundles, jobs and pipelines deploy. Jobs from Module 4 can run notebooks from a Git reference, and bundles (next lessons) turn resources into files kept in the same repository.",
+  "examNotes": [
+    "Objective 5.1: Git folders workflows: branch, switch, commit, push, pull request.",
+    "Git folders were formerly called Repos.",
+    "Each developer works on their own branch; merge via pull requests.",
+    "Pull before starting work; resolve merge conflicts before merging.",
+    "Production Git folders are updated programmatically when PRs merge, not edited by hand.",
+    "Databricks recommends Declarative Automation Bundles to package and deploy CI/CD workflows."
+  ],
+  "misconceptions": [
+    "A Git folder is not a separate copy of Git; it is a workspace folder linked to a remote repository.",
+    "Pushing a branch does not merge it; the merge happens through the pull request.",
+    "Production Git folders are not for interactive development."
+  ],
+  "takeaways": [
+    "Clone, branch, commit, push, pull request, merge.",
+    "Own branch per developer; pull often.",
+    "Production folders update from merges, via automation."
+  ]
+}

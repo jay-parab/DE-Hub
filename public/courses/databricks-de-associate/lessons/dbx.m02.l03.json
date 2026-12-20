@@ -1,0 +1,31 @@
+{
+  "id": "dbx.m02.l03",
+  "domain": "Data Ingestion and Loading (21%) · Objective 2.3",
+  "concept": "Auto Loader is Databricks' cloud-storage connector for incremental file ingestion. It is a Structured Streaming source called cloudFiles that discovers and processes new files as they arrive, without reprocessing files it has already seen.",
+  "why": "Listing a big folder and working out which files are new is slow and easy to get wrong. Auto Loader does the file discovery and bookkeeping for you and scales to very large numbers of files, while still letting you run it as a cheap scheduled batch job.",
+  "simple": "You read from a folder with the cloudFiles format, write to a Delta table, and give it a checkpoint location. Auto Loader remembers which files it has processed in that checkpoint, so each file is ingested exactly once. You can keep it running or run it on a schedule and let it stop when it has caught up.",
+  "analogy": "It is like a mailroom with a delivery log. The log (checkpoint) records every parcel already handled. When the van comes, the mailroom only handles parcels that are not in the log. You can have staff on duty all day (continuous) or open the mailroom once a night to clear the backlog and close (availableNow).",
+  "example": {
+    "code": "(spark.readStream\n  .format(\"cloudFiles\")\n  .option(\"cloudFiles.format\", \"json\")\n  .option(\"cloudFiles.schemaLocation\", \"/Volumes/main/raw/chk/orders_schema\")\n  .load(\"/Volumes/main/raw/landing/orders/\")\n  .writeStream\n  .option(\"checkpointLocation\", \"/Volumes/main/raw/chk/orders\")\n  .trigger(availableNow=True)\n  .toTable(\"main.bronze.orders\"))",
+    "explanation": "cloudFiles is the Auto Loader source. The checkpoint tracks progress. trigger(availableNow=True) processes all files that have arrived and then stops, so a scheduled job can run this as an incremental batch."
+  },
+  "howItWorks": "Auto Loader detects new files in one of two modes. Directory listing mode is the default: it lists the input directory to find new files and works without extra permission setup beyond access to the data. File notification mode uses notification and queue services in your cloud account, so it does not have to scan the whole directory; it scales better, and Databricks recommends the file events variant set up on Unity Catalog external locations for most workloads. You can switch modes between restarts and keep exactly-once processing. Progress is stored in the checkpoint location, which is what prevents duplicates. For cost control, run Auto Loader as a scheduled job with Trigger.AvailableNow (it processes everything that arrived before the query started, then stops) instead of keeping a cluster running continuously, unless you need low latency. Continuous triggers such as processingTime are especially costly in directory listing mode because the directory is listed over and over.",
+  "connections": "Auto Loader and COPY INTO solve the same problem (incremental file loading) in different ways, so compare them with the COPY INTO lesson. The target is a Delta table in Unity Catalog, and the job that runs it normally uses job compute or serverless compute from the compute lesson. The next lesson covers how Auto Loader handles schemas.",
+  "examNotes": [
+    "Objective 2.3: use Auto Loader (directory listing or file notifications, in batch-style runs) to land data in Unity Catalog tables.",
+    "Format string is cloudFiles; the file type goes in cloudFiles.format.",
+    "Directory listing is the default detection mode. File notification mode scales better for large directories. Both give exactly-once processing.",
+    "Trigger.AvailableNow = process all available files, then stop. It is the cost-efficient way to schedule Auto Loader as a batch job.",
+    "The checkpoint location tracks which files were processed; schemaLocation (next lesson) stores the inferred schema."
+  ],
+  "misconceptions": [
+    "Auto Loader is not a file format. It is a source that reads other formats such as JSON, CSV and Parquet.",
+    "Auto Loader does not have to run continuously. With availableNow it behaves like an incremental batch job.",
+    "Deleting the checkpoint does not just reset progress politely. The stream will treat all existing files as new and ingest them again."
+  ],
+  "takeaways": [
+    "cloudFiles source + checkpoint = incremental, exactly-once file ingestion.",
+    "Directory listing (default, simple) vs file notification (scales better); both are exactly-once.",
+    "Schedule it with Trigger.AvailableNow for low-cost batch-style ingestion."
+  ]
+}

@@ -1,0 +1,1087 @@
+[
+  {
+    "id": "dbx.m03.l01.q1",
+    "lessonId": "dbx.m03.l01",
+    "type": "mcq",
+    "concept": "Medallion layers",
+    "prompt": "Which description matches the silver layer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cleaned, validated and conformed data",
+        "why": "Correct. Silver is the trusted, cleaned layer."
+      },
+      {
+        "id": "b",
+        "text": "Raw data exactly as ingested",
+        "why": "Incorrect. That is bronze."
+      },
+      {
+        "id": "c",
+        "text": "Business-level aggregates for reports",
+        "why": "Incorrect. That is gold."
+      },
+      {
+        "id": "d",
+        "text": "Temporary scratch tables",
+        "why": "Incorrect. These are not a medallion layer."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Bronze is raw, silver is cleaned, gold is business-ready."
+  },
+  {
+    "id": "dbx.m03.l01.q2",
+    "lessonId": "dbx.m03.l01",
+    "type": "scenario",
+    "concept": "Casting behavior",
+    "prompt": "A column of strings is cast to an integer, and some values are not numbers. What is the most likely result in default Spark SQL behavior?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The unparseable values become null",
+        "why": "Correct. A failed cast yields null unless strict ANSI mode raises errors."
+      },
+      {
+        "id": "b",
+        "text": "The entire job always fails",
+        "why": "Incorrect. By default it does not fail on bad values."
+      },
+      {
+        "id": "c",
+        "text": "The values are converted to 0",
+        "why": "Incorrect. Failed casts become null, not zero."
+      },
+      {
+        "id": "d",
+        "text": "The rows are dropped automatically",
+        "why": "Incorrect. Rows are kept with null values."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Check null counts after a cast to find values that could not be parsed."
+  },
+  {
+    "id": "dbx.m03.l01.q3",
+    "lessonId": "dbx.m03.l01",
+    "type": "mcq",
+    "concept": "Filling nulls",
+    "prompt": "Which call replaces null values in the status column with 'unknown'?",
+    "options": [
+      {
+        "id": "a",
+        "text": "df.na.fill({'status': 'unknown'})",
+        "why": "Correct. na.fill accepts a dictionary of column defaults."
+      },
+      {
+        "id": "b",
+        "text": "df.na.drop('status')",
+        "why": "Incorrect. na.drop removes rows with nulls."
+      },
+      {
+        "id": "c",
+        "text": "df.dropDuplicates(['status'])",
+        "why": "Incorrect. This removes duplicate rows."
+      },
+      {
+        "id": "d",
+        "text": "df.explode('status')",
+        "why": "Incorrect. explode works on arrays."
+      }
+    ],
+    "answer": "a",
+    "explanation": "na.fill fills nulls; na.drop removes rows containing them."
+  },
+  {
+    "id": "dbx.m03.l01.q4",
+    "lessonId": "dbx.m03.l01",
+    "type": "scenario",
+    "concept": "Why keep bronze unchanged",
+    "prompt": "Why should cleaning logic write to a silver table instead of overwriting bronze?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So the raw data remains available to reprocess if the logic changes",
+        "why": "Correct. Bronze is the raw record of what was ingested."
+      },
+      {
+        "id": "b",
+        "text": "Because Delta tables cannot be overwritten",
+        "why": "Incorrect. Delta tables can be overwritten."
+      },
+      {
+        "id": "c",
+        "text": "Because silver tables are faster to create",
+        "why": "Incorrect. Speed is not the reason."
+      },
+      {
+        "id": "d",
+        "text": "Because bronze tables cannot be read by Spark",
+        "why": "Incorrect. Bronze tables are normal Delta tables."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Reprocessing from untouched raw data is a core benefit of the medallion design."
+  },
+  {
+    "id": "dbx.m03.l01.q5",
+    "lessonId": "dbx.m03.l01",
+    "type": "mcq",
+    "concept": "Writing a table",
+    "prompt": "Which statement writes a DataFrame as a managed Delta table?",
+    "options": [
+      {
+        "id": "a",
+        "text": "df.write.mode('overwrite').saveAsTable('main.silver.orders')",
+        "why": "Correct. saveAsTable writes a Delta table by default on Databricks."
+      },
+      {
+        "id": "b",
+        "text": "df.show('main.silver.orders')",
+        "why": "Incorrect. show only prints rows."
+      },
+      {
+        "id": "c",
+        "text": "df.cache('main.silver.orders')",
+        "why": "Incorrect. cache keeps data in memory, not in a table."
+      },
+      {
+        "id": "d",
+        "text": "df.explode('main.silver.orders')",
+        "why": "Incorrect. explode is not a write operation."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use write with a mode and saveAsTable to persist the result."
+  },
+  {
+    "id": "dbx.m03.l02.q1",
+    "lessonId": "dbx.m03.l02",
+    "type": "mcq",
+    "concept": "Default join",
+    "prompt": "What is the default join type in a PySpark df.join call when no how is given?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inner",
+        "why": "Correct. Inner is the default."
+      },
+      {
+        "id": "b",
+        "text": "Left outer",
+        "why": "Incorrect. Left must be requested."
+      },
+      {
+        "id": "c",
+        "text": "Full outer",
+        "why": "Incorrect. Full must be requested."
+      },
+      {
+        "id": "d",
+        "text": "Cross",
+        "why": "Incorrect. Cross must be requested."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Inner join keeps only rows with matching keys."
+  },
+  {
+    "id": "dbx.m03.l02.q2",
+    "lessonId": "dbx.m03.l02",
+    "type": "scenario",
+    "concept": "Broadcast join",
+    "prompt": "A very large fact table is joined to a small dimension table, and the join is slow because of a large shuffle. What helps most?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Broadcast the small table",
+        "why": "Correct. A broadcast join sends the small table to every executor and avoids shuffling the large one."
+      },
+      {
+        "id": "b",
+        "text": "Convert the join to a cross join",
+        "why": "Incorrect. A cross join multiplies rows."
+      },
+      {
+        "id": "c",
+        "text": "Use union instead of join",
+        "why": "Incorrect. Union stacks rows; it does not match keys."
+      },
+      {
+        "id": "d",
+        "text": "Broadcast the large table",
+        "why": "Incorrect. Broadcasting is for the small side."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use broadcast() or rely on the automatic broadcast threshold for small tables."
+  },
+  {
+    "id": "dbx.m03.l02.q3",
+    "lessonId": "dbx.m03.l02",
+    "type": "mcq",
+    "concept": "Union by name",
+    "prompt": "Two DataFrames have the same columns in a different order. Which method combines them correctly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "unionByName",
+        "why": "Correct. It matches columns by name."
+      },
+      {
+        "id": "b",
+        "text": "union",
+        "why": "Incorrect. union matches by position and could mix up columns."
+      },
+      {
+        "id": "c",
+        "text": "crossJoin",
+        "why": "Incorrect. It pairs every row with every row."
+      },
+      {
+        "id": "d",
+        "text": "explode",
+        "why": "Incorrect. explode is for arrays."
+      }
+    ],
+    "answer": "a",
+    "explanation": "unionByName is safer when column order can differ."
+  },
+  {
+    "id": "dbx.m03.l02.q4",
+    "lessonId": "dbx.m03.l02",
+    "type": "mcq",
+    "concept": "Left anti join",
+    "prompt": "Which join returns rows from the left table that have no match in the right table?",
+    "options": [
+      {
+        "id": "a",
+        "text": "left anti",
+        "why": "Correct. Anti join returns left rows without a match."
+      },
+      {
+        "id": "b",
+        "text": "left semi",
+        "why": "Incorrect. Semi returns left rows that do have a match."
+      },
+      {
+        "id": "c",
+        "text": "inner",
+        "why": "Incorrect. Inner returns only matches."
+      },
+      {
+        "id": "d",
+        "text": "full outer",
+        "why": "Incorrect. Full outer returns all rows from both sides."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Anti joins are useful for finding missing or unmatched records."
+  },
+  {
+    "id": "dbx.m03.l02.q5",
+    "lessonId": "dbx.m03.l02",
+    "type": "mcq",
+    "concept": "UNION in SQL",
+    "prompt": "What is the difference between UNION and UNION ALL in SQL?",
+    "options": [
+      {
+        "id": "a",
+        "text": "UNION removes duplicate rows; UNION ALL keeps them",
+        "why": "Correct. UNION ALL skips the deduplication step."
+      },
+      {
+        "id": "b",
+        "text": "UNION keeps duplicates; UNION ALL removes them",
+        "why": "Incorrect. It is the other way around."
+      },
+      {
+        "id": "c",
+        "text": "There is no difference",
+        "why": "Incorrect. They differ in duplicate handling."
+      },
+      {
+        "id": "d",
+        "text": "UNION ALL joins tables on a key",
+        "why": "Incorrect. Union stacks rows; it does not join on keys."
+      }
+    ],
+    "answer": "a",
+    "explanation": "UNION ALL is faster because it does not deduplicate."
+  },
+  {
+    "id": "dbx.m03.l03.q1",
+    "lessonId": "dbx.m03.l03",
+    "type": "mcq",
+    "concept": "Column operations",
+    "prompt": "Which method adds a new column or replaces an existing one?",
+    "options": [
+      {
+        "id": "a",
+        "text": "withColumn",
+        "why": "Correct. withColumn returns a new DataFrame with the column added or replaced."
+      },
+      {
+        "id": "b",
+        "text": "drop",
+        "why": "Incorrect. drop removes columns."
+      },
+      {
+        "id": "c",
+        "text": "filter",
+        "why": "Incorrect. filter selects rows."
+      },
+      {
+        "id": "d",
+        "text": "explode",
+        "why": "Incorrect. explode turns array elements into rows."
+      }
+    ],
+    "answer": "a",
+    "explanation": "DataFrames are immutable, so withColumn returns a new DataFrame."
+  },
+  {
+    "id": "dbx.m03.l03.q2",
+    "lessonId": "dbx.m03.l03",
+    "type": "mcq",
+    "concept": "explode behavior",
+    "prompt": "What does explode do to a row whose array column is empty?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The row is dropped",
+        "why": "Correct. explode drops rows with null or empty arrays."
+      },
+      {
+        "id": "b",
+        "text": "The row is kept with a null",
+        "why": "Incorrect. That is explode_outer."
+      },
+      {
+        "id": "c",
+        "text": "The row is duplicated",
+        "why": "Incorrect. Duplication does not happen for empty arrays."
+      },
+      {
+        "id": "d",
+        "text": "The job fails",
+        "why": "Incorrect. It does not fail."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use explode_outer when such rows must be kept."
+  },
+  {
+    "id": "dbx.m03.l03.q3",
+    "lessonId": "dbx.m03.l03",
+    "type": "scenario",
+    "concept": "Splitting a column",
+    "prompt": "A column full_name holds 'Asha Rao'. Which expression gets the first name?",
+    "options": [
+      {
+        "id": "a",
+        "text": "split(col('full_name'), ' ')[0]",
+        "why": "Correct. split returns an array; index 0 is the first element."
+      },
+      {
+        "id": "b",
+        "text": "explode(col('full_name'))",
+        "why": "Incorrect. explode needs an array and creates rows."
+      },
+      {
+        "id": "c",
+        "text": "drop('full_name')",
+        "why": "Incorrect. drop removes the column."
+      },
+      {
+        "id": "d",
+        "text": "filter(col('full_name'))",
+        "why": "Incorrect. filter keeps rows, not parts of values."
+      }
+    ],
+    "answer": "a",
+    "explanation": "split returns an array you can index."
+  },
+  {
+    "id": "dbx.m03.l03.q4",
+    "lessonId": "dbx.m03.l03",
+    "type": "mcq",
+    "concept": "Filter alias",
+    "prompt": "Which method is an alias of filter?",
+    "options": [
+      {
+        "id": "a",
+        "text": "where",
+        "why": "Correct. where and filter are the same operation."
+      },
+      {
+        "id": "b",
+        "text": "select",
+        "why": "Incorrect. select chooses columns."
+      },
+      {
+        "id": "c",
+        "text": "groupBy",
+        "why": "Incorrect. groupBy groups rows for aggregation."
+      },
+      {
+        "id": "d",
+        "text": "union",
+        "why": "Incorrect. union stacks DataFrames."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Both keep rows that satisfy a condition."
+  },
+  {
+    "id": "dbx.m03.l03.q5",
+    "lessonId": "dbx.m03.l03",
+    "type": "scenario",
+    "concept": "Lazy evaluation",
+    "prompt": "A notebook runs a chain of withColumn and filter calls and nothing seems to run. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Transformations are lazy and run only when an action is called",
+        "why": "Correct. Actions such as write, count or display trigger execution."
+      },
+      {
+        "id": "b",
+        "text": "withColumn only works on SQL warehouses",
+        "why": "Incorrect. It works on any Spark compute."
+      },
+      {
+        "id": "c",
+        "text": "filter cannot be combined with withColumn",
+        "why": "Incorrect. They are often chained."
+      },
+      {
+        "id": "d",
+        "text": "The DataFrame is read-only forever",
+        "why": "Incorrect. Each transformation returns a new DataFrame, which is lazy."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Spark builds a plan and executes it only on an action."
+  },
+  {
+    "id": "dbx.m03.l04.q1",
+    "lessonId": "dbx.m03.l04",
+    "type": "mcq",
+    "concept": "dropDuplicates subset",
+    "prompt": "What does df.dropDuplicates(['order_id']) do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keeps one row for each distinct order_id",
+        "why": "Correct. It deduplicates on the listed columns only."
+      },
+      {
+        "id": "b",
+        "text": "Removes only rows identical in every column",
+        "why": "Incorrect. That is distinct()."
+      },
+      {
+        "id": "c",
+        "text": "Drops the order_id column",
+        "why": "Incorrect. It removes duplicate rows, not columns."
+      },
+      {
+        "id": "d",
+        "text": "Counts the distinct order_id values",
+        "why": "Incorrect. It returns a DataFrame, not a count."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Which duplicate survives is not guaranteed without ordering."
+  },
+  {
+    "id": "dbx.m03.l04.q2",
+    "lessonId": "dbx.m03.l04",
+    "type": "mcq",
+    "concept": "count variants",
+    "prompt": "What is the difference between count('*') and count(col)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "count(col) skips nulls; count('*') counts all rows",
+        "why": "Correct. Nulls in col are not counted."
+      },
+      {
+        "id": "b",
+        "text": "count('*') skips nulls",
+        "why": "Incorrect. It counts every row."
+      },
+      {
+        "id": "c",
+        "text": "They always return the same value",
+        "why": "Incorrect. They differ when nulls exist."
+      },
+      {
+        "id": "d",
+        "text": "count(col) counts distinct values",
+        "why": "Incorrect. Distinct counting needs countDistinct."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use the right one depending on whether nulls should count."
+  },
+  {
+    "id": "dbx.m03.l04.q3",
+    "lessonId": "dbx.m03.l04",
+    "type": "scenario",
+    "concept": "Approximate distinct",
+    "prompt": "A team needs a fast, memory-friendly estimate of distinct users across billions of rows. Which function fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "approx_count_distinct",
+        "why": "Correct. It trades a small error for speed and lower memory."
+      },
+      {
+        "id": "b",
+        "text": "countDistinct",
+        "why": "Incorrect. It is exact and more expensive."
+      },
+      {
+        "id": "c",
+        "text": "collect_list",
+        "why": "Incorrect. It gathers values and can exhaust memory."
+      },
+      {
+        "id": "d",
+        "text": "explode",
+        "why": "Incorrect. It does not count anything."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use exact counts only when exactness is required."
+  },
+  {
+    "id": "dbx.m03.l04.q4",
+    "lessonId": "dbx.m03.l04",
+    "type": "scenario",
+    "concept": "Latest record per key",
+    "prompt": "Which approach keeps the most recent row per customer_id?",
+    "options": [
+      {
+        "id": "a",
+        "text": "row_number() over a window partitioned by customer_id ordered by timestamp descending, keeping row 1",
+        "why": "Correct. The window orders rows so you control which one is kept."
+      },
+      {
+        "id": "b",
+        "text": "dropDuplicates without ordering",
+        "why": "Incorrect. The surviving row is not guaranteed."
+      },
+      {
+        "id": "c",
+        "text": "distinct()",
+        "why": "Incorrect. It only removes identical rows."
+      },
+      {
+        "id": "d",
+        "text": "union with itself",
+        "why": "Incorrect. Union does not deduplicate by key."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Windows give you control over which duplicate wins."
+  },
+  {
+    "id": "dbx.m03.l04.q5",
+    "lessonId": "dbx.m03.l04",
+    "type": "mcq",
+    "concept": "Summary statistics",
+    "prompt": "Which DataFrame method returns count, mean, stddev, min and max for columns?",
+    "options": [
+      {
+        "id": "a",
+        "text": "describe",
+        "why": "Correct. describe computes basic summary statistics."
+      },
+      {
+        "id": "b",
+        "text": "explode",
+        "why": "Incorrect. explode flattens arrays."
+      },
+      {
+        "id": "c",
+        "text": "dropna",
+        "why": "Incorrect. dropna removes rows with nulls."
+      },
+      {
+        "id": "d",
+        "text": "withColumnRenamed",
+        "why": "Incorrect. It renames a column."
+      }
+    ],
+    "answer": "a",
+    "explanation": "summary() adds percentiles to those statistics."
+  },
+  {
+    "id": "dbx.m03.l05.q1",
+    "lessonId": "dbx.m03.l05",
+    "type": "mcq",
+    "concept": "Shuffle partitions default",
+    "prompt": "What setting controls the number of partitions produced after a shuffle for joins and aggregations?",
+    "options": [
+      {
+        "id": "a",
+        "text": "spark.sql.shuffle.partitions",
+        "why": "Correct. It sets the default number of shuffle partitions (200 in open-source Spark)."
+      },
+      {
+        "id": "b",
+        "text": "spark.sql.files.maxPartitionBytes",
+        "why": "Incorrect. That affects how files are split when reading."
+      },
+      {
+        "id": "c",
+        "text": "cloudFiles.maxFilesPerTrigger",
+        "why": "Incorrect. That is an Auto Loader rate limit."
+      },
+      {
+        "id": "d",
+        "text": "spark.databricks.io.cache.enabled",
+        "why": "Incorrect. That controls the disk cache."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Set it to auto on Databricks to let auto-optimized shuffle pick a value."
+  },
+  {
+    "id": "dbx.m03.l05.q2",
+    "lessonId": "dbx.m03.l05",
+    "type": "mcq",
+    "concept": "Auto-optimized shuffle",
+    "prompt": "What happens when spark.sql.shuffle.partitions is set to auto on Databricks?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Databricks chooses the number from the query plan and input data size",
+        "why": "Correct. This is auto-optimized shuffle."
+      },
+      {
+        "id": "b",
+        "text": "The setting is ignored and 200 is always used",
+        "why": "Incorrect. Auto changes the behavior."
+      },
+      {
+        "id": "c",
+        "text": "All shuffles are disabled",
+        "why": "Incorrect. Shuffles still happen; only their partition count is chosen automatically."
+      },
+      {
+        "id": "d",
+        "text": "Spark uses one partition per file",
+        "why": "Incorrect. That is unrelated to shuffle partitioning."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Auto-optimized shuffle removes the need to hand-pick the partition count."
+  },
+  {
+    "id": "dbx.m03.l05.q3",
+    "lessonId": "dbx.m03.l05",
+    "type": "scenario",
+    "concept": "Broadcast threshold",
+    "prompt": "A join between a large table and a 40 MB dimension table is not broadcast automatically under default settings. What is the simplest fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use a broadcast hint or raise spark.sql.autoBroadcastJoinThreshold above the table size",
+        "why": "Correct. Either lets Spark broadcast the smaller table."
+      },
+      {
+        "id": "b",
+        "text": "Set shuffle partitions to 1",
+        "why": "Incorrect. That would hurt parallelism."
+      },
+      {
+        "id": "c",
+        "text": "Convert both tables to CSV",
+        "why": "Incorrect. The format does not change join strategy selection."
+      },
+      {
+        "id": "d",
+        "text": "Run the query twice",
+        "why": "Incorrect. Repeating the query does not change the plan."
+      }
+    ],
+    "answer": "a",
+    "explanation": "The default threshold is 10 MB, so 40 MB tables need a hint or a higher threshold."
+  },
+  {
+    "id": "dbx.m03.l05.q4",
+    "lessonId": "dbx.m03.l05",
+    "type": "mcq",
+    "concept": "repartition vs coalesce",
+    "prompt": "Which statement about coalesce is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It reduces the number of partitions without a full shuffle",
+        "why": "Correct. coalesce only merges existing partitions."
+      },
+      {
+        "id": "b",
+        "text": "It can increase partitions with a full shuffle",
+        "why": "Incorrect. That is repartition."
+      },
+      {
+        "id": "c",
+        "text": "It caches the DataFrame in memory",
+        "why": "Incorrect. Caching uses cache or persist."
+      },
+      {
+        "id": "d",
+        "text": "It removes duplicate rows",
+        "why": "Incorrect. That is dropDuplicates or distinct."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use repartition to increase partitions or rebalance by key."
+  },
+  {
+    "id": "dbx.m03.l05.q5",
+    "lessonId": "dbx.m03.l05",
+    "type": "mcq",
+    "concept": "Adaptive query execution",
+    "prompt": "Which of these is something adaptive query execution can do at runtime?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Coalesce small shuffle partitions and switch to a broadcast join",
+        "why": "Correct. AQE re-optimizes using runtime statistics."
+      },
+      {
+        "id": "b",
+        "text": "Rewrite your source data files",
+        "why": "Incorrect. AQE changes execution plans, not stored data."
+      },
+      {
+        "id": "c",
+        "text": "Change the table schema",
+        "why": "Incorrect. AQE does not change schemas."
+      },
+      {
+        "id": "d",
+        "text": "Grant table permissions",
+        "why": "Incorrect. Permissions are managed by Unity Catalog."
+      }
+    ],
+    "answer": "a",
+    "explanation": "AQE can also split skewed partitions in skew joins."
+  },
+  {
+    "id": "dbx.m03.l06.q1",
+    "lessonId": "dbx.m03.l06",
+    "type": "mcq",
+    "concept": "View vs materialized view",
+    "prompt": "What is the main difference between a view and a materialized view?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A materialized view stores the precomputed result; a view stores only the query",
+        "why": "Correct. That is why materialized views read faster but use more storage."
+      },
+      {
+        "id": "b",
+        "text": "A view stores the data; a materialized view stores only the query",
+        "why": "Incorrect. It is the other way around."
+      },
+      {
+        "id": "c",
+        "text": "They are identical",
+        "why": "Incorrect. Storage and refresh behavior differ."
+      },
+      {
+        "id": "d",
+        "text": "Views can only be created in Python",
+        "why": "Incorrect. Views are commonly created with SQL."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Choose a materialized view when an expensive query is read often."
+  },
+  {
+    "id": "dbx.m03.l06.q2",
+    "lessonId": "dbx.m03.l06",
+    "type": "scenario",
+    "concept": "Choosing an object",
+    "prompt": "A team needs an hourly-refreshed daily sales summary read by many dashboards. Which object fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A materialized view",
+        "why": "Correct. It precomputes and stores results for fast repeated reads."
+      },
+      {
+        "id": "b",
+        "text": "A plain view",
+        "why": "Incorrect. It recomputes on every dashboard read."
+      },
+      {
+        "id": "c",
+        "text": "A cached temporary variable",
+        "why": "Incorrect. It would not persist or be shared."
+      },
+      {
+        "id": "d",
+        "text": "A Python list",
+        "why": "Incorrect. That is not a table object."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Materialized views suit gold aggregations."
+  },
+  {
+    "id": "dbx.m03.l06.q3",
+    "lessonId": "dbx.m03.l06",
+    "type": "mcq",
+    "concept": "Streaming table semantics",
+    "prompt": "Which statement describes a streaming table?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It processes each new record from a growing source once, using streaming semantics",
+        "why": "Correct. Results are cumulative."
+      },
+      {
+        "id": "b",
+        "text": "It recomputes the full query result on each refresh",
+        "why": "Incorrect. That describes batch semantics of a materialized view."
+      },
+      {
+        "id": "c",
+        "text": "It stores no data",
+        "why": "Incorrect. A streaming table is a managed table that stores data."
+      },
+      {
+        "id": "d",
+        "text": "It can only be queried in Python",
+        "why": "Incorrect. It is queryable with SQL as well."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Changing its logic does not rewrite existing rows without a full refresh."
+  },
+  {
+    "id": "dbx.m03.l06.q4",
+    "lessonId": "dbx.m03.l06",
+    "type": "mcq",
+    "concept": "Plain views",
+    "prompt": "Which is true of a standard view?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It stores no data and presents data from one or more tables",
+        "why": "Correct. A view is a virtual table defined by a query."
+      },
+      {
+        "id": "b",
+        "text": "It stores a copy of the data for fast reads",
+        "why": "Incorrect. That is a materialized view."
+      },
+      {
+        "id": "c",
+        "text": "It is the only object that supports MERGE",
+        "why": "Incorrect. MERGE applies to tables."
+      },
+      {
+        "id": "d",
+        "text": "It processes data incrementally",
+        "why": "Incorrect. Incremental processing is a streaming table feature."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Views simplify queries and encapsulate logic without duplicating storage."
+  },
+  {
+    "id": "dbx.m03.l06.q5",
+    "lessonId": "dbx.m03.l06",
+    "type": "scenario",
+    "concept": "Table with DML",
+    "prompt": "A team must apply INSERT, UPDATE, DELETE and MERGE statements directly to a gold dataset. Which object supports that directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Delta table",
+        "why": "Correct. Tables support DML such as MERGE INTO."
+      },
+      {
+        "id": "b",
+        "text": "A view",
+        "why": "Incorrect. Views are read-only definitions."
+      },
+      {
+        "id": "c",
+        "text": "A materialized view",
+        "why": "Incorrect. It is managed by the query that defines it."
+      },
+      {
+        "id": "d",
+        "text": "A temporary DataFrame only",
+        "why": "Incorrect. It does not persist as a table."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use a table when you manage the writes yourself."
+  },
+  {
+    "id": "dbx.m03.l07.q1",
+    "lessonId": "dbx.m03.l07",
+    "type": "mcq",
+    "concept": "Default expectation action",
+    "prompt": "What happens by default when a record violates a Lakeflow pipeline expectation defined with expect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The record is kept and the violation is recorded in metrics",
+        "why": "Correct. Warn is the default behavior."
+      },
+      {
+        "id": "b",
+        "text": "The record is dropped",
+        "why": "Incorrect. Dropping requires expect_or_drop."
+      },
+      {
+        "id": "c",
+        "text": "The update fails",
+        "why": "Incorrect. Failing requires expect_or_fail."
+      },
+      {
+        "id": "d",
+        "text": "The record is moved to a quarantine table automatically",
+        "why": "Incorrect. Quarantine must be built yourself."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use expect when you want visibility without changing the data."
+  },
+  {
+    "id": "dbx.m03.l07.q2",
+    "lessonId": "dbx.m03.l07",
+    "type": "scenario",
+    "concept": "Dropping invalid rows",
+    "prompt": "Which Python decorator removes rows that violate a rule before they are written to the target?",
+    "options": [
+      {
+        "id": "a",
+        "text": "expect_or_drop",
+        "why": "Correct. Invalid records are dropped and counted in metrics."
+      },
+      {
+        "id": "b",
+        "text": "expect",
+        "why": "Incorrect. It keeps invalid records."
+      },
+      {
+        "id": "c",
+        "text": "expect_or_fail",
+        "why": "Incorrect. It stops the update."
+      },
+      {
+        "id": "d",
+        "text": "explode",
+        "why": "Incorrect. That is an array function."
+      }
+    ],
+    "answer": "a",
+    "explanation": "The count of dropped records is logged with the other dataset metrics."
+  },
+  {
+    "id": "dbx.m03.l07.q3",
+    "lessonId": "dbx.m03.l07",
+    "type": "mcq",
+    "concept": "Fail action",
+    "prompt": "What does an expectation with ON VIOLATION FAIL UPDATE do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It stops the update, rolls back a table update and needs manual intervention",
+        "why": "Correct. Invalid records prevent the update from succeeding."
+      },
+      {
+        "id": "b",
+        "text": "It silently ignores the invalid rows",
+        "why": "Incorrect. That is not failing."
+      },
+      {
+        "id": "c",
+        "text": "It deletes the table",
+        "why": "Incorrect. It does not drop the table."
+      },
+      {
+        "id": "d",
+        "text": "It retries forever with no error",
+        "why": "Incorrect. The update fails."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use fail when invalid data is unacceptable."
+  },
+  {
+    "id": "dbx.m03.l07.q4",
+    "lessonId": "dbx.m03.l07",
+    "type": "mcq",
+    "concept": "SQL syntax",
+    "prompt": "Which SQL clause defines an expectation in a pipeline table definition?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CONSTRAINT name EXPECT (condition)",
+        "why": "Correct. It can be followed by ON VIOLATION DROP ROW or FAIL UPDATE."
+      },
+      {
+        "id": "b",
+        "text": "CHECK EXPECT name",
+        "why": "Incorrect. This is not the pipeline syntax."
+      },
+      {
+        "id": "c",
+        "text": "ASSERT name (condition)",
+        "why": "Incorrect. ASSERT is not used here."
+      },
+      {
+        "id": "d",
+        "text": "VALIDATE name WITH condition",
+        "why": "Incorrect. This is not valid syntax."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Multiple constraints are separated by commas."
+  },
+  {
+    "id": "dbx.m03.l07.q5",
+    "lessonId": "dbx.m03.l07",
+    "type": "scenario",
+    "concept": "Outside pipelines",
+    "prompt": "A team writes to a regular Delta table and wants bad writes rejected when amount is negative. What fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Delta CHECK constraint on amount",
+        "why": "Correct. CHECK constraints reject writes that violate them."
+      },
+      {
+        "id": "b",
+        "text": "An expectation decorator",
+        "why": "Incorrect. Expectations belong to Lakeflow pipelines."
+      },
+      {
+        "id": "c",
+        "text": "approx_count_distinct",
+        "why": "Incorrect. That estimates distinct counts."
+      },
+      {
+        "id": "d",
+        "text": "A broadcast hint",
+        "why": "Incorrect. That affects join strategy."
+      }
+    ],
+    "answer": "a",
+    "explanation": "CHECK and NOT NULL constraints enforce rules at write time on Delta tables."
+  }
+]

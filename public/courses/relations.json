@@ -3,5 +3,150 @@
     "from": "dbx.m01.l02",
     "to": "dbx.m01.l01",
     "note": "Compute runs in the compute plane against Delta tables governed by Unity Catalog"
+  },
+  {
+    "from": "dbx.m02.l01",
+    "to": "dbx.m01.l01",
+    "note": "Ingested data lands in Delta tables governed by Unity Catalog"
+  },
+  {
+    "from": "dbx.m02.l02",
+    "to": "dbx.m01.l01",
+    "note": "COPY INTO writes into a Delta table; sources are volumes or external locations"
+  },
+  {
+    "from": "dbx.m02.l02",
+    "to": "dbx.m02.l01",
+    "note": "COPY INTO is one way to do incremental batch loading"
+  },
+  {
+    "from": "dbx.m02.l03",
+    "to": "dbx.m02.l02",
+    "note": "Auto Loader and COPY INTO both load files incrementally; compare them"
+  },
+  {
+    "from": "dbx.m02.l03",
+    "to": "dbx.m01.l02",
+    "note": "Scheduled Auto Loader runs use job or serverless compute"
+  },
+  {
+    "from": "dbx.m02.l04",
+    "to": "dbx.m02.l03",
+    "note": "Schema handling builds on the Auto Loader basics"
+  },
+  {
+    "from": "dbx.m02.l05",
+    "to": "dbx.m02.l03",
+    "note": "Managed connectors vs the Auto Loader file connector"
+  },
+  {
+    "from": "dbx.m02.l06",
+    "to": "dbx.m02.l05",
+    "note": "Code-based ingestion vs managed ingestion"
+  },
+  {
+    "from": "dbx.m02.l07",
+    "to": "dbx.m02.l01",
+    "note": "Tool choice follows the batch/streaming/incremental patterns"
+  },
+  {
+    "from": "dbx.m02.l07",
+    "to": "dbx.m02.l03",
+    "note": "Auto Loader is the file ingestion option"
+  },
+  {
+    "from": "dbx.m02.l08",
+    "to": "dbx.m02.l04",
+    "note": "Rescued data and schema hints apply to JSON ingestion"
+  },
+  {
+    "from": "dbx.m03.l01",
+    "to": "dbx.m02.l04",
+    "note": "Silver cleaning follows ingestion with rescued data and type hints"
+  },
+  {
+    "from": "dbx.m03.l02",
+    "to": "dbx.m03.l01",
+    "note": "Joins build silver tables from cleaned inputs"
+  },
+  {
+    "from": "dbx.m03.l03",
+    "to": "dbx.m02.l08",
+    "note": "explode and struct access flatten semi-structured data"
+  },
+  {
+    "from": "dbx.m03.l04",
+    "to": "dbx.m03.l01",
+    "note": "Deduplication is a core silver step"
+  },
+  {
+    "from": "dbx.m03.l05",
+    "to": "dbx.m03.l02",
+    "note": "Broadcast joins and shuffles from joins and aggregations"
+  },
+  {
+    "from": "dbx.m03.l06",
+    "to": "dbx.m02.l03",
+    "note": "Streaming tables use incremental file loading like Auto Loader"
+  },
+  {
+    "from": "dbx.m03.l07",
+    "to": "dbx.m03.l06",
+    "note": "Expectations attach to streaming tables and materialized views"
+  },
+  {
+    "from": "dbx.m03.l07",
+    "to": "dbx.m03.l01",
+    "note": "Quality rules validate silver cleaning"
+  },
+  {
+    "from": "dbx.m04.l01",
+    "to": "dbx.m02.l04",
+    "note": "Retries let Auto Loader restart after schema evolution"
+  },
+  {
+    "from": "dbx.m04.l02",
+    "to": "dbx.m04.l01",
+    "note": "Control flow refines task dependencies"
+  },
+  {
+    "from": "dbx.m04.l02",
+    "to": "dbx.m03.l06",
+    "note": "Pipeline and SQL tasks build gold objects"
+  },
+  {
+    "from": "dbx.m04.l03",
+    "to": "dbx.m02.l03",
+    "note": "File arrival triggers complement Auto Loader"
+  },
+  {
+    "from": "dbx.m04.l04",
+    "to": "dbx.m04.l03",
+    "note": "Choose among the trigger types"
+  },
+  {
+    "from": "dbx.m04.l04",
+    "to": "dbx.m02.l01",
+    "note": "Batch, incremental and streaming trade-offs"
+  },
+  {
+    "from": "dbx.m05.l02",
+    "to": "dbx.m05.l01",
+    "note": "Bundles live in the Git repository"
+  },
+  {
+    "from": "dbx.m05.l02",
+    "to": "dbx.m04.l02",
+    "note": "Bundles define jobs and tasks as code"
+  },
+  {
+    "from": "dbx.m05.l03",
+    "to": "dbx.m05.l02",
+    "note": "Targets and overrides drive promotion"
+  },
+  {
+    "from": "dbx.m05.l04",
+    "to": "dbx.m05.l03",
+    "note": "CLI commands perform the deployments"
   }
 ]

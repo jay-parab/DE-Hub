@@ -20,47 +20,47 @@
       "id": "m02",
       "title": "2. Data Ingestion and Loading (21% of exam)",
       "lessons": [
-        { "id": "dbx.m02.l01", "title": "Batch, streaming and incremental loading", "objectives": ["2.1"], "ready": false },
-        { "id": "dbx.m02.l02", "title": "COPY INTO", "objectives": ["2.2"], "ready": false },
-        { "id": "dbx.m02.l03", "title": "Auto Loader basics", "objectives": ["2.3"], "ready": false },
-        { "id": "dbx.m02.l04", "title": "Auto Loader schema enforcement and evolution", "objectives": ["2.3"], "ready": false },
-        { "id": "dbx.m02.l05", "title": "Lakeflow Connect: standard and managed connectors", "objectives": ["2.1", "2.4"], "ready": false },
-        { "id": "dbx.m02.l06", "title": "Ingesting with JDBC/ODBC and REST clients", "objectives": ["2.5"], "ready": false },
-        { "id": "dbx.m02.l07", "title": "Choosing an ingestion method", "objectives": ["2.6"], "ready": false },
-        { "id": "dbx.m02.l08", "title": "Semi-structured and nested data (JSON)", "objectives": ["2.7"], "ready": false }
+        { "id": "dbx.m02.l01", "title": "Batch, streaming and incremental loading", "objectives": ["2.1"], "ready": true },
+        { "id": "dbx.m02.l02", "title": "COPY INTO", "objectives": ["2.2"], "ready": true },
+        { "id": "dbx.m02.l03", "title": "Auto Loader basics", "objectives": ["2.3"], "ready": true },
+        { "id": "dbx.m02.l04", "title": "Auto Loader schema enforcement and evolution", "objectives": ["2.3"], "ready": true },
+        { "id": "dbx.m02.l05", "title": "Lakeflow Connect: standard and managed connectors", "objectives": ["2.1", "2.4"], "ready": true },
+        { "id": "dbx.m02.l06", "title": "Ingesting with JDBC/ODBC and REST clients", "objectives": ["2.5"], "ready": true },
+        { "id": "dbx.m02.l07", "title": "Choosing an ingestion method", "objectives": ["2.6"], "ready": true },
+        { "id": "dbx.m02.l08", "title": "Semi-structured and nested data (JSON)", "objectives": ["2.7"], "ready": true }
       ]
     },
     {
       "id": "m03",
       "title": "3. Data Transformation and Modeling (22% of exam)",
       "lessons": [
-        { "id": "dbx.m03.l01", "title": "Medallion layers: cleaning bronze into silver", "objectives": ["3.1"], "ready": false },
-        { "id": "dbx.m03.l02", "title": "Joins and unions", "objectives": ["3.2"], "ready": false },
-        { "id": "dbx.m03.l03", "title": "Reshaping data: columns, rows and arrays", "objectives": ["3.3"], "ready": false },
-        { "id": "dbx.m03.l04", "title": "Deduplication and aggregations", "objectives": ["3.4"], "ready": false },
-        { "id": "dbx.m03.l05", "title": "Basic Spark tuning parameters", "objectives": ["3.5"], "ready": false },
-        { "id": "dbx.m03.l06", "title": "Gold layer: views, materialized views and streaming tables", "objectives": ["3.6"], "ready": false },
-        { "id": "dbx.m03.l07", "title": "Data quality checks and validation", "objectives": ["3.7"], "ready": false }
+        { "id": "dbx.m03.l01", "title": "Medallion layers: cleaning bronze into silver", "objectives": ["3.1"], "ready": true },
+        { "id": "dbx.m03.l02", "title": "Joins and unions", "objectives": ["3.2"], "ready": true },
+        { "id": "dbx.m03.l03", "title": "Reshaping data: columns, rows and arrays", "objectives": ["3.3"], "ready": true },
+        { "id": "dbx.m03.l04", "title": "Deduplication and aggregations", "objectives": ["3.4"], "ready": true },
+        { "id": "dbx.m03.l05", "title": "Basic Spark tuning parameters", "objectives": ["3.5"], "ready": true },
+        { "id": "dbx.m03.l06", "title": "Gold layer: views, materialized views and streaming tables", "objectives": ["3.6"], "ready": true },
+        { "id": "dbx.m03.l07", "title": "Data quality checks and validation", "objectives": ["3.7"], "ready": true }
       ]
     },
     {
       "id": "m04",
       "title": "4. Working with Lakeflow Jobs (16% of exam)",
       "lessons": [
-        { "id": "dbx.m04.l01", "title": "Control flow: retries, branching and looping", "objectives": ["4.1"], "ready": false },
-        { "id": "dbx.m04.l02", "title": "Task types and dependencies in the job DAG", "objectives": ["4.2"], "ready": false },
-        { "id": "dbx.m04.l03", "title": "Schedules and triggers", "objectives": ["4.3"], "ready": false },
-        { "id": "dbx.m04.l04", "title": "Time-based vs data-driven triggers", "objectives": ["4.4"], "ready": false }
+        { "id": "dbx.m04.l01", "title": "Control flow: retries, branching and looping", "objectives": ["4.1"], "ready": true },
+        { "id": "dbx.m04.l02", "title": "Task types and dependencies in the job DAG", "objectives": ["4.2"], "ready": true },
+        { "id": "dbx.m04.l03", "title": "Schedules and triggers", "objectives": ["4.3"], "ready": true },
+        { "id": "dbx.m04.l04", "title": "Time-based vs data-driven triggers", "objectives": ["4.4"], "ready": true }
       ]
     },
     {
       "id": "m05",
       "title": "5. Implementing CI/CD (10% of exam)",
       "lessons": [
-        { "id": "dbx.m05.l01", "title": "Git folders workflows", "objectives": ["5.1"], "ready": false },
-        { "id": "dbx.m05.l02", "title": "Environment settings with bundle variables and overrides", "objectives": ["5.2"], "ready": false },
-        { "id": "dbx.m05.l03", "title": "Deploying Declarative Automation Bundles", "objectives": ["5.3"], "ready": false },
-        { "id": "dbx.m05.l04", "title": "The Databricks CLI in automated pipelines", "objectives": ["5.4"], "ready": false }
+        { "id": "dbx.m05.l01", "title": "Git folders workflows", "objectives": ["5.1"], "ready": true },
+        { "id": "dbx.m05.l02", "title": "Environment settings with bundle variables and overrides", "objectives": ["5.2"], "ready": true },
+        { "id": "dbx.m05.l03", "title": "Deploying Declarative Automation Bundles", "objectives": ["5.3"], "ready": true },
+        { "id": "dbx.m05.l04", "title": "The Databricks CLI in automated pipelines", "objectives": ["5.4"], "ready": true }
       ]
     },
     {

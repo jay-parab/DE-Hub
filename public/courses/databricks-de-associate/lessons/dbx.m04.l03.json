@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m04.l03",
+  "domain": "Working with Lakeflow Jobs (16%) · Objective 4.3",
+  "concept": "Triggers decide when a Lakeflow Job starts. The main types are scheduled (time-based, cron), table update (when source tables change), file arrival (when new files land in a Unity Catalog storage location), and continuous (always running, a new run starts when one finishes). Jobs can also run manually or through external tools.",
+  "why": "A job that does not start at the right time is useless. Triggers remove the need for people or external schedulers to start pipelines.",
+  "simple": "Open the job, go to Schedules and Triggers, and choose a type. Scheduled uses a time schedule such as every day at 02:00 in a time zone. Table update starts the job when watched tables are updated. File arrival starts it when new files appear in a monitored location. Continuous keeps the job running.",
+  "analogy": "A scheduled trigger is an alarm clock. A file arrival trigger is a doorbell that rings when a parcel is delivered. A table update trigger is a notification when the supplier updates the stock list. A continuous trigger is a conveyor belt that restarts the moment it finishes a load.",
+  "example": {
+    "code": "# trigger sketches (YAML as in a bundle)\n# time-based\nschedule:\n  quartz_cron_expression: \"0 0 2 * * ?\"\n  timezone_id: \"Asia/Kolkata\"\n\n# file arrival\ntrigger:\n  file_arrival:\n    url: \"/Volumes/main/raw/landing/orders/\"\n    min_time_between_triggers_seconds: 60\n\n# table update\ntrigger:\n  table_update:\n    table_names: [\"main.bronze.orders\"]\n    condition: ANY_UPDATED",
+    "explanation": "The first job runs daily at 02:00 India time. The second runs when files arrive in the landing volume (with a minimum gap between runs). The third runs when the watched table is updated."
+  },
+  "howItWorks": "Trigger types: Scheduled (time-based schedule), Table update (runs when source tables are updated, either when one watched table updates or when all of them do), File arrival (runs when new files arrive in a monitored Unity Catalog storage location such as a volume or external location; by default there is a 60-second minimum time between triggers, and you can configure a delay), Continuous (keeps the job always running by starting another run when one completes; failures retry with exponential backoff), plus model update and upstream job completion triggers (some in beta), and manual or API runs (None). Table update triggers check for updates without needing a continuously running cluster. By default only one run of a job is active at a time; this can be raised in advanced settings, and queueing controls what happens to extra runs. Triggers can be paused and resumed in the job details. A workspace can have up to 12,000 active triggers. Scheduled jobs use cron (Quartz) syntax or the visual schedule editor and a time zone. File arrival and table update triggers rely on Unity Catalog locations and permissions (for example SELECT on the watched table).",
+  "connections": "File arrival triggers reduce the need to keep Auto Loader running continuously (Module 2); the job simply starts when files land. Trigger choice is compared in the next lesson, and jobs themselves are structured as in the previous lessons.",
+  "examNotes": [
+    "Objective 4.3: configure schedules and triggers: scheduled, file arrival, table update.",
+    "Trigger types: scheduled, table update, file arrival, continuous, plus manual runs.",
+    "File arrival monitors a Unity Catalog storage location; default minimum time between triggers is 60 seconds.",
+    "Table update triggers run when watched source tables are updated, with no continuously running cluster.",
+    "Scheduled triggers use cron or the schedule editor, with a time zone.",
+    "By default, only one run of a job is active at a time."
+  ],
+  "misconceptions": [
+    "A file arrival trigger does not poll arbitrary cloud paths; it monitors Unity Catalog locations.",
+    "A continuous trigger is not a schedule; it starts the next run when the current one finishes.",
+    "A table update trigger does not require a running cluster to wait."
+  ],
+  "takeaways": [
+    "Scheduled = time; file arrival = new files; table update = changed tables; continuous = always on.",
+    "File arrival default minimum interval is 60 seconds.",
+    "Use cron expressions and a time zone for schedules."
+  ]
+}
