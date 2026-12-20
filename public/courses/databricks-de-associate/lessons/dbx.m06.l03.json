@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m06.l03",
+  "domain": "Troubleshooting, Monitoring and Optimization (10%) · Objective 6.3",
+  "concept": "The Spark UI shows how a job executed: jobs, stages and tasks with timing, shuffle and spill metrics. You use it to find bottlenecks, mainly data skew (a few very slow tasks), shuffle (heavy data movement between stages) and spill (data written to disk because memory was too small).",
+  "why": "Slow jobs have different causes that need different fixes. Guessing wastes time; the Spark UI's stage and task metrics point to the real cause.",
+  "simple": "Open the Spark UI from the compute page. Start with the jobs timeline, find the longest stage, then look at its task metrics. If the maximum task time is far above the median, suspect skew. Large shuffle read/write sizes mean a lot of data moved. Non-zero spill (memory and disk) means tasks ran out of memory.",
+  "analogy": "Picture a relay race. If one runner takes ten times longer than the rest, the whole team waits for that runner (skew). If runners must keep swapping batons across the stadium, time is lost moving things (shuffle). If a runner's backpack is too small and they must keep dropping things on the ground, they slow down (spill).",
+  "example": {
+    "code": "Reading task metrics (Stages tab > a stage > Summary Metrics)\n\nDuration:        min 2s | median 3s | max 95s     -> max >> median: SKEW\nShuffle Read:    min 1MB | median 2MB | max 3GB   -> one huge partition: SKEW\nSpill (memory):  median 0 | max 12GB              -> memory pressure: SPILL\nShuffle Write:   total 800GB                       -> heavy SHUFFLE, consider broadcast or fewer shuffles\n\nTypical fixes\nSkew    -> broadcast the small side, AQE skew handling, salting\nSpill   -> more shuffle partitions, larger memory nodes, reduce data earlier\nShuffle -> filter early, broadcast small tables, avoid unnecessary repartitions",
+    "explanation": "The same metrics table tells three stories. Comparing the maximum with the median reveals skew. Spill columns show memory problems. Shuffle read and write sizes show data movement cost."
+  },
+  "howItWorks": "Databricks recommends a sequence: use the jobs timeline to find major issues, look at the longest stage, look for skew or spill, determine whether the longest stage is I/O bound, then look for other causes of slow stage runtime. Structure: a job has stages, a stage has tasks, tasks run on executors. The Stages tab shows task counts, duration, input, shuffle read and write, and spill; the Summary Metrics table gives min, 25th percentile, median, 75th percentile and max for task duration and sizes. Skew: a few tasks take much longer than the median (a common rule of thumb is max several times the median) and often also show far larger shuffle read size; typical remedies are broadcast joins when one side is small, adaptive query execution skew-join handling, repartitioning on better keys, or salting keys. Shuffle: operations like joins, groupBy and repartition move data across the network; reduce by filtering early, broadcasting small tables, and tuning shuffle partitions. Spill: when a task's data does not fit in memory, Spark writes to disk (shown as Spill (Memory) and Spill (Disk)); remedies are more partitions so each is smaller, more memory per core, or reducing the data processed. Other checks: executors tab for garbage collection time and failed tasks, the SQL tab for query plans, and the storage tab for cached data. High garbage collection time points to memory pressure. If most tasks are slow rather than a few, the cause is more likely resources, I/O or parallelism than skew.",
+  "connections": "Joins, shuffle partitions and broadcast thresholds from Module 3's tuning lesson are the fixes for what you find here. Run history trends (first lesson) tell you which job to investigate.",
+  "examNotes": [
+    "Objective 6.3: find bottlenecks (skew, shuffle, spill) from Spark UI stage metrics.",
+    "Skew: a few tasks far slower than the median, with uneven shuffle read sizes.",
+    "Spill: tasks wrote data to disk because it did not fit in memory (spill memory/disk metrics).",
+    "Shuffle: large shuffle read/write indicates heavy data movement.",
+    "Diagnosis order: jobs timeline, longest stage, skew or spill, I/O bound, other causes.",
+    "Fixes: broadcast, AQE skew handling, more partitions, filter early."
+  ],
+  "misconceptions": [
+    "Spill is not a failure; the job succeeds but slower.",
+    "More executors do not fix skew, because one partition still holds most of the data.",
+    "Skew is not the only reason for slow stages; resource shortage affects most tasks."
+  ],
+  "takeaways": [
+    "Max much greater than median means skew.",
+    "Spill means memory pressure.",
+    "Shuffle size shows data movement cost."
+  ]
+}

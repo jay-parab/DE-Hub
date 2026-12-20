@@ -1,0 +1,777 @@
+[
+  {
+    "id": "dbx.m06.l01.q1",
+    "lessonId": "dbx.m06.l01",
+    "type": "mcq",
+    "concept": "Baseline",
+    "prompt": "What is a performance baseline for a job?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The typical duration and behavior of past successful runs",
+        "why": "Correct. New runs are compared against it."
+      },
+      {
+        "id": "b",
+        "text": "The maximum cluster size allowed",
+        "why": "Incorrect. That is a compute limit."
+      },
+      {
+        "id": "c",
+        "text": "The number of tasks in the job",
+        "why": "Incorrect. Task count is structure, not a baseline."
+      },
+      {
+        "id": "d",
+        "text": "The job's cron expression",
+        "why": "Incorrect. That is a schedule."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Deviation from the baseline signals a regression."
+  },
+  {
+    "id": "dbx.m06.l01.q2",
+    "lessonId": "dbx.m06.l01",
+    "type": "scenario",
+    "concept": "Gradual slowdown",
+    "prompt": "A nightly job's duration has grown steadily from 20 to 45 minutes over two months with no code changes. What is the most likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Growing data volume",
+        "why": "Correct. Gradual drift often follows data growth."
+      },
+      {
+        "id": "b",
+        "text": "A sudden syntax error",
+        "why": "Incorrect. A syntax error would fail the run."
+      },
+      {
+        "id": "c",
+        "text": "A disabled task",
+        "why": "Incorrect. A disabled task would be skipped, not slow."
+      },
+      {
+        "id": "d",
+        "text": "A new Git branch",
+        "why": "Incorrect. Branches do not change runtime by themselves."
+      }
+    ],
+    "answer": "a",
+    "explanation": "A step change would suggest a code or configuration change instead."
+  },
+  {
+    "id": "dbx.m06.l01.q3",
+    "lessonId": "dbx.m06.l01",
+    "type": "mcq",
+    "concept": "System tables",
+    "prompt": "Which system table records the start, end and result of job runs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "system.lakeflow.job_run_timeline",
+        "why": "Correct. It is part of the lakeflow system schema."
+      },
+      {
+        "id": "b",
+        "text": "system.access.audit",
+        "why": "Incorrect. That records access events."
+      },
+      {
+        "id": "c",
+        "text": "system.billing.usage",
+        "why": "Incorrect. That records usage for billing."
+      },
+      {
+        "id": "d",
+        "text": "system.compute.clusters",
+        "why": "Incorrect. That describes clusters."
+      }
+    ],
+    "answer": "a",
+    "explanation": "You need USE and SELECT on the system schemas."
+  },
+  {
+    "id": "dbx.m06.l01.q4",
+    "lessonId": "dbx.m06.l01",
+    "type": "scenario",
+    "concept": "Localizing a regression",
+    "prompt": "A job with five tasks got slower. What is the best next step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compare task-level durations to find which task changed",
+        "why": "Correct. This localizes the regression."
+      },
+      {
+        "id": "b",
+        "text": "Delete the job and recreate it",
+        "why": "Incorrect. That loses history and does not diagnose."
+      },
+      {
+        "id": "c",
+        "text": "Disable retries",
+        "why": "Incorrect. That does not explain slowness."
+      },
+      {
+        "id": "d",
+        "text": "Increase the schedule frequency",
+        "why": "Incorrect. That adds load."
+      }
+    ],
+    "answer": "a",
+    "explanation": "The matrix view shows run history per task."
+  },
+  {
+    "id": "dbx.m06.l01.q5",
+    "lessonId": "dbx.m06.l01",
+    "type": "mcq",
+    "concept": "Slow run alerts",
+    "prompt": "How can you be told when a job runs longer than expected?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set a duration threshold with a notification",
+        "why": "Correct. Duration rules can alert on slow runs."
+      },
+      {
+        "id": "b",
+        "text": "Use a larger driver node",
+        "why": "Incorrect. That does not alert."
+      },
+      {
+        "id": "c",
+        "text": "Add a For each task",
+        "why": "Incorrect. That loops tasks."
+      },
+      {
+        "id": "d",
+        "text": "Enable Auto Loader",
+        "why": "Incorrect. That is an ingestion tool."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Notifications reduce the need to watch runs manually."
+  },
+  {
+    "id": "dbx.m06.l02.q1",
+    "lessonId": "dbx.m06.l02",
+    "type": "mcq",
+    "concept": "Repair run",
+    "prompt": "After fixing the cause of a failed task, how do you re-run only what is needed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Repair run",
+        "why": "Correct. It re-runs failed tasks and their dependents."
+      },
+      {
+        "id": "b",
+        "text": "Delete and recreate the job",
+        "why": "Incorrect. That is unnecessary."
+      },
+      {
+        "id": "c",
+        "text": "Run the job from the beginning every time",
+        "why": "Incorrect. A repair avoids repeating successful tasks."
+      },
+      {
+        "id": "d",
+        "text": "Switch to a continuous trigger",
+        "why": "Incorrect. That changes scheduling."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Successful upstream tasks are not repeated."
+  },
+  {
+    "id": "dbx.m06.l02.q2",
+    "lessonId": "dbx.m06.l02",
+    "type": "scenario",
+    "concept": "Alerting",
+    "prompt": "A team wants an email whenever any production run fails, without checking the UI. What should they configure?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A failure notification on the job",
+        "why": "Correct. Notifications alert on failure."
+      },
+      {
+        "id": "b",
+        "text": "A larger cluster",
+        "why": "Incorrect. That does not notify."
+      },
+      {
+        "id": "c",
+        "text": "A table update trigger",
+        "why": "Incorrect. Triggers start runs."
+      },
+      {
+        "id": "d",
+        "text": "A view",
+        "why": "Incorrect. A view is a saved query."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Duration warnings can be added as well."
+  },
+  {
+    "id": "dbx.m06.l02.q3",
+    "lessonId": "dbx.m06.l02",
+    "type": "mcq",
+    "concept": "Pipeline monitoring",
+    "prompt": "Where can you see data quality metrics for a Lakeflow pipeline?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the pipeline UI and the event log",
+        "why": "Correct. Metrics for warn and drop expectations appear in both."
+      },
+      {
+        "id": "b",
+        "text": "Only in the cloud provider billing page",
+        "why": "Incorrect. Billing shows costs."
+      },
+      {
+        "id": "c",
+        "text": "In the Git folder",
+        "why": "Incorrect. Git holds source code."
+      },
+      {
+        "id": "d",
+        "text": "In the Auto Loader checkpoint",
+        "why": "Incorrect. The checkpoint tracks files."
+      }
+    ],
+    "answer": "a",
+    "explanation": "A fail expectation stops the update."
+  },
+  {
+    "id": "dbx.m06.l02.q4",
+    "lessonId": "dbx.m06.l02",
+    "type": "scenario",
+    "concept": "Which task failed",
+    "prompt": "A job with eight tasks failed. How do you find the failing task and its error?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Open the run and check the task graph and failed task's output",
+        "why": "Correct. The run page shows status per task and its output."
+      },
+      {
+        "id": "b",
+        "text": "Check only the cluster size",
+        "why": "Incorrect. That does not identify the failing task."
+      },
+      {
+        "id": "c",
+        "text": "Re-run the job without looking",
+        "why": "Incorrect. The failure may repeat."
+      },
+      {
+        "id": "d",
+        "text": "Open the Git history",
+        "why": "Incorrect. History shows code changes, not run results."
+      }
+    ],
+    "answer": "a",
+    "explanation": "The matrix view also shows repeated failures per task."
+  },
+  {
+    "id": "dbx.m06.l02.q5",
+    "lessonId": "dbx.m06.l02",
+    "type": "mcq",
+    "concept": "Event log",
+    "prompt": "What does the pipeline event log provide?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Records of update progress, data quality, lineage and resource usage",
+        "why": "Correct. It can be queried programmatically."
+      },
+      {
+        "id": "b",
+        "text": "A backup of the data",
+        "why": "Incorrect. It is not a backup."
+      },
+      {
+        "id": "c",
+        "text": "A list of users",
+        "why": "Incorrect. It is not user management."
+      },
+      {
+        "id": "d",
+        "text": "A copy of the notebooks",
+        "why": "Incorrect. Code lives in Git or the workspace."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use it for deeper analysis than the UI."
+  },
+  {
+    "id": "dbx.m06.l03.q1",
+    "lessonId": "dbx.m06.l03",
+    "type": "scenario",
+    "concept": "Spotting skew",
+    "prompt": "In a stage's task summary, the median task takes 3 seconds and the maximum takes 95 seconds. What does this suggest?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Data skew",
+        "why": "Correct. A few tasks hold far more data than the rest."
+      },
+      {
+        "id": "b",
+        "text": "Every task ran out of memory",
+        "why": "Incorrect. That would show broad slowness and spill."
+      },
+      {
+        "id": "c",
+        "text": "The job is I/O bound everywhere",
+        "why": "Incorrect. Most tasks are fast."
+      },
+      {
+        "id": "d",
+        "text": "The job was cancelled",
+        "why": "Incorrect. It completed."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Check shuffle read size per task to confirm."
+  },
+  {
+    "id": "dbx.m06.l03.q2",
+    "lessonId": "dbx.m06.l03",
+    "type": "mcq",
+    "concept": "Spill",
+    "prompt": "What does spill in Spark UI stage metrics mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Data did not fit in memory and was written to disk",
+        "why": "Correct. This slows tasks."
+      },
+      {
+        "id": "b",
+        "text": "Data was lost",
+        "why": "Incorrect. Spill does not lose data."
+      },
+      {
+        "id": "c",
+        "text": "The cluster was restarted",
+        "why": "Incorrect. Restarts are different events."
+      },
+      {
+        "id": "d",
+        "text": "Tasks were retried",
+        "why": "Incorrect. Retries are shown separately."
+      }
+    ],
+    "answer": "a",
+    "explanation": "More partitions or more memory per core can reduce it."
+  },
+  {
+    "id": "dbx.m06.l03.q3",
+    "lessonId": "dbx.m06.l03",
+    "type": "mcq",
+    "concept": "Diagnosis order",
+    "prompt": "According to the Databricks Spark UI guide, what is the first step when diagnosing a slow workload?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use the jobs timeline to identify major issues",
+        "why": "Correct. Then look at the longest stage."
+      },
+      {
+        "id": "b",
+        "text": "Increase the shuffle partitions to 10,000",
+        "why": "Incorrect. Do not change settings before diagnosing."
+      },
+      {
+        "id": "c",
+        "text": "Delete the checkpoint",
+        "why": "Incorrect. That is unrelated."
+      },
+      {
+        "id": "d",
+        "text": "Rewrite the code in Scala",
+        "why": "Incorrect. Language is rarely the cause."
+      }
+    ],
+    "answer": "a",
+    "explanation": "The guide then covers skew or spill and whether the stage is I/O bound."
+  },
+  {
+    "id": "dbx.m06.l03.q4",
+    "lessonId": "dbx.m06.l03",
+    "type": "scenario",
+    "concept": "Fix for skewed join",
+    "prompt": "A join is slow because one key holds most of the rows, but the other table is small. What is a good first fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Broadcast the small table",
+        "why": "Correct. It avoids shuffling the skewed key."
+      },
+      {
+        "id": "b",
+        "text": "Add more executors only",
+        "why": "Incorrect. One partition would still hold most data."
+      },
+      {
+        "id": "c",
+        "text": "Convert to a cross join",
+        "why": "Incorrect. That multiplies rows."
+      },
+      {
+        "id": "d",
+        "text": "Drop the join key",
+        "why": "Incorrect. The join needs it."
+      }
+    ],
+    "answer": "a",
+    "explanation": "AQE skew handling and salting are alternatives."
+  },
+  {
+    "id": "dbx.m06.l03.q5",
+    "lessonId": "dbx.m06.l03",
+    "type": "mcq",
+    "concept": "Shuffle metrics",
+    "prompt": "What does a very large shuffle write in a stage indicate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A lot of data is being moved between stages",
+        "why": "Correct. Shuffles are costly."
+      },
+      {
+        "id": "b",
+        "text": "The data is perfectly balanced",
+        "why": "Incorrect. Size alone does not show balance."
+      },
+      {
+        "id": "c",
+        "text": "No joins or aggregations ran",
+        "why": "Incorrect. Those cause shuffles."
+      },
+      {
+        "id": "d",
+        "text": "The table is a view",
+        "why": "Incorrect. Views do not explain shuffle size."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Filter early and broadcast small tables to reduce it."
+  },
+  {
+    "id": "dbx.m06.l04.q1",
+    "lessonId": "dbx.m06.l04",
+    "type": "mcq",
+    "concept": "Clustering syntax",
+    "prompt": "Which clause enables liquid clustering when creating a table?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CLUSTER BY",
+        "why": "Correct. It declares the clustering keys."
+      },
+      {
+        "id": "b",
+        "text": "PARTITIONED BY only",
+        "why": "Incorrect. That is traditional partitioning."
+      },
+      {
+        "id": "c",
+        "text": "ZORDER BY in CREATE TABLE",
+        "why": "Incorrect. ZORDER is an OPTIMIZE option."
+      },
+      {
+        "id": "d",
+        "text": "SORT BY",
+        "why": "Incorrect. That orders query output."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Databricks recommends liquid clustering over partitions and ZORDER."
+  },
+  {
+    "id": "dbx.m06.l04.q2",
+    "lessonId": "dbx.m06.l04",
+    "type": "scenario",
+    "concept": "Changing keys",
+    "prompt": "Query patterns changed, and the team wants different clustering columns without redesigning the table. What fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ALTER TABLE ... CLUSTER BY (new columns)",
+        "why": "Correct. Liquid clustering keys can be changed."
+      },
+      {
+        "id": "b",
+        "text": "Recreate the table with new partitions",
+        "why": "Incorrect. That is needed for partitioning, not liquid clustering."
+      },
+      {
+        "id": "c",
+        "text": "Add ZORDER to the job",
+        "why": "Incorrect. Liquid clustering replaces ZORDER."
+      },
+      {
+        "id": "d",
+        "text": "Convert it to a view",
+        "why": "Incorrect. A view does not store data."
+      }
+    ],
+    "answer": "a",
+    "explanation": "CLUSTER BY AUTO lets Databricks choose the keys."
+  },
+  {
+    "id": "dbx.m06.l04.q3",
+    "lessonId": "dbx.m06.l04",
+    "type": "mcq",
+    "concept": "OPTIMIZE effect",
+    "prompt": "What does OPTIMIZE do on a Delta table?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compacts small files and applies the data layout, without changing query results",
+        "why": "Correct. Reads before and after return the same data."
+      },
+      {
+        "id": "b",
+        "text": "Deletes old data files immediately",
+        "why": "Incorrect. That is VACUUM."
+      },
+      {
+        "id": "c",
+        "text": "Changes the table schema",
+        "why": "Incorrect. OPTIMIZE does not alter the schema."
+      },
+      {
+        "id": "d",
+        "text": "Grants permissions",
+        "why": "Incorrect. That is GRANT."
+      }
+    ],
+    "answer": "a",
+    "explanation": "It is idempotent."
+  },
+  {
+    "id": "dbx.m06.l04.q4",
+    "lessonId": "dbx.m06.l04",
+    "type": "mcq",
+    "concept": "Predictive optimization",
+    "prompt": "What does predictive optimization run automatically on Unity Catalog managed tables?",
+    "options": [
+      {
+        "id": "a",
+        "text": "OPTIMIZE, VACUUM and ANALYZE",
+        "why": "Correct. It removes manual maintenance."
+      },
+      {
+        "id": "b",
+        "text": "GRANT and REVOKE",
+        "why": "Incorrect. Permissions are not automated by it."
+      },
+      {
+        "id": "c",
+        "text": "COPY INTO",
+        "why": "Incorrect. Ingestion is separate."
+      },
+      {
+        "id": "d",
+        "text": "ZORDER on every table",
+        "why": "Incorrect. It does not run ZORDER."
+      }
+    ],
+    "answer": "a",
+    "explanation": "It applies to managed tables, not external ones."
+  },
+  {
+    "id": "dbx.m06.l04.q5",
+    "lessonId": "dbx.m06.l04",
+    "type": "scenario",
+    "concept": "Which tables",
+    "prompt": "A team has external tables and wants predictive optimization on them. What is the situation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Predictive optimization is for managed tables, so external tables are not covered",
+        "why": "Correct. Only Unity Catalog managed tables are supported."
+      },
+      {
+        "id": "b",
+        "text": "It works on all table types equally",
+        "why": "Incorrect. Only managed tables."
+      },
+      {
+        "id": "c",
+        "text": "It requires converting tables to CSV",
+        "why": "Incorrect. Format is not the issue."
+      },
+      {
+        "id": "d",
+        "text": "It only runs on streaming tables",
+        "why": "Incorrect. It targets managed tables."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Managed vs external tables are covered in Module 7."
+  },
+  {
+    "id": "dbx.m06.l05.q1",
+    "lessonId": "dbx.m06.l05",
+    "type": "mcq",
+    "concept": "First step",
+    "prompt": "What is the best first step when a job fails with a compute error?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Read the exact error and the cluster event log",
+        "why": "Correct. The message and logs identify the cause."
+      },
+      {
+        "id": "b",
+        "text": "Double the cluster size",
+        "why": "Incorrect. It may not address the cause."
+      },
+      {
+        "id": "c",
+        "text": "Delete the library list",
+        "why": "Incorrect. That may hide the problem."
+      },
+      {
+        "id": "d",
+        "text": "Restart the workspace",
+        "why": "Incorrect. That is rarely needed."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Change one thing at a time after reading the error."
+  },
+  {
+    "id": "dbx.m06.l05.q2",
+    "lessonId": "dbx.m06.l05",
+    "type": "scenario",
+    "concept": "Startup failure",
+    "prompt": "A cluster terminates right after starting with a message about insufficient instance capacity. What is a sensible response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Choose a different instance type or zone, or request more quota",
+        "why": "Correct. Capacity and quota issues are common startup causes."
+      },
+      {
+        "id": "b",
+        "text": "Add more retries to the notebook code",
+        "why": "Incorrect. The cluster never started."
+      },
+      {
+        "id": "c",
+        "text": "Rewrite the join logic",
+        "why": "Incorrect. The failure is before any code runs."
+      },
+      {
+        "id": "d",
+        "text": "Cache more data",
+        "why": "Incorrect. Caching is unrelated."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Serverless compute avoids many of these."
+  },
+  {
+    "id": "dbx.m06.l05.q3",
+    "lessonId": "dbx.m06.l05",
+    "type": "mcq",
+    "concept": "Driver OOM",
+    "prompt": "What commonly causes a driver out-of-memory error?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Collecting a very large result to the driver",
+        "why": "Correct. For example collect() or toPandas() on large data."
+      },
+      {
+        "id": "b",
+        "text": "Too few Delta tables",
+        "why": "Incorrect. Table count does not cause it."
+      },
+      {
+        "id": "c",
+        "text": "Using Unity Catalog",
+        "why": "Incorrect. It is unrelated."
+      },
+      {
+        "id": "d",
+        "text": "Running a SQL warehouse",
+        "why": "Incorrect. It does not cause driver memory errors."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Aggregate or write results instead of collecting."
+  },
+  {
+    "id": "dbx.m06.l05.q4",
+    "lessonId": "dbx.m06.l05",
+    "type": "scenario",
+    "concept": "Library conflict",
+    "prompt": "A job fails with an import error after a library upgrade. Which action fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pin compatible library versions and match the runtime",
+        "why": "Correct. Version conflicts are a common cause."
+      },
+      {
+        "id": "b",
+        "text": "Increase executor memory",
+        "why": "Incorrect. It is not a memory issue."
+      },
+      {
+        "id": "c",
+        "text": "Add a For each task",
+        "why": "Incorrect. That does not fix imports."
+      },
+      {
+        "id": "d",
+        "text": "Convert the table to external",
+        "why": "Incorrect. Unrelated."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Use one installation method consistently."
+  },
+  {
+    "id": "dbx.m06.l05.q5",
+    "lessonId": "dbx.m06.l05",
+    "type": "mcq",
+    "concept": "Retries",
+    "prompt": "For which kind of failure are retries most useful?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Transient failures such as temporary capacity or network problems",
+        "why": "Correct. Retrying may succeed."
+      },
+      {
+        "id": "b",
+        "text": "Version conflicts that fail every run",
+        "why": "Incorrect. They need a fix."
+      },
+      {
+        "id": "c",
+        "text": "Out-of-memory caused by data size",
+        "why": "Incorrect. It will repeat."
+      },
+      {
+        "id": "d",
+        "text": "Syntax errors",
+        "why": "Incorrect. They repeat each time."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Fix deterministic causes instead of retrying."
+  }
+]

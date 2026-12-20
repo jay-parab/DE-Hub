@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m06.l02",
+  "domain": "Troubleshooting, Monitoring and Optimization (10%) · Objective 6.2",
+  "concept": "Monitoring pipeline health means watching job and pipeline runs in the UI: run status, task graph, failed tasks, data quality metrics, event logs and notifications, so failures and degraded data are noticed and fixed quickly.",
+  "why": "Pipelines run unattended. If nobody sees a failure, dashboards go stale and wrong data spreads downstream.",
+  "simple": "In the Jobs UI, check the runs list for failed or skipped runs, open a run to see which task failed and its error output, and use Repair run to re-run only the failed part. For pipelines, use the pipeline UI graph, data quality metrics and the event log. Add notifications so failures reach you without checking.",
+  "analogy": "A pipeline is a factory line with a control room. The status board shows which station stopped, the error log tells why, and the alarm (notification) calls the supervisor so nobody has to stare at the board all day.",
+  "example": {
+    "code": "# Job-level alerts (bundle YAML sketch)\nemail_notifications:\n  on_failure: [\"me@example.com\"]\nhealth:\n  rules:\n    - metric: RUN_DURATION_SECONDS\n      op: GREATER_THAN\n      value: 3600\n\n-- Pipeline event log: count of data quality results (SQL, conceptual)\nSELECT timestamp, details\nFROM event_log(TABLE(main.silver.orders))\nWHERE event_type = 'flow_progress';",
+    "explanation": "Notifications tell you when a run fails, and a duration rule flags slow runs. The event log is queryable like a table for deeper analysis."
+  },
+  "howItWorks": "Jobs list and runs: filter by status to find failures; the run page shows a graph of tasks with their status colors, task details (start, end, duration, status, cluster), the source code, and logs. The matrix view shows run history per task so you can see which task fails repeatedly. Failure handling: fix the cause, then use Repair run to re-run only failed and dependent tasks; retries and Run if conditions (Module 4) provide automatic handling. Notifications: add email or webhook-style notifications on start, success, failure, skipped or duration warnings at job or task level; for pipelines run inside a job, notifications can be set as job notifications. Thresholds for slow runs can raise alerts when duration exceeds a limit. Pipelines (Lakeflow): the pipeline UI shows the graph color-coded by status, per-table row counts and data quality metrics, update history and streaming backlog metrics for the selected update; the event log records update progress, data quality, lineage and resource usage and can be queried programmatically; event hooks allow custom handling. Data quality metrics from expectations (warn and drop) appear in the UI and event log; a fail expectation stops the update. Combine UI checks with system tables for cross-job reporting. Good practice: alert on failure, on long duration and on data quality drops, and keep run history and logs for troubleshooting.",
+  "connections": "Expectations and metrics tie back to the data quality lesson in Module 3. Retries, repair and Run if conditions come from Module 4. Performance trend analysis is in the previous lesson.",
+  "examNotes": [
+    "Objective 6.2: monitor pipeline health in the Lakeflow Jobs UI.",
+    "Run page: task graph, status, task details, source, cluster, logs.",
+    "Repair run re-runs only failed tasks and their dependents.",
+    "Notifications on failure, success, skipped and long duration reduce manual checking.",
+    "Pipeline UI shows graph status, row counts, data quality metrics and update history; event log is queryable.",
+    "Fail expectations stop the update; warn and drop expectations record metrics."
+  ],
+  "misconceptions": [
+    "Notifications do not fix failures; they only alert.",
+    "Repair run does not re-run successful tasks.",
+    "A green pipeline graph does not guarantee good data; check data quality metrics."
+  ],
+  "takeaways": [
+    "Check run status, then the failing task's output.",
+    "Repair, retry and notify instead of manual reruns.",
+    "Use the event log and data quality metrics for pipelines."
+  ]
+}

@@ -148,5 +148,35 @@
     "from": "dbx.m05.l04",
     "to": "dbx.m05.l03",
     "note": "CLI commands perform the deployments"
+  },
+  {
+    "from": "dbx.m06.l02",
+    "to": "dbx.m06.l01",
+    "note": "Run history feeds health monitoring"
+  },
+  {
+    "from": "dbx.m06.l02",
+    "to": "dbx.m03.l07",
+    "note": "Expectation metrics appear in pipeline monitoring"
+  },
+  {
+    "from": "dbx.m06.l03",
+    "to": "dbx.m03.l05",
+    "note": "Tuning settings fix Spark UI findings"
+  },
+  {
+    "from": "dbx.m06.l04",
+    "to": "dbx.m03.l05",
+    "note": "File layout affects task counts and shuffles"
+  },
+  {
+    "from": "dbx.m06.l05",
+    "to": "dbx.m06.l03",
+    "note": "Memory issues show up in the Spark UI"
+  },
+  {
+    "from": "dbx.m06.l05",
+    "to": "dbx.m04.l01",
+    "note": "Retries help transient failures only"
   }
 ]

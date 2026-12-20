@@ -1,5 +1,5 @@
 # PROJECT_MEMORY.md
-Last updated: Phase 6 Batch 7 delivered (2026-12-19)
+Last updated: Phase 7 PWA delivered (2026-12-20); Phase 6 content batches 8-9 still pending
 
 ## 1. Project Identity
 - **Name:** Data Engineering Learning Hub
@@ -69,7 +69,7 @@ de-hub/
 - Phase 4 VERIFIED by Jay ("works").
 - Phase 5 code DELIVERED (not yet verified; streak/week/milestone logic unit-tested in Node by Claude): streak (IST, one increment/day, current/longest, 7-day strip, milestones, auto streak freeze), daily recommendations (refresh after 10:00 IST on open/resume), Progress tab, Settings screen (theme Auto/Light/Dark, freeze toggle, export/import backup, export/import notes, reset), 6-tab bottom nav.
 - Phase 5 VERIFIED by Jay ("works").
-- Phase 6 IN PROGRESS. Batch 1 delivered (not yet verified by Jay): official exam guide verified (Aug 2026 version, see CONTENT_INVENTORY.md); sample content REPLACED by the real curriculum: course.json now has 7 modules / 34 planned lessons covering all 33 objectives; lessons `ready:false` show "coming soon" and are skipped by recommendations/Continue/prev-next/progress %. Written: dbx.m01.l01-l02 (Batch 1, verified) and dbx.m02.l01-l04 (Batch 2, verified) and dbx.m02.l05-l08 (Batch 3, verified) and dbx.m03.l01-l07 (Batches 4-5, verified) and dbx.m04.l01-l04 (Batch 6, verified) and dbx.m05.l01-l04 (Batch 7, delivered, not yet verified). 25 lessons, 125 questions, 128 flashcards. Sections 1-5 complete. `npm run validate` (scripts/validate-content.mjs) checks all content.
+- Phase 6 IN PROGRESS. Batch 1 delivered (not yet verified by Jay): official exam guide verified (Aug 2026 version, see CONTENT_INVENTORY.md); sample content REPLACED by the real curriculum: course.json now has 7 modules / 34 planned lessons covering all 33 objectives; lessons `ready:false` show "coming soon" and are skipped by recommendations/Continue/prev-next/progress %. Written: dbx.m01.l01-l02 (Batch 1, verified) and dbx.m02.l01-l04 (Batch 2, verified) and dbx.m02.l05-l08 (Batch 3, verified) and dbx.m03.l01-l07 (Batches 4-5, verified) and dbx.m04.l01-l04 (Batch 6, verified) and dbx.m05.l01-l04 (Batch 7, delivered, not yet verified) and dbx.m06.l01-l05 (Batch 8, delivered, not yet verified). 30 lessons, 150 questions, 148 flashcards. Sections 1-6 complete. `npm run validate` (scripts/validate-content.mjs) checks all content.
 - Not started: Phases 7-8 (see DEVELOPMENT_PROGRESS.md)
 - Jay's project folder on Windows: `D:\DE Hub` (project files live directly in it). Deploy flow: extract ZIP, then `git add .` / `git commit -m "..."` / `git push`.
 
@@ -128,6 +128,10 @@ All fields optional except id: `id, domain, concept, why, simple, analogy, examp
 - Streak is only checked on app open/resume (no background job; by design).
 - Local data is per-device/per-browser; the only sync is manual JSON backup/restore.
 
+## Phase 7 (PWA) delivered, not yet verified by Jay
+- public/manifest.webmanifest, icons (icon-192, icon-512, icon-maskable-512, apple-touch-icon, favicon.svg), public/sw.js (hand-written service worker: shell network-first with offline fallback, /assets/ cache-first, /courses/ network-first with cache fallback; bump VERSION to reset caches), SW registered in src/main.jsx in production builds only, src/offline.js + Settings card "Make available offline" (fetches all ready lessons/questions/cards so the SW caches them), INSTALL_ON_PHONE.md. No new dependencies.
+- Lesson learned: patch ZIPs were not all applied on Jay's PC once; when errors mention missing files, send a full snapshot ZIP (everything except node_modules).
+
 ## 9. Next Steps
-1. Jay verifies Batch 7: Learn shows 25 playable lessons; open m05 lessons, practice, cards.
-2. Then **Content Batch 8:** m06.l01 to m06.l05 (Troubleshooting, monitoring, optimization; see CONTENT_INVENTORY.md). Batches 1-7 done. Per lesson: lessons/<id>.json, 3-5 questions appended to questions/m02.json, 3-6 flashcards in flashcards/m02.json, relations.json entries, `ready:true` in course.json, update CONTENT_INVENTORY.md, run `npm run validate`. Re-verify current Databricks docs for each feature before writing (ask WebSearch/WebFetch; if unreachable ask Jay for the material). Deliver only the changed/new files as a patch ZIP (course.json is a full replacement file: send complete file). Questions must be original (no exam dumps).
+1. Jay verifies Batch 8: Learn shows 30 playable lessons; open m06 lessons, practice, cards.
+2. Then **Content Batch 9:** m07.l01 to m07.l04 (Governance and security; see CONTENT_INVENTORY.md). Batches 1-8 done. Per lesson: lessons/<id>.json, 3-5 questions appended to questions/m02.json, 3-6 flashcards in flashcards/m02.json, relations.json entries, `ready:true` in course.json, update CONTENT_INVENTORY.md, run `npm run validate`. Re-verify current Databricks docs for each feature before writing (ask WebSearch/WebFetch; if unreachable ask Jay for the material). Deliver only the changed/new files as a patch ZIP (course.json is a full replacement file: send complete file). Questions must be original (no exam dumps).

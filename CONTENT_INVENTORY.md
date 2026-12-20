@@ -5,7 +5,7 @@ Source of truth for course coverage. Update after every content batch, then run 
 **Exam guide used:** Exam published May 4, 2026; guide updated August 6, 2026. 45 scored multiple-choice questions, 90 minutes. Official page: https://www.databricks.com/learn/certification/data-engineer-associate
 Re-check the guide about two weeks before the real exam date (Databricks asks candidates to do this).
 
-**Coverage now:** 25 of 34 planned lessons written · 24 of 33 objectives covered (Sections 1-5 complete = 75% of exam weight) · 125 questions · 128 flashcards.
+**Coverage now:** 30 of 34 planned lessons written · 29 of 33 objectives covered (Sections 1-6 complete = 85% of exam weight) · 150 questions · 148 flashcards.
 Status key: ✅ written, 🚧 planned (not written yet).
 
 ## Section 1: Databricks Intelligence Platform (6%)
@@ -55,11 +55,11 @@ Status key: ✅ written, 🚧 planned (not written yet).
 ## Section 6: Troubleshooting, Monitoring and Optimization (10%)
 | Obj | What the candidate must do (paraphrased) | Lesson | Status |
 |---|---|---|---|
-| 6.1 | Spot performance trends vs baselines in job run history | dbx.m06.l01 | 🚧 |
-| 6.2 | Monitor pipeline health in the Lakeflow Jobs UI | dbx.m06.l02 | 🚧 |
-| 6.3 | Find bottlenecks (skew, shuffle, spill) from Spark UI stage metrics | dbx.m06.l03 | 🚧 |
-| 6.4 | Explain Liquid Clustering and predictive optimization | dbx.m06.l04 | 🚧 |
-| 6.5 | Diagnose cluster startup failures, library conflicts, out-of-memory errors | dbx.m06.l05 | 🚧 |
+| 6.1 | Spot performance trends vs baselines in job run history | dbx.m06.l01 | ✅ |
+| 6.2 | Monitor pipeline health in the Lakeflow Jobs UI | dbx.m06.l02 | ✅ |
+| 6.3 | Find bottlenecks (skew, shuffle, spill) from Spark UI stage metrics | dbx.m06.l03 | ✅ |
+| 6.4 | Explain Liquid Clustering and predictive optimization | dbx.m06.l04 | ✅ |
+| 6.5 | Diagnose cluster startup failures, library conflicts, out-of-memory errors | dbx.m06.l05 | ✅ |
 
 ## Section 7: Governance and Security (15%)
 | Obj | What the candidate must do (paraphrased) | Lesson | Status |
@@ -77,7 +77,7 @@ Status key: ✅ written, 🚧 planned (not written yet).
 5. ✅ Batch 5: m03.l05 to m03.l07
 6. ✅ Batch 6: m04.l01 to m04.l04 (Lakeflow Jobs)
 7. ✅ Batch 7: m05.l01 to m05.l04 (CI/CD)
-8. Batch 8: m06.l01 to m06.l05
+8. ✅ Batch 8: m06.l01 to m06.l05 (Troubleshooting; l05 written from general knowledge, re-check against docs)
 9. Batch 9: m07.l01 to m07.l04 (governance)
 
 ## Notes

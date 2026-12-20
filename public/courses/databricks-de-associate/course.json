@@ -67,11 +67,11 @@
       "id": "m06",
       "title": "6. Troubleshooting, Monitoring and Optimization (10% of exam)",
       "lessons": [
-        { "id": "dbx.m06.l01", "title": "Run history and performance baselines", "objectives": ["6.1"], "ready": false },
-        { "id": "dbx.m06.l02", "title": "Monitoring pipeline health in Lakeflow Jobs", "objectives": ["6.2"], "ready": false },
-        { "id": "dbx.m06.l03", "title": "Finding bottlenecks in the Spark UI", "objectives": ["6.3"], "ready": false },
-        { "id": "dbx.m06.l04", "title": "Liquid Clustering and predictive optimization", "objectives": ["6.4"], "ready": false },
-        { "id": "dbx.m06.l05", "title": "Diagnosing cluster and library failures", "objectives": ["6.5"], "ready": false }
+        { "id": "dbx.m06.l01", "title": "Run history and performance baselines", "objectives": ["6.1"], "ready": true },
+        { "id": "dbx.m06.l02", "title": "Monitoring pipeline health in Lakeflow Jobs", "objectives": ["6.2"], "ready": true },
+        { "id": "dbx.m06.l03", "title": "Finding bottlenecks in the Spark UI", "objectives": ["6.3"], "ready": true },
+        { "id": "dbx.m06.l04", "title": "Liquid Clustering and predictive optimization", "objectives": ["6.4"], "ready": true },
+        { "id": "dbx.m06.l05", "title": "Diagnosing cluster and library failures", "objectives": ["6.5"], "ready": true }
       ]
     },
     {

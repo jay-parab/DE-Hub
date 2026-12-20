@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m06.l01",
+  "domain": "Troubleshooting, Monitoring and Optimization (10%) · Objective 6.1",
+  "concept": "Performance monitoring means comparing each job run with a baseline of normal behavior. The run history in Lakeflow Jobs shows duration, status and retries per run and per task, so you can spot a run that is slower, failing more often or retrying more than usual.",
+  "why": "A job that slowly gets 3x slower still 'works', so no alert fires until it misses a deadline or costs too much. Looking at trends over many runs finds regressions early.",
+  "simple": "Open the job's runs list or matrix view and look at duration over time. A sudden jump suggests a change (more data, a code change, a smaller cluster). A gradual rise suggests growing data. Many retries or repairs point to unreliable tasks. For account-wide analysis, query the system.lakeflow tables.",
+  "analogy": "Think of a daily commute. Your usual time is the baseline. A single slow day could be traffic, but a commute that creeps from 30 to 50 minutes over weeks means something structural changed.",
+  "example": {
+    "code": "-- Average and maximum run time per job over the last 30 days (needs access to system tables)\nSELECT job_id,\n       run_id,\n       CAST(SUM(period_end_time - period_start_time) AS LONG) AS duration_seconds\nFROM system.lakeflow.job_run_timeline\nWHERE period_start_time > CURRENT_TIMESTAMP() - INTERVAL 30 DAYS\nGROUP BY job_id, run_id;\n\n-- Then compare each run with the job's typical value, e.g. with AVG() OVER (PARTITION BY job_id)",
+    "explanation": "The timeline table records each run's start, end and result, so durations can be aggregated per job and compared with the job's usual range to find outliers."
+  },
+  "howItWorks": "The Jobs UI keeps a history of runs for each job; the matrix view shows runs against each task, and the run details page shows task start and end time, duration, status, how the run was launched, who it ran as, the cluster used, links to logs and query history, and task metrics. Performance trend analysis: pick a baseline (for example the median duration over recent successful runs), then look for deviations: a step change (code or data change, cluster or configuration change), a gradual drift (data volume growth), a spike on specific days (load or contention), or rising retry and repair counts (flaky dependencies). Compare task-level durations to find which task changed, not just the whole job. System tables: the system.lakeflow schema holds jobs, job_tasks, job_run_timeline, job_task_run_timeline and pipeline tables; the timeline tables record runs and results and keep about a year of history; you need USE and SELECT on the system schemas to query them, and they can be joined with billing tables to analyse job cost. You can also set thresholds for run duration and be notified when a job runs longer than expected. Common causes of regression: data volume growth, skew, small files, changed join strategy, library or runtime upgrades, and cluster size changes.",
+  "connections": "Run history is the starting point; the next lessons cover pipeline health in the UI, then Spark UI analysis and table layout optimization to fix what the trends reveal.",
+  "examNotes": [
+    "Objective 6.1: spot performance trends against baselines in job run history.",
+    "Run history shows per-run and per-task duration, status and retries.",
+    "Compare against a baseline (typical duration), then look at which task changed.",
+    "system.lakeflow tables (job_run_timeline, job_task_run_timeline) enable account-wide analysis; need USE and SELECT.",
+    "Duration thresholds can notify you about slow runs.",
+    "A step change suggests a code, config or data change; a gradual rise suggests data growth."
+  ],
+  "misconceptions": [
+    "A successful run is not necessarily a healthy run; it may be much slower than usual.",
+    "System tables are not enabled for everyone by default; the schema must be enabled and permissions granted.",
+    "One slow run is not a trend."
+  ],
+  "takeaways": [
+    "Baseline first, then compare runs.",
+    "Look at task-level duration to localize a regression.",
+    "Use system tables for history across jobs."
+  ]
+}

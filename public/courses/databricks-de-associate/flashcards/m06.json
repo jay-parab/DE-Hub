@@ -1,0 +1,122 @@
+[
+  {
+    "id": "dbx.m06.l01.f1",
+    "lessonId": "dbx.m06.l01",
+    "front": "What is a baseline?",
+    "back": "The normal duration and behavior of past successful runs; compare new runs to it."
+  },
+  {
+    "id": "dbx.m06.l01.f2",
+    "lessonId": "dbx.m06.l01",
+    "front": "Step change vs gradual drift?",
+    "back": "Step change: code, config or data change. Gradual drift: growing data volume."
+  },
+  {
+    "id": "dbx.m06.l01.f3",
+    "lessonId": "dbx.m06.l01",
+    "front": "Where to analyse run history across jobs?",
+    "back": "system.lakeflow tables (job_run_timeline, job_task_run_timeline); need USE and SELECT."
+  },
+  {
+    "id": "dbx.m06.l01.f4",
+    "lessonId": "dbx.m06.l01",
+    "front": "How to be told about slow runs?",
+    "back": "Set a duration threshold and a notification."
+  },
+  {
+    "id": "dbx.m06.l02.f1",
+    "lessonId": "dbx.m06.l02",
+    "front": "Repair run?",
+    "back": "Re-runs only failed tasks and their dependents."
+  },
+  {
+    "id": "dbx.m06.l02.f2",
+    "lessonId": "dbx.m06.l02",
+    "front": "What does a run page show?",
+    "back": "Task graph and status, task details, source code, cluster and logs, metrics."
+  },
+  {
+    "id": "dbx.m06.l02.f3",
+    "lessonId": "dbx.m06.l02",
+    "front": "Pipeline monitoring tools?",
+    "back": "Pipeline UI (graph, row counts, data quality, history) and the queryable event log."
+  },
+  {
+    "id": "dbx.m06.l02.f4",
+    "lessonId": "dbx.m06.l02",
+    "front": "Notification types?",
+    "back": "Start, success, failure, skipped and duration warnings, at job or task level."
+  },
+  {
+    "id": "dbx.m06.l03.f1",
+    "lessonId": "dbx.m06.l03",
+    "front": "How to spot skew?",
+    "back": "Maximum task duration far above the median, plus uneven shuffle read sizes."
+  },
+  {
+    "id": "dbx.m06.l03.f2",
+    "lessonId": "dbx.m06.l03",
+    "front": "What is spill?",
+    "back": "Data did not fit in memory and was written to disk; slows tasks."
+  },
+  {
+    "id": "dbx.m06.l03.f3",
+    "lessonId": "dbx.m06.l03",
+    "front": "Spark UI diagnosis order?",
+    "back": "Jobs timeline, longest stage, skew or spill, I/O bound, other causes."
+  },
+  {
+    "id": "dbx.m06.l03.f4",
+    "lessonId": "dbx.m06.l03",
+    "front": "Common skew fixes?",
+    "back": "Broadcast the small side, AQE skew handling, better keys, salting."
+  },
+  {
+    "id": "dbx.m06.l04.f1",
+    "lessonId": "dbx.m06.l04",
+    "front": "Liquid clustering basics?",
+    "back": "CLUSTER BY keys; replaces partitioning and ZORDER; keys can be changed; OPTIMIZE applies the layout."
+  },
+  {
+    "id": "dbx.m06.l04.f2",
+    "lessonId": "dbx.m06.l04",
+    "front": "CLUSTER BY AUTO?",
+    "back": "Databricks picks and adapts clustering keys based on query patterns (managed tables)."
+  },
+  {
+    "id": "dbx.m06.l04.f3",
+    "lessonId": "dbx.m06.l04",
+    "front": "Predictive optimization?",
+    "back": "Automatically runs OPTIMIZE, VACUUM and ANALYZE on Unity Catalog managed tables; no ZORDER."
+  },
+  {
+    "id": "dbx.m06.l04.f4",
+    "lessonId": "dbx.m06.l04",
+    "front": "OPTIMIZE vs VACUUM?",
+    "back": "OPTIMIZE compacts and clusters files; VACUUM deletes unreferenced old files."
+  },
+  {
+    "id": "dbx.m06.l05.f1",
+    "lessonId": "dbx.m06.l05",
+    "front": "Startup failure checks?",
+    "back": "Event log and termination reason, quota/capacity, permissions, network, init scripts."
+  },
+  {
+    "id": "dbx.m06.l05.f2",
+    "lessonId": "dbx.m06.l05",
+    "front": "Library conflict fixes?",
+    "back": "Pin versions, match runtime, one install method, restart Python after notebook installs."
+  },
+  {
+    "id": "dbx.m06.l05.f3",
+    "lessonId": "dbx.m06.l05",
+    "front": "Driver vs executor OOM?",
+    "back": "Driver: collecting too much data. Executor: large partitions, skew or memory pressure."
+  },
+  {
+    "id": "dbx.m06.l05.f4",
+    "lessonId": "dbx.m06.l05",
+    "front": "When do retries help?",
+    "back": "Transient failures only; fix deterministic causes."
+  }
+]

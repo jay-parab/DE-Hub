@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m06.l04",
+  "domain": "Troubleshooting, Monitoring and Optimization (10%) · Objective 6.4",
+  "concept": "Liquid Clustering is Delta's flexible data layout feature: you choose clustering keys with CLUSTER BY (or let Databricks choose with automatic liquid clustering), and OPTIMIZE groups data by those keys for faster queries. Predictive optimization automatically runs maintenance (OPTIMIZE, VACUUM, ANALYZE) on Unity Catalog managed tables.",
+  "why": "Partitioning and Z-order need careful planning and are hard to change. Small files and poor layout slow queries and raise costs, and manual maintenance is easy to forget.",
+  "simple": "Create a table with CLUSTER BY (columns you filter on). Run OPTIMIZE, or let predictive optimization do it, and data is organized by those keys, so queries that filter on them read less data. You can change clustering keys later without rewriting the whole table design. With predictive optimization on, maintenance runs automatically.",
+  "analogy": "Liquid clustering is like a library that keeps books shelved by the topics people ask for most, and can change its shelving scheme when habits change. Predictive optimization is a librarian who tidies, removes old copies and updates the catalogue on their own schedule.",
+  "example": {
+    "code": "-- Create a clustered table\nCREATE TABLE main.silver.orders (\n  order_id BIGINT, customer_id BIGINT, order_date DATE, amount DECIMAL(10,2)\n) CLUSTER BY (customer_id, order_date);\n\n-- Change clustering keys later (no table redesign)\nALTER TABLE main.silver.orders CLUSTER BY (order_date);\n\n-- Let Databricks choose keys automatically\nALTER TABLE main.silver.orders CLUSTER BY AUTO;\n\n-- Cluster / compact the data (predictive optimization can run this for you)\nOPTIMIZE main.silver.orders;",
+    "explanation": "CLUSTER BY declares the keys, ALTER TABLE changes them, AUTO lets Databricks pick keys from query patterns, and OPTIMIZE applies the layout and compacts small files."
+  },
+  "howItWorks": "Liquid clustering replaces table partitioning and ZORDER; Databricks recommends liquid clustering instead of partitions, ZORDER or other layout approaches. It is enabled with CLUSTER BY at CREATE TABLE time or ALTER TABLE ... CLUSTER BY, and keys can be changed later without rewriting existing data layout up front (new keys apply as data is optimized). CLUSTER BY AUTO enables automatic liquid clustering, where Databricks chooses and adapts clustering keys based on query patterns on Unity Catalog managed tables. For tables with liquid clustering, OPTIMIZE rewrites data files to group data by the clustering keys; it also compacts small files (bin-packing). OPTIMIZE makes no data changes, so reads before and after return the same results, and it is idempotent. OPTIMIZE FULL (Databricks Runtime 16.0 and above) forces reclustering of all records. Choose keys that are frequently used in filters (high-cardinality columns are fine). Predictive optimization automatically runs OPTIMIZE, VACUUM and ANALYZE on Unity Catalog managed tables, removing manual maintenance; Databricks recommends enabling it for all managed tables. It does not run ZORDER, and it ignores Z-ordered files on tables that use Z-order. VACUUM removes data files no longer referenced by the table and older than the retention threshold; ANALYZE updates statistics used by the query optimizer. External tables do not get predictive optimization; only managed tables.",
+  "connections": "Managed vs external tables are covered in Module 7; predictive optimization applies to managed tables. Delta Lake file layout ties back to Module 1 and to Spark tuning (small files create too many tasks).",
+  "examNotes": [
+    "Objective 6.4: explain Liquid Clustering and predictive optimization.",
+    "Liquid clustering: CLUSTER BY keys, replaces partitioning and ZORDER, keys can be changed later.",
+    "CLUSTER BY AUTO: Databricks chooses keys automatically for managed tables.",
+    "OPTIMIZE compacts files and clusters data; it does not change query results.",
+    "Predictive optimization runs OPTIMIZE, VACUUM and ANALYZE automatically on Unity Catalog managed tables.",
+    "Predictive optimization does not run ZORDER."
+  ],
+  "misconceptions": [
+    "Liquid clustering is not a partitioning scheme; you do not combine it with PARTITIONED BY or ZORDER.",
+    "OPTIMIZE does not delete old files; VACUUM does.",
+    "Predictive optimization does not apply to external tables."
+  ],
+  "takeaways": [
+    "Cluster by the columns you filter on; change later if needed.",
+    "OPTIMIZE compacts and clusters; VACUUM cleans; ANALYZE updates statistics.",
+    "Predictive optimization automates all three on managed tables."
+  ]
+}

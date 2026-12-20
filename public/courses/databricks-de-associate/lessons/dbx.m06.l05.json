@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m06.l05",
+  "domain": "Troubleshooting, Monitoring and Optimization (10%) · Objective 6.5",
+  "concept": "Common compute failures fall into three groups: the cluster fails to start (quota, permissions, network, init script or configuration problems), libraries conflict or fail to install (version mismatches, unavailable packages), and jobs run out of memory (driver or executor out-of-memory errors).",
+  "why": "Failures stop pipelines. Knowing the usual causes and where to read the error message turns hours of guessing into a short checklist.",
+  "simple": "Read the exact error first. For startup failures, check the cluster event log and termination reason, quotas, permissions, init scripts and network settings. For library issues, check the library status on the cluster, version compatibility with the runtime and conflicts between libraries. For out-of-memory errors, find out whether the driver or an executor ran out, then reduce data collected to the driver, increase partitions or use larger memory nodes.",
+  "analogy": "Starting a cluster is like opening a restaurant: if the doors will not open, check the permits, the keys and the power (quota, permissions, network). Library conflicts are two suppliers delivering incompatible parts. Out-of-memory is a kitchen that cannot fit the order on the counter.",
+  "example": {
+    "code": "Symptom -> first things to check\n\nCluster stuck / terminated at start   -> Event log + termination reason; cloud quota; instance availability; permissions; init script errors; network\nLibrary install failed                 -> Library status on cluster; version vs runtime; PyPI/Maven access; conflicting versions\nImportError / version mismatch         -> Pin versions; use a compatible runtime; avoid mixing install methods\nDriver OOM (collect, toPandas)         -> Avoid collecting big data; aggregate first; larger driver\nExecutor OOM / spill / lost executor   -> More partitions; larger memory per core; fix skew; cache less",
+    "explanation": "A short triage table maps each symptom to the first checks. Always start from the error text and the logs rather than changing settings blindly."
+  },
+  "howItWorks": "Cluster start failures: look at the cluster's event log and the termination reason shown in the UI; common causes include cloud provider quota or capacity limits (no instances of the requested type available), missing permissions for the compute or the identity, invalid configuration, network problems (cannot reach the control plane or required endpoints), and failing init scripts. Remedies include choosing another instance type or zone, requesting quota, fixing permissions, correcting or removing the init script, and checking network rules. Serverless compute avoids many of these because Databricks manages the compute. Library problems: libraries can be installed at cluster level, notebook level (such as pip install in a notebook) or through job task dependencies; failures show in the library status on the cluster or in the task output. Conflicts come from incompatible versions of the same package, packages that clash with those bundled in the Databricks Runtime, or mixing installation methods. Remedies: pin versions, match the runtime version, install one way consistently, restart Python after notebook installs, and test with a clean cluster. Out-of-memory errors: driver OOM usually comes from collecting too much data to the driver (collect, toPandas on large data, large broadcast variables); fix by aggregating or sampling first, writing results instead of collecting, or using a bigger driver. Executor OOM or lost executors usually come from partitions that are too large, skew, or memory pressure; fix with more shuffle partitions, fixing skew, selecting fewer columns, avoiding unnecessary caching, or nodes with more memory. Where to look: cluster event log, driver logs, Spark UI (stages, executors with GC time and failed tasks), and the job run's task output. Make jobs resilient with retries for transient failures (for example capacity), but fix deterministic causes (version conflicts, OOM from data size) instead of retrying.",
+  "connections": "The Spark UI lesson explains how to diagnose slow tasks that can become OOM; compute choices (serverless vs classic) from Module 1 change which failures you can see; retries from Module 4 help only with transient problems.",
+  "examNotes": [
+    "Objective 6.5: diagnose cluster startup failures, library conflicts and out-of-memory errors.",
+    "Start with the exact error, the cluster event log and the termination reason.",
+    "Startup causes: quotas or capacity, permissions, network, init scripts, configuration.",
+    "Library issues: version conflicts, runtime incompatibility, install method mixing; pin versions.",
+    "Driver OOM: too much data collected to the driver. Executor OOM: partitions too large, skew, memory pressure.",
+    "Retries help transient failures, not deterministic ones."
+  ],
+  "misconceptions": [
+    "Increasing retries does not fix an out-of-memory error caused by data size.",
+    "A bigger cluster does not fix driver OOM caused by collect on huge data.",
+    "A cluster that fails to start is not always a code problem; quota and permissions are common."
+  ],
+  "takeaways": [
+    "Read the error, then logs, then change one thing.",
+    "Pin library versions and match the runtime.",
+    "Separate driver OOM from executor OOM."
+  ]
+}
