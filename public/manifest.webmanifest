@@ -1,0 +1,16 @@
+{
+  "name": "Data Engineering Learning Hub",
+  "short_name": "DE Hub",
+  "description": "Personal data engineering lessons, practice questions and flashcards.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f9d9a",
+  "theme_color": "#0f9d9a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

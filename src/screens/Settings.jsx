@@ -10,6 +10,7 @@ import {
   istDate,
 } from '../storage/store.js';
 import { navigate } from '../router.js';
+import { downloadForOffline, offlineSupported } from '../offline.js';
 
 function download(name, text) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
@@ -26,8 +27,26 @@ export default function Settings() {
   const state = useStore();
   const fileRef = useRef(null);
   const [msg, setMsg] = useState('');
+  const [off, setOff] = useState('');
+  const [offBusy, setOffBusy] = useState(false);
   const theme = state.settings?.theme || 'auto';
   const lastBackup = state.settings?.lastBackup;
+
+  const saveOffline = async () => {
+    setOffBusy(true);
+    setOff('Saving... 0%');
+    try {
+      const r = await downloadForOffline((d, t) => setOff(`Saving... ${Math.round((d / t) * 100)}%`));
+      setOff(
+        r.failed
+          ? `Saved ${r.ok} files, ${r.failed} failed. Check your connection and try again.`
+          : `Done. ${r.ok} files saved. The app now works offline.`
+      );
+    } catch (e) {
+      setOff('Could not save for offline use. Check your connection and try again.');
+    }
+    setOffBusy(false);
+  };
 
   const onFile = async (e) => {
     const file = e.target.files && e.target.files[0];
@@ -76,6 +95,22 @@ export default function Settings() {
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="card">
+        <h3>Offline use</h3>
+        <p className="muted">
+          Save all lessons, questions and flashcards on this device so you can study without
+          internet. Run it again after new content is added.
+        </p>
+        {offlineSupported() ? (
+          <button className="btn small primary" disabled={offBusy} onClick={saveOffline}>
+            Make available offline
+          </button>
+        ) : (
+          <p className="muted">Offline mode is not supported in this browser.</p>
+        )}
+        {off ? <p className="muted">{off}</p> : null}
       </div>
 
       <div className="card">
