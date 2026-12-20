@@ -1,4 +1,8 @@
+import { useEffect } from 'react';
 import { useRoute } from './router.js';
+import { useStore, syncStreak } from './storage/store.js';
+import Progress from './screens/Progress.jsx';
+import Settings from './screens/Settings.jsx';
 import BottomNav from './components/BottomNav.jsx';
 import Home from './screens/Home.jsx';
 import Learn from './screens/Learn.jsx';
@@ -20,6 +24,25 @@ function Placeholder({ title, note }) {
 
 export default function App() {
   const route = useRoute();
+  const state = useStore();
+
+  // Apply streak freezes / grants on open, after new activity, and when the app is resumed.
+  useEffect(() => {
+    syncStreak();
+  }, [state.streak.days.length]);
+  useEffect(() => {
+    const on = () => document.visibilityState === 'visible' && syncStreak();
+    document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, []);
+
+  // Theme: 'auto' follows the phone setting.
+  const theme = state.settings?.theme || 'auto';
+  useEffect(() => {
+    const el = document.documentElement;
+    if (theme === 'auto') el.removeAttribute('data-theme');
+    else el.setAttribute('data-theme', theme);
+  }, [theme]);
 
   let screen;
   if (route === '/') screen = <Home />;
@@ -50,7 +73,9 @@ export default function App() {
         ? { kind: 'module', courseId: p[3], moduleId: p[4] }
         : { kind: p[2] };
     screen = <CardSession key={route} filter={filter} />;
-  } else if (route === '/notes') screen = <Notes />;
+  } else if (route === '/progress') screen = <Progress />;
+  else if (route === '/settings') screen = <Settings />;
+  else if (route === '/notes') screen = <Notes />;
   else if (route.startsWith('/notes/new/')) {
     // /notes/new/<courseId>/<lessonId>: opens the editor with the lesson preselected
     const p = route.split('/');
@@ -65,6 +90,8 @@ export default function App() {
     ? '/cards'
     : route.startsWith('/notes')
     ? '/notes'
+    : route.startsWith('/settings')
+    ? '/progress'
     : route;
 
   return (

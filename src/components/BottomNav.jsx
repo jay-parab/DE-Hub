@@ -6,6 +6,7 @@ const ITEMS = [
   { path: '/practice', label: 'Practice', icon: '✍️' },
   { path: '/cards', label: 'Cards', icon: '🃏' },
   { path: '/notes', label: 'Notes', icon: '📝' },
+  { path: '/progress', label: 'Progress', icon: '📊' },
 ];
 
 export default function BottomNav({ route }) {
