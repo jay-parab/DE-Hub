@@ -73,8 +73,9 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 - [ ] Jay verification: push, open the Pages URL on phone, install, Settings > Make available offline, airplane mode test
 
 ## Phase 8: Final testing and docs
-- [ ] Testing checklist
-- [ ] Setup, maintenance, new-course import docs
+- [x] Testing checklist (TESTING_CHECKLIST.md; delivered, Jay has not run it yet)
+- [x] Setup, maintenance, new-course import docs (README.md, MAINTENANCE.md, ADD_NEW_COURSE.md)
+- [ ] Jay runs TESTING_CHECKLIST.md and reports failures
 
 ## Development history
 - 2026-11-24: Phase 0 delivered.
@@ -83,6 +84,7 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 - 2026-12-18: Phase 3 delivered as patch ZIP; Jay verified.
 - 2026-12-18: Phase 4 delivered as patch ZIP; Jay verified.
 - 2026-12-19: Phase 5 delivered as patch ZIP; Jay verified.
+- 2026-12-21: Phase 8 docs delivered (README, TESTING_CHECKLIST, ADD_NEW_COURSE, MAINTENANCE).
 - 2026-12-20: Phase 7 PWA delivered. Full snapshot ZIP also sent after missing-file errors on Jay's PC.
 - 2026-12-20: Phase 6 Batch 9 delivered (m07.l01-l04; all content written).
 - 2026-12-20: Phase 6 Batch 8 delivered (m06.l01-l05; Section 6 complete).
