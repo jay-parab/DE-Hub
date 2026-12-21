@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m07.l04",
+  "domain": "Governance and Security (15%) · Objective 7.4",
+  "concept": "Attribute-based access control (ABAC) in Unity Catalog applies row filter and column mask policies according to governed tags on data, instead of attaching functions to each table by hand. Tag a column as sensitive and the policy protects it everywhere.",
+  "why": "Manual masks do not scale to hundreds of tables. Tag-driven policies let governance teams define a rule once and have it follow the data.",
+  "simple": "Three parts: governed tags (the attributes, such as pii = ssn), policies (rules with a tag condition and a UDF that filters or masks), and UDFs (the logic). Policies are defined at the catalog, schema or table level and inherit downward. When a table or column carries a matching tag, the policy is enforced. ABAC is in Public Preview and must be enabled by a workspace admin.",
+  "analogy": "Instead of putting a lock on every door, you label rooms 'confidential' and a rule says everyone without clearance sees a blurred view of anything with that label. New confidential rooms are covered the moment they are labelled.",
+  "example": {
+    "code": "-- 1) Tag a column with a governed tag\nALTER TABLE abac.customers.profiles\n  ALTER COLUMN ssn SET TAGS ('pii' = 'ssn');\n\n-- 2) A policy (created in Catalog Explorer, SQL or API) says:\n--    for columns tagged pii = ssn, apply mask UDF mask_ssn\n--    to everyone except the compliance group.\n-- 3) Any table in scope with that tag is now masked automatically.",
+    "explanation": "Tagging is a data-owner step; the policy and UDF are a governance step. Separation of duties is a stated benefit of ABAC."
+  },
+  "howItWorks": "ABAC uses governed tags, defined at the account level through tag policies, to describe data such as sensitivity or domain. Policies attached to a catalog, schema or table use tag-based conditions to choose which tables or columns they apply to, and they inherit to child objects; Databricks recommends defining policies at the highest sensible level, usually the catalog. The policy types are row filter policies, column mask policies and GRANT policies (Beta, currently for EXECUTE on models). The filtering or masking logic is a Unity Catalog UDF you have EXECUTE on, or an inline SQL function. Policies can exclude principals such as an admin group. ABAC DENY policies (Beta) deny the MANAGE ACCESS CONTROL privilege where tags match and always take precedence over grants. ABAC complements, and does not replace, the privilege model: users still need normal privileges to query data. Compared with manual row filters and masks, ABAC is more scalable and policy logic is evaluated more efficiently than table-specific UDFs. Enabling it is done by a workspace admin under Previews.",
+  "connections": "Extends row filters and column masks (7.3) with tags. Still sits on top of GRANT and REVOKE (7.2) and the table types in 7.1.",
+  "examNotes": [
+    "Objective 7.4: explain ABAC policies.",
+    "ABAC = governed tags + policies + UDFs.",
+    "Policy types: row filter, column mask (and GRANT policies in Beta).",
+    "Policies are set at catalog, schema or table level and inherit downward.",
+    "Best for governing many tables consistently."
+  ],
+  "misconceptions": [
+    "ABAC does not replace GRANT and REVOKE; both apply.",
+    "ABAC does not require attaching a function to every table.",
+    "Tags alone do nothing until a policy references them."
+  ],
+  "takeaways": [
+    "Tag the data; the policy follows the tag.",
+    "Define policies high (catalog) for scale.",
+    "Governed tags + policies + UDFs.",
+    "Row filter and column mask policies are the core types."
+  ]
+}

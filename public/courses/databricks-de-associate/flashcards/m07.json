@@ -1,0 +1,122 @@
+[
+  {
+    "id": "dbx.m07.l01.f1",
+    "lessonId": "dbx.m07.l01",
+    "front": "DROP managed table?",
+    "back": "Data deleted after the recovery period (7 days by default); UNDROP TABLE recovers it."
+  },
+  {
+    "id": "dbx.m07.l01.f2",
+    "lessonId": "dbx.m07.l01",
+    "front": "DROP external table?",
+    "back": "Only metadata removed; files remain in storage."
+  },
+  {
+    "id": "dbx.m07.l01.f3",
+    "lessonId": "dbx.m07.l01",
+    "front": "Convert external to managed?",
+    "back": "ALTER TABLE t SET MANAGED (Delta tables)."
+  },
+  {
+    "id": "dbx.m07.l01.f4",
+    "lessonId": "dbx.m07.l01",
+    "front": "Default recommended table type?",
+    "back": "Unity Catalog managed table."
+  },
+  {
+    "id": "dbx.m07.l01.f5",
+    "lessonId": "dbx.m07.l01",
+    "front": "Managed vs external by syntax?",
+    "back": "No LOCATION = managed; LOCATION = external."
+  },
+  {
+    "id": "dbx.m07.l02.f1",
+    "lessonId": "dbx.m07.l02",
+    "front": "Minimum to read a table?",
+    "back": "USE CATALOG + USE SCHEMA + SELECT."
+  },
+  {
+    "id": "dbx.m07.l02.f2",
+    "lessonId": "dbx.m07.l02",
+    "front": "Inheritance direction?",
+    "back": "Downward: catalog > schema > table."
+  },
+  {
+    "id": "dbx.m07.l02.f3",
+    "lessonId": "dbx.m07.l02",
+    "front": "Is SQL DENY supported in Unity Catalog?",
+    "back": "No. Use REVOKE to remove access."
+  },
+  {
+    "id": "dbx.m07.l02.f4",
+    "lessonId": "dbx.m07.l02",
+    "front": "MANAGE privilege?",
+    "back": "Grant/revoke privileges on the object; not the same as data access."
+  },
+  {
+    "id": "dbx.m07.l02.f5",
+    "lessonId": "dbx.m07.l02",
+    "front": "Who has all privileges on an object?",
+    "back": "Its owner."
+  },
+  {
+    "id": "dbx.m07.l03.f1",
+    "lessonId": "dbx.m07.l03",
+    "front": "Apply a row filter?",
+    "back": "ALTER TABLE t SET ROW FILTER fn ON (col)."
+  },
+  {
+    "id": "dbx.m07.l03.f2",
+    "lessonId": "dbx.m07.l03",
+    "front": "Apply a column mask?",
+    "back": "ALTER TABLE t ALTER COLUMN c SET MASK fn."
+  },
+  {
+    "id": "dbx.m07.l03.f3",
+    "lessonId": "dbx.m07.l03",
+    "front": "Remove a row filter?",
+    "back": "ALTER TABLE t DROP ROW FILTER."
+  },
+  {
+    "id": "dbx.m07.l03.f4",
+    "lessonId": "dbx.m07.l03",
+    "front": "Limits?",
+    "back": "One row filter per table, one mask per column."
+  },
+  {
+    "id": "dbx.m07.l03.f5",
+    "lessonId": "dbx.m07.l03",
+    "front": "Common group check function?",
+    "back": "is_account_group_member()."
+  },
+  {
+    "id": "dbx.m07.l04.f1",
+    "lessonId": "dbx.m07.l04",
+    "front": "What is ABAC?",
+    "back": "Access control by governed tags, policies and UDFs."
+  },
+  {
+    "id": "dbx.m07.l04.f2",
+    "lessonId": "dbx.m07.l04",
+    "front": "ABAC policy types?",
+    "back": "Row filter and column mask (GRANT policies in Beta)."
+  },
+  {
+    "id": "dbx.m07.l04.f3",
+    "lessonId": "dbx.m07.l04",
+    "front": "Where to define policies?",
+    "back": "Highest sensible level, usually the catalog; they inherit down."
+  },
+  {
+    "id": "dbx.m07.l04.f4",
+    "lessonId": "dbx.m07.l04",
+    "front": "ABAC vs manual masks?",
+    "back": "ABAC scales by tag; manual means a function per table."
+  },
+  {
+    "id": "dbx.m07.l04.f5",
+    "lessonId": "dbx.m07.l04",
+    "front": "Does ABAC replace GRANT?",
+    "back": "No. It complements the privilege model."
+  }
+]

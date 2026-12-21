@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m07.l03",
+  "domain": "Governance and Security (15%) · Objective 7.3",
+  "concept": "Row filters and column masks are Unity Catalog controls that restrict which rows a user sees and how column values appear, based on who is querying. You write a SQL function, then attach it to a table (row filter) or to a column (mask).",
+  "why": "Granting SELECT gives access to the whole table. Often some users should see only their region, or see a masked phone number or salary.",
+  "simple": "Row filter: create a function that returns true for the rows a user may see, then ALTER TABLE ... SET ROW FILTER fn ON (column). Column mask: create a function that returns the real or a masked value, then ALTER TABLE ... ALTER COLUMN col SET MASK fn. The functions usually check group membership with is_account_group_member(). A table can have one row filter and each column can have one mask.",
+  "analogy": "A row filter is a bouncer who lets you into only some rooms. A column mask is a redacting pen: you see the document, but certain words are blacked out unless you hold the right badge.",
+  "example": {
+    "code": "-- Row filter: admins see all rows, others only the US\nCREATE FUNCTION us_filter(region STRING)\n  RETURN IF(is_account_group_member('admin'), TRUE, region = 'US');\nALTER TABLE sales SET ROW FILTER us_filter ON (region);\n\n-- Column mask: hide phone numbers from non-admins\nCREATE FUNCTION phone_mask(phone STRING)\n  RETURN CASE WHEN is_account_group_member('admin') THEN phone ELSE '***REDACTED***' END;\nALTER TABLE customers ALTER COLUMN phone SET MASK phone_mask;\n\n-- Remove the row filter\nALTER TABLE sales DROP ROW FILTER;",
+    "explanation": "Both use a Unity Catalog SQL function that checks the caller's group. SET ROW FILTER and SET MASK attach them, DROP ROW FILTER removes the filter."
+  },
+  "howItWorks": "A row filter is a SQL UDF applied with ALTER TABLE ... SET ROW FILTER function ON (columns), or with WITH ROW FILTER in CREATE TABLE; it is applied as rows are fetched, so users cannot see base values before filtering. A column mask is applied with ALTER TABLE ... ALTER COLUMN ... SET MASK function. Each table can have only one row filter and each column one mask; masks can take other columns as inputs. Python or Scala logic must be wrapped in a SQL UDF. To assign the function you need EXECUTE on it plus USE SCHEMA and USE CATALOG; adding to a new table also needs CREATE TABLE, and for existing tables you must be the table owner or have the needed privileges. Functions commonly use is_account_group_member() to check group membership. Row filters and column masks are retained when a table is replaced with REPLACE TABLE. Using them with dedicated compute can run the filtering on serverless compute and may incur serverless charges. Dynamic views are an older alternative that wrap tables in a view using the same group-check functions. For consistency across many tables, ABAC policies are recommended instead of manual per-table assignment.",
+  "connections": "Builds on GRANT and REVOKE (7.2): grants decide who can query, filters and masks decide what they see. ABAC (7.4) applies the same filter and mask logic by tag instead of table by table.",
+  "examNotes": [
+    "Objective 7.3: use column masking and row-level security.",
+    "SET ROW FILTER fn ON (col) for rows; ALTER COLUMN ... SET MASK fn for columns.",
+    "Functions typically use is_account_group_member().",
+    "One row filter per table, one mask per column.",
+    "Dynamic views are the older approach."
+  ],
+  "misconceptions": [
+    "A column mask does not remove the column; it changes the value shown.",
+    "A row filter does not delete data; it hides rows at query time.",
+    "Granting SELECT does not bypass a filter or mask."
+  ],
+  "takeaways": [
+    "Row filter = which rows; mask = how values look.",
+    "Both are SQL functions attached to tables or columns.",
+    "One filter per table, one mask per column.",
+    "Group check with is_account_group_member()."
+  ]
+}

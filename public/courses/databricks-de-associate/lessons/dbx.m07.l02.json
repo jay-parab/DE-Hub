@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m07.l02",
+  "domain": "Governance and Security (15%) · Objective 7.2",
+  "concept": "Unity Catalog controls access by granting privileges on securable objects (catalogs, schemas, tables, views, volumes and more) to principals (users, groups, service principals) with GRANT and REVOKE. Privileges are inherited downward through the hierarchy, and to read a table you also need usage privileges on its parents.",
+  "why": "Data teams share one platform. Without least-privilege grants, people either cannot work or can see everything.",
+  "simple": "To let a group read a table you need three things: USE CATALOG on the catalog, USE SCHEMA on the schema, and SELECT on the table. Granting SELECT on a schema or catalog covers every table inside it, including future ones. REVOKE removes a privilege. Owners have all privileges on their objects and can grant them to others. Unity Catalog uses GRANT and REVOKE only: the SQL DENY statement is not supported there.",
+  "analogy": "Think of a building: USE CATALOG gets you into the building, USE SCHEMA into the floor, and SELECT opens the specific office door. Having the office key means nothing if you cannot enter the building.",
+  "example": {
+    "code": "GRANT USE CATALOG ON CATALOG main TO `analysts`;\nGRANT USE SCHEMA ON SCHEMA main.silver TO `analysts`;\nGRANT SELECT ON TABLE main.silver.orders TO `analysts`;\n\n-- Broader: every current and future table in the schema\nGRANT SELECT ON SCHEMA main.silver TO `analysts`;\n\n-- Take it away\nREVOKE SELECT ON TABLE main.silver.orders FROM `analysts`;",
+    "explanation": "The first three lines are the minimum to read one table. The schema-level grant uses inheritance. REVOKE removes a grant (it is not a DENY)."
+  },
+  "howItWorks": "Every object in the hierarchy (metastore, catalog, schema, table or view, volume, function) is a securable object. Privileges such as SELECT, MODIFY, USE CATALOG and USE SCHEMA are granted to principals with GRANT privilege ON securable TO principal. Reading a table requires USE CATALOG, USE SCHEMA and SELECT; SELECT alone is not enough. Privileges are inherited downward, so SELECT on a catalog allows reading all tables in it, and schema-level grants apply to current and future objects, which makes broad grants powerful. Owners have all privileges and can grant them. The MANAGE privilege lets a principal grant and revoke privileges on an object but does not itself give data access, though a user with MANAGE can grant themselves data privileges. ALL PRIVILEGES does not include MANAGE, EXTERNAL USE SCHEMA or EXTERNAL USE LOCATION. The SQL DENY statement is documented as not supported by Unity Catalog (it applies to the legacy hive_metastore). To undo a grant, use REVOKE. Unity Catalog does have ABAC DENY policies (Beta) that deny the MANAGE ACCESS CONTROL privilege and take precedence over grants. Best practice is to grant to groups, not individuals, and at the lowest level that meets the need.",
+  "connections": "Builds on managed and external tables (7.1). Row filters and column masks (7.3) refine what a user with SELECT actually sees. ABAC (7.4) scales access control with tags.",
+  "examNotes": [
+    "Objective 7.2: manage access with GRANT and REVOKE (and know the privilege hierarchy).",
+    "Read a table = USE CATALOG + USE SCHEMA + SELECT.",
+    "Inheritance flows down: catalog > schema > table.",
+    "SQL DENY is not supported in Unity Catalog; use REVOKE to remove access.",
+    "Grant to groups at the lowest sensible level."
+  ],
+  "misconceptions": [
+    "SELECT on a table alone is not enough without USE CATALOG and USE SCHEMA.",
+    "MANAGE is not the same as having all data privileges.",
+    "ALL PRIVILEGES does not include MANAGE."
+  ],
+  "takeaways": [
+    "USE CATALOG + USE SCHEMA + SELECT to read a table.",
+    "Privileges inherit downward.",
+    "GRANT and REVOKE in Unity Catalog; no SQL DENY.",
+    "Prefer groups and least privilege."
+  ]
+}

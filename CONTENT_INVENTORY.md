@@ -5,7 +5,7 @@ Source of truth for course coverage. Update after every content batch, then run 
 **Exam guide used:** Exam published May 4, 2026; guide updated August 6, 2026. 45 scored multiple-choice questions, 90 minutes. Official page: https://www.databricks.com/learn/certification/data-engineer-associate
 Re-check the guide about two weeks before the real exam date (Databricks asks candidates to do this).
 
-**Coverage now:** 30 of 34 planned lessons written · 29 of 33 objectives covered (Sections 1-6 complete = 85% of exam weight) · 150 questions · 148 flashcards.
+**Coverage now:** 34 of 34 planned lessons written · 33 of 33 objectives covered (all 7 sections = 100% of exam weight) · 170 questions · 168 flashcards.
 Status key: ✅ written, 🚧 planned (not written yet).
 
 ## Section 1: Databricks Intelligence Platform (6%)
@@ -64,10 +64,10 @@ Status key: ✅ written, 🚧 planned (not written yet).
 ## Section 7: Governance and Security (15%)
 | Obj | What the candidate must do (paraphrased) | Lesson | Status |
 |---|---|---|---|
-| 7.1 | Managed vs external UC tables: create, modify, delete, convert | dbx.m07.l01 | 🚧 |
-| 7.2 | Access control with GRANT, REVOKE, DENY at the right hierarchy level | dbx.m07.l02 | 🚧 |
-| 7.3 | Column masking and row-level security | dbx.m07.l03 | 🚧 |
-| 7.4 | Unity Catalog ABAC policies | dbx.m07.l04 | 🚧 |
+| 7.1 | Managed vs external UC tables: create, modify, delete, convert | dbx.m07.l01 | ✅ |
+| 7.2 | Access control with GRANT, REVOKE, DENY at the right hierarchy level | dbx.m07.l02 | ✅ |
+| 7.3 | Column masking and row-level security | dbx.m07.l03 | ✅ |
+| 7.4 | Unity Catalog ABAC policies | dbx.m07.l04 | ✅ |
 
 ## Planned batches (about 4 lessons each, with 3-5 questions and 3-6 flashcards per lesson)
 1. ✅ Batch 1: m01.l01, m01.l02
@@ -78,7 +78,7 @@ Status key: ✅ written, 🚧 planned (not written yet).
 6. ✅ Batch 6: m04.l01 to m04.l04 (Lakeflow Jobs)
 7. ✅ Batch 7: m05.l01 to m05.l04 (CI/CD)
 8. ✅ Batch 8: m06.l01 to m06.l05 (Troubleshooting; l05 written from general knowledge, re-check against docs)
-9. Batch 9: m07.l01 to m07.l04 (governance)
+9. ✅ Batch 9: m07.l01 to m07.l04 (Governance; note: SQL DENY is not supported in Unity Catalog) (governance)
 
 ## Notes
 - The guide does not list Lakeflow Spark Declarative Pipelines as its own objective, though recommended training covers it and bundles/jobs/gold-layer objectives touch it. Consider one supporting lesson later (would get a new ID in module 3 or 4).

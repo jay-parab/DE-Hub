@@ -1,0 +1,622 @@
+[
+  {
+    "id": "dbx.m07.l01.q1",
+    "lessonId": "dbx.m07.l01",
+    "type": "mcq",
+    "concept": "Drop behavior",
+    "prompt": "You DROP an external Unity Catalog table. What happens to its data files?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They move to a trash volume",
+        "why": "Incorrect. There is no trash volume behavior for external tables."
+      },
+      {
+        "id": "b",
+        "text": "They stay in cloud storage",
+        "why": "Correct. Unity Catalog removes only the metadata."
+      },
+      {
+        "id": "c",
+        "text": "They are deleted immediately",
+        "why": "Incorrect. Files are not deleted for external tables."
+      },
+      {
+        "id": "d",
+        "text": "They are deleted after 7 days",
+        "why": "Incorrect. The recovery-period deletion is for managed tables."
+      }
+    ],
+    "answer": "b",
+    "explanation": "Only the table metadata is removed for an external table."
+  },
+  {
+    "id": "dbx.m07.l01.q2",
+    "lessonId": "dbx.m07.l01",
+    "type": "mcq",
+    "concept": "Managed",
+    "prompt": "Which statement creates a managed table?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CREATE EXTERNAL TABLE t",
+        "why": "Incorrect. This is not how managed tables are created."
+      },
+      {
+        "id": "b",
+        "text": "CREATE TABLE t USING PATH",
+        "why": "Incorrect. This is not valid managed table syntax."
+      },
+      {
+        "id": "c",
+        "text": "CREATE TABLE t (id INT) with no LOCATION",
+        "why": "Correct. Without LOCATION, Unity Catalog picks storage."
+      },
+      {
+        "id": "d",
+        "text": "CREATE TABLE t (id INT) LOCATION 's3://b/p'",
+        "why": "Incorrect. A LOCATION makes the table external."
+      }
+    ],
+    "answer": "c",
+    "explanation": "A table with no LOCATION in Unity Catalog is managed; Unity Catalog chooses the storage."
+  },
+  {
+    "id": "dbx.m07.l01.q3",
+    "lessonId": "dbx.m07.l01",
+    "type": "mcq",
+    "concept": "UNDROP",
+    "prompt": "A teammate dropped a managed table yesterday. What can you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing, the data is gone",
+        "why": "Incorrect. Recovery is possible within the period."
+      },
+      {
+        "id": "b",
+        "text": "Run RESTORE TABLE TO VERSION 0",
+        "why": "Incorrect. RESTORE works on an existing table, not a dropped one."
+      },
+      {
+        "id": "c",
+        "text": "Re-run the pipeline only",
+        "why": "Incorrect. Re-running is slower and may lose history and permissions."
+      },
+      {
+        "id": "d",
+        "text": "Run UNDROP TABLE within the recovery period",
+        "why": "Correct. UNDROP is made for this."
+      }
+    ],
+    "answer": "d",
+    "explanation": "UNDROP TABLE recovers dropped managed tables for the recovery period (7 days by default)."
+  },
+  {
+    "id": "dbx.m07.l01.q4",
+    "lessonId": "dbx.m07.l01",
+    "type": "scenario",
+    "concept": "Choosing",
+    "prompt": "A table must stay in your company-owned bucket because other tools read the files directly. Which type fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "External table",
+        "why": "Correct. External tables point to your own location."
+      },
+      {
+        "id": "b",
+        "text": "Managed table",
+        "why": "Incorrect. Managed storage is chosen by Unity Catalog."
+      },
+      {
+        "id": "c",
+        "text": "Temporary view",
+        "why": "Incorrect. A view stores no data."
+      },
+      {
+        "id": "d",
+        "text": "Streaming table",
+        "why": "Incorrect. Streaming table is a different concept, not a storage choice."
+      }
+    ],
+    "answer": "a",
+    "explanation": "External tables keep the data in storage you control and survive a drop."
+  },
+  {
+    "id": "dbx.m07.l01.q5",
+    "lessonId": "dbx.m07.l01",
+    "type": "sql",
+    "concept": "Convert",
+    "prompt": "Which command converts an external Delta table to a managed table?",
+    "options": [
+      {
+        "id": "a",
+        "text": "UPDATE TABLE t SET TYPE = managed",
+        "why": "Incorrect. Not valid syntax."
+      },
+      {
+        "id": "b",
+        "text": "ALTER TABLE t SET MANAGED",
+        "why": "Correct. This is the documented command."
+      },
+      {
+        "id": "c",
+        "text": "ALTER TABLE t DROP EXTERNAL",
+        "why": "Incorrect. Not a Databricks command."
+      },
+      {
+        "id": "d",
+        "text": "CONVERT TO MANAGED t",
+        "why": "Incorrect. Not valid syntax."
+      }
+    ],
+    "answer": "b",
+    "explanation": "SET MANAGED converts external Delta tables, keeping history and permissions."
+  },
+  {
+    "id": "dbx.m07.l02.q1",
+    "lessonId": "dbx.m07.l02",
+    "type": "mcq",
+    "concept": "Read access",
+    "prompt": "What does a user need to read a table in Unity Catalog?",
+    "options": [
+      {
+        "id": "a",
+        "text": "USE SCHEMA only",
+        "why": "Incorrect. USE SCHEMA does not grant data access."
+      },
+      {
+        "id": "b",
+        "text": "USE CATALOG, USE SCHEMA and SELECT",
+        "why": "Correct. Usage privileges on the parents plus SELECT."
+      },
+      {
+        "id": "c",
+        "text": "SELECT only",
+        "why": "Incorrect. SELECT without usage privileges fails."
+      },
+      {
+        "id": "d",
+        "text": "MANAGE on the table only",
+        "why": "Incorrect. MANAGE does not itself grant data access."
+      }
+    ],
+    "answer": "b",
+    "explanation": "All three are required; SELECT alone is not enough without usage privileges on the parents."
+  },
+  {
+    "id": "dbx.m07.l02.q2",
+    "lessonId": "dbx.m07.l02",
+    "type": "mcq",
+    "concept": "Inheritance",
+    "prompt": "You GRANT SELECT ON SCHEMA main.silver TO a group. What does that cover?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the first table",
+        "why": "Incorrect. It is not limited to one table."
+      },
+      {
+        "id": "b",
+        "text": "No tables until USE CATALOG is granted again",
+        "why": "Incorrect. It works once the usual usage privileges exist; no re-grant needed."
+      },
+      {
+        "id": "c",
+        "text": "All current and future tables in the schema",
+        "why": "Correct. Inheritance covers current and future objects."
+      },
+      {
+        "id": "d",
+        "text": "Only existing tables",
+        "why": "Incorrect. It includes future tables too."
+      }
+    ],
+    "answer": "c",
+    "explanation": "Privileges inherit downward, so schema-level SELECT applies to current and future tables (with usage privileges)."
+  },
+  {
+    "id": "dbx.m07.l02.q3",
+    "lessonId": "dbx.m07.l02",
+    "type": "mcq",
+    "concept": "DENY",
+    "prompt": "Which statement about the SQL DENY command in Unity Catalog is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It overrides every grant",
+        "why": "Incorrect. DENY is not available, so it cannot override grants."
+      },
+      {
+        "id": "b",
+        "text": "It is required before REVOKE",
+        "why": "Incorrect. REVOKE works on its own."
+      },
+      {
+        "id": "c",
+        "text": "It only works on views",
+        "why": "Incorrect. It is not available for any Unity Catalog object."
+      },
+      {
+        "id": "d",
+        "text": "It is not supported; use REVOKE",
+        "why": "Correct. DENY is not supported in Unity Catalog."
+      }
+    ],
+    "answer": "d",
+    "explanation": "The SQL DENY statement is documented as not supported by Unity Catalog (it applies to hive_metastore)."
+  },
+  {
+    "id": "dbx.m07.l02.q4",
+    "lessonId": "dbx.m07.l02",
+    "type": "scenario",
+    "concept": "Least privilege",
+    "prompt": "Analysts need to query only main.silver.orders. What is the best approach?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Grant USE CATALOG, USE SCHEMA and SELECT on that table to an analysts group",
+        "why": "Correct. It is the minimal set that works."
+      },
+      {
+        "id": "b",
+        "text": "Grant ALL PRIVILEGES on the catalog to each user",
+        "why": "Incorrect. This is far too broad."
+      },
+      {
+        "id": "c",
+        "text": "Make them metastore admins",
+        "why": "Incorrect. This is far too broad."
+      },
+      {
+        "id": "d",
+        "text": "Grant SELECT on every table",
+        "why": "Incorrect. This gives more than needed."
+      }
+    ],
+    "answer": "a",
+    "explanation": "Grant to groups at the lowest level that meets the need."
+  },
+  {
+    "id": "dbx.m07.l02.q5",
+    "lessonId": "dbx.m07.l02",
+    "type": "sql",
+    "concept": "REVOKE",
+    "prompt": "Which command removes SELECT on a table from a group?",
+    "options": [
+      {
+        "id": "a",
+        "text": "GRANT NO SELECT ON t TO `grp`",
+        "why": "Incorrect. Not valid syntax."
+      },
+      {
+        "id": "b",
+        "text": "REVOKE SELECT ON TABLE t FROM `grp`",
+        "why": "Correct. That is the REVOKE syntax."
+      },
+      {
+        "id": "c",
+        "text": "DENY SELECT ON TABLE t TO `grp`",
+        "why": "Incorrect. DENY is not supported by Unity Catalog."
+      },
+      {
+        "id": "d",
+        "text": "DROP PRIVILEGE SELECT FROM `grp`",
+        "why": "Incorrect. Not valid syntax."
+      }
+    ],
+    "answer": "b",
+    "explanation": "REVOKE removes a previously granted privilege."
+  },
+  {
+    "id": "dbx.m07.l03.q1",
+    "lessonId": "dbx.m07.l03",
+    "type": "mcq",
+    "concept": "Row filter",
+    "prompt": "What does a row filter do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Encrypts the files",
+        "why": "Incorrect. It does not change storage."
+      },
+      {
+        "id": "b",
+        "text": "Returns only the rows a user is allowed to see",
+        "why": "Correct. It restricts rows at query time."
+      },
+      {
+        "id": "c",
+        "text": "Hides a column's values",
+        "why": "Incorrect. That is a column mask."
+      },
+      {
+        "id": "d",
+        "text": "Deletes rows from the table",
+        "why": "Incorrect. Nothing is deleted."
+      }
+    ],
+    "answer": "b",
+    "explanation": "A row filter is a function applied as rows are fetched; the data stays in the table."
+  },
+  {
+    "id": "dbx.m07.l03.q2",
+    "lessonId": "dbx.m07.l03",
+    "type": "sql",
+    "concept": "Syntax",
+    "prompt": "Which statement attaches a column mask?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CREATE MASK fn ON t.c",
+        "why": "Incorrect. Not valid syntax."
+      },
+      {
+        "id": "b",
+        "text": "GRANT MASK ON t.c TO fn",
+        "why": "Incorrect. Not valid syntax."
+      },
+      {
+        "id": "c",
+        "text": "ALTER TABLE t ALTER COLUMN c SET MASK fn",
+        "why": "Correct. That is the syntax."
+      },
+      {
+        "id": "d",
+        "text": "ALTER TABLE t SET MASK fn ON (c)",
+        "why": "Incorrect. That resembles the row filter form."
+      }
+    ],
+    "answer": "c",
+    "explanation": "Masks are bound to a column with ALTER COLUMN ... SET MASK."
+  },
+  {
+    "id": "dbx.m07.l03.q3",
+    "lessonId": "dbx.m07.l03",
+    "type": "sql",
+    "concept": "Syntax",
+    "prompt": "Which statement attaches a row filter?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ALTER COLUMN c SET ROW FILTER fn",
+        "why": "Incorrect. Row filters are table-level."
+      },
+      {
+        "id": "b",
+        "text": "CREATE ROW FILTER t",
+        "why": "Incorrect. Not valid syntax."
+      },
+      {
+        "id": "c",
+        "text": "GRANT FILTER ON t",
+        "why": "Incorrect. Not valid syntax."
+      },
+      {
+        "id": "d",
+        "text": "ALTER TABLE t SET ROW FILTER fn ON (c)",
+        "why": "Correct. That is the syntax."
+      }
+    ],
+    "answer": "d",
+    "explanation": "The row filter is set on the table with the column(s) to pass to the function."
+  },
+  {
+    "id": "dbx.m07.l03.q4",
+    "lessonId": "dbx.m07.l03",
+    "type": "mcq",
+    "concept": "Group check",
+    "prompt": "Which function do masking and filter UDFs commonly use to check a user's group?",
+    "options": [
+      {
+        "id": "a",
+        "text": "is_account_group_member()",
+        "why": "Correct. That is the common check."
+      },
+      {
+        "id": "b",
+        "text": "current_catalog()",
+        "why": "Incorrect. That returns the current catalog."
+      },
+      {
+        "id": "c",
+        "text": "has_privilege()",
+        "why": "Incorrect. Not a Databricks function."
+      },
+      {
+        "id": "d",
+        "text": "group_by_user()",
+        "why": "Incorrect. Not a Databricks function."
+      }
+    ],
+    "answer": "a",
+    "explanation": "These functions usually test group membership with is_account_group_member()."
+  },
+  {
+    "id": "dbx.m07.l03.q5",
+    "lessonId": "dbx.m07.l03",
+    "type": "scenario",
+    "concept": "Limits",
+    "prompt": "A table needs two different row filters for two regions. What is true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Create two tables with the same name",
+        "why": "Incorrect. Names must be unique."
+      },
+      {
+        "id": "b",
+        "text": "A table can have only one row filter, so combine the logic in one function",
+        "why": "Correct. One function can express both cases."
+      },
+      {
+        "id": "c",
+        "text": "Attach two row filters to the table",
+        "why": "Incorrect. Only one filter per table is allowed."
+      },
+      {
+        "id": "d",
+        "text": "Use two masks on one column",
+        "why": "Incorrect. Each column also allows only one mask."
+      }
+    ],
+    "answer": "b",
+    "explanation": "Each table supports a single row filter; put all the logic into one function."
+  },
+  {
+    "id": "dbx.m07.l04.q1",
+    "lessonId": "dbx.m07.l04",
+    "type": "mcq",
+    "concept": "ABAC",
+    "prompt": "What does an ABAC policy use to decide where it applies?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Job schedules",
+        "why": "Incorrect. Schedules are not used."
+      },
+      {
+        "id": "b",
+        "text": "Governed tags on data",
+        "why": "Correct. Tags are the attributes."
+      },
+      {
+        "id": "c",
+        "text": "Cluster names",
+        "why": "Incorrect. Compute names are not attributes."
+      },
+      {
+        "id": "d",
+        "text": "Notebook paths",
+        "why": "Incorrect. Paths are not used."
+      }
+    ],
+    "answer": "b",
+    "explanation": "ABAC policies match governed tags on tables or columns."
+  },
+  {
+    "id": "dbx.m07.l04.q2",
+    "lessonId": "dbx.m07.l04",
+    "type": "mcq",
+    "concept": "Components",
+    "prompt": "Which three parts make up ABAC in Unity Catalog?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Volumes, models and pipelines",
+        "why": "Incorrect. These are unrelated."
+      },
+      {
+        "id": "b",
+        "text": "Tokens, secrets and scopes",
+        "why": "Incorrect. These are unrelated."
+      },
+      {
+        "id": "c",
+        "text": "Governed tags, policies and UDFs",
+        "why": "Correct. These are the core pieces."
+      },
+      {
+        "id": "d",
+        "text": "Clusters, jobs and notebooks",
+        "why": "Incorrect. These are unrelated."
+      }
+    ],
+    "answer": "c",
+    "explanation": "Tags describe data, policies define the rule, UDFs contain the logic."
+  },
+  {
+    "id": "dbx.m07.l04.q3",
+    "lessonId": "dbx.m07.l04",
+    "type": "mcq",
+    "concept": "Scope",
+    "prompt": "Where does Databricks recommend defining ABAC policies for efficiency?",
+    "options": [
+      {
+        "id": "a",
+        "text": "On every individual column",
+        "why": "Incorrect. That defeats the purpose."
+      },
+      {
+        "id": "b",
+        "text": "Only in notebooks",
+        "why": "Incorrect. Policies are not notebook code."
+      },
+      {
+        "id": "c",
+        "text": "On each user",
+        "why": "Incorrect. Policies are not per user."
+      },
+      {
+        "id": "d",
+        "text": "At the highest applicable level, usually the catalog",
+        "why": "Correct. Higher level means less repetition."
+      }
+    ],
+    "answer": "d",
+    "explanation": "Policies inherit downward, so a catalog-level policy covers many tables."
+  },
+  {
+    "id": "dbx.m07.l04.q4",
+    "lessonId": "dbx.m07.l04",
+    "type": "scenario",
+    "concept": "Scale",
+    "prompt": "You have 300 tables with SSN columns. What scales best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tag the columns and use one ABAC column mask policy",
+        "why": "Correct. One policy plus tags covers all."
+      },
+      {
+        "id": "b",
+        "text": "Create a mask function per table",
+        "why": "Incorrect. Manual work for each table does not scale."
+      },
+      {
+        "id": "c",
+        "text": "Grant SELECT to fewer users",
+        "why": "Incorrect. This does not mask data."
+      },
+      {
+        "id": "d",
+        "text": "Duplicate the tables without SSN",
+        "why": "Incorrect. Copies create more governance work."
+      }
+    ],
+    "answer": "a",
+    "explanation": "A tag-driven policy follows the data wherever the tag is applied."
+  },
+  {
+    "id": "dbx.m07.l04.q5",
+    "lessonId": "dbx.m07.l04",
+    "type": "mcq",
+    "concept": "Relation",
+    "prompt": "How does ABAC relate to GRANT and REVOKE?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It grants SELECT automatically",
+        "why": "Incorrect. ABAC does not grant data access by itself."
+      },
+      {
+        "id": "b",
+        "text": "It complements them; users still need normal privileges",
+        "why": "Correct. Both layers apply."
+      },
+      {
+        "id": "c",
+        "text": "It replaces them completely",
+        "why": "Incorrect. Privileges remain necessary."
+      },
+      {
+        "id": "d",
+        "text": "It only works without Unity Catalog",
+        "why": "Incorrect. ABAC is part of Unity Catalog."
+      }
+    ],
+    "answer": "b",
+    "explanation": "ABAC adds filtering and masking; the privilege model still applies."
+  }
+]

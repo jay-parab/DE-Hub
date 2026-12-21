@@ -178,5 +178,30 @@
     "from": "dbx.m06.l05",
     "to": "dbx.m04.l01",
     "note": "Retries help transient failures only"
+  },
+  {
+    "from": "dbx.m07.l01",
+    "to": "dbx.m06.l04",
+    "note": "Predictive optimization only runs on managed tables"
+  },
+  {
+    "from": "dbx.m07.l02",
+    "to": "dbx.m07.l01",
+    "note": "Privileges apply to managed and external tables"
+  },
+  {
+    "from": "dbx.m07.l03",
+    "to": "dbx.m07.l02",
+    "note": "Grants decide who queries; filters and masks decide what they see"
+  },
+  {
+    "from": "dbx.m07.l04",
+    "to": "dbx.m07.l03",
+    "note": "ABAC applies filters and masks by tag"
+  },
+  {
+    "from": "dbx.m07.l04",
+    "to": "dbx.m07.l02",
+    "note": "ABAC complements the privilege model"
   }
 ]

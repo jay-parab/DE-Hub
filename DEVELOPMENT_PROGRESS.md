@@ -49,7 +49,7 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 - [ ] Jay verification: Home shows streak card with 7-day strip and today ticked (you have activity from testing); Progress tab shows milestones, module bars, accuracy, recent activity; Home "Today's recommended study" shows lesson + due items; Progress > Settings: switch theme; Export full backup downloads a .json; Reset all data then Import that file restores everything; Export notes only works
 - (Freeze behaviour can only be fully seen after missing days; it needs a 7-day streak to earn the first freeze.)
 
-## Phase 6: Course content (Databricks) (in progress; coverage 30/34 lessons, 29/33 objectives)
+## Phase 6: Course content (Databricks) (in progress; coverage 34/34 lessons, 33/33 objectives (content complete))
 - [x] Verify current official exam guide (Aug 2026 version; 7 sections, 33 objectives)
 - [x] Curriculum outline (34 lessons, all 33 objectives mapped) + CONTENT_INVENTORY.md
 - [x] Content validator (npm run validate)
@@ -63,7 +63,7 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 - [x] Batch 6: m04.l01-l04 (Delivered; NOT yet verified by Jay; validator passed: 21 lessons, 105 questions, 108 cards)
 - [x] Batch 7: m05.l01-l04 (Delivered; NOT yet verified by Jay; validator passed: 25 lessons, 125 questions, 128 cards)
 - [x] Batch 8: m06.l01-l05 (Delivered; NOT yet verified by Jay; validator passed: 30 lessons, 150 questions, 148 cards)
-- [ ] Batch 9: m07.l01-l04
+- [x] Batch 9: m07.l01-l04 (Delivered; NOT yet verified by Jay; validator passed: 34 lessons, 170 questions, 168 cards)
 
 ## Phase 7: PWA and deployment
 - [x] Manifest + icons + service worker (Delivered; NOT yet verified by Jay; needs a production build/GitHub Pages to test)
@@ -84,6 +84,7 @@ Status legend: Delivered = code generated and given to Jay. Tested = Jay ran it 
 - 2026-12-18: Phase 4 delivered as patch ZIP; Jay verified.
 - 2026-12-19: Phase 5 delivered as patch ZIP; Jay verified.
 - 2026-12-20: Phase 7 PWA delivered. Full snapshot ZIP also sent after missing-file errors on Jay's PC.
+- 2026-12-20: Phase 6 Batch 9 delivered (m07.l01-l04; all content written).
 - 2026-12-20: Phase 6 Batch 8 delivered (m06.l01-l05; Section 6 complete).
 - 2026-12-20: Phase 6 Batch 7 delivered (m05.l01-l04; Section 5 complete).
 - 2026-12-20: Phase 6 Batch 6 delivered (m04.l01-l04; Section 4 complete).

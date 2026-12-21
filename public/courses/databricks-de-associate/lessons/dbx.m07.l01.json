@@ -1,0 +1,32 @@
+{
+  "id": "dbx.m07.l01",
+  "domain": "Governance and Security (15%) · Objective 7.1",
+  "concept": "In Unity Catalog, a managed table lets Databricks decide where the data files live and look after them; an external table keeps its files in a cloud storage location you control, and Unity Catalog manages only the metadata. The key difference shows when you DROP the table.",
+  "why": "Choosing the wrong type means either orphaned files that cost money, or data that disappears when you did not expect it. Governance, recovery and optimization features also differ.",
+  "simple": "Managed table: you create it without a LOCATION, Unity Catalog stores the files, and dropping it deletes the data after a recovery period (about a week by default), during which UNDROP TABLE can bring it back. External table: you point to your own storage path with LOCATION, and dropping it removes only the table definition, so the files stay in place. Managed is the default and recommended type.",
+  "analogy": "A managed table is a hotel room: the hotel (Unity Catalog) picks the room, cleans it and clears it out when you check out. An external table is your own storage unit: the hotel keeps a note of where it is, but if you cancel the note your belongings are still there.",
+  "example": {
+    "code": "-- Managed: no LOCATION; Unity Catalog chooses storage\nCREATE TABLE main.silver.orders (order_id BIGINT, amount DECIMAL(10,2));\n\n-- External: you provide the path\nCREATE TABLE main.bronze.raw_events (id BIGINT, payload STRING)\nLOCATION 's3://my-bucket/raw/events';\n\n-- Recover a dropped managed table within the recovery period\nUNDROP TABLE main.silver.orders;\n\n-- Convert an external Delta table to managed\nALTER TABLE main.bronze.raw_events SET MANAGED;",
+    "explanation": "The first table has no LOCATION so it is managed. The second points to storage you own, so it is external. UNDROP only works for managed tables, and SET MANAGED converts an external Delta table."
+  },
+  "howItWorks": "Unity Catalog managed tables are the default and recommended table type. Unity Catalog handles reads, writes, storage and optimization, and files live in the managed storage location of the schema or catalog. Dropping a managed table deletes its data files after a recovery period (7 days by default, configurable at catalog or schema level), and UNDROP TABLE can recover it within that period. Dropping an external table removes only the metadata; the data files stay in cloud storage and you must delete them yourself. External tables suit data that already exists in a location you must keep control of, or that is not compatible with managed tables. Managed tables also get features such as predictive optimization. To convert an external Delta table to a managed one, use ALTER TABLE ... SET MANAGED (the table must be Delta); it keeps history, permissions and views. To drop a table you must own it or have MANAGE on it, plus USE SCHEMA and USE CATALOG on the parents. Path-based access to managed tables is not supported because it bypasses Unity Catalog governance.",
+  "connections": "Predictive optimization (Module 6) works only on managed tables. Access to external tables also depends on external locations and storage credentials. Permissions on these tables use the model in the next lessons.",
+  "examNotes": [
+    "Objective 7.1: differentiate managed and external tables and know when to use each.",
+    "DROP managed: data deleted after the recovery period; UNDROP TABLE recovers it.",
+    "DROP external: metadata only; files stay.",
+    "Managed is the default and recommended; external is for existing data or data you must keep in your own storage.",
+    "ALTER TABLE ... SET MANAGED converts external Delta tables."
+  ],
+  "misconceptions": [
+    "A managed table is not stored in the Hive metastore by default; it lives in Unity Catalog.",
+    "Dropping an external table does not delete its data.",
+    "UNDROP does not work on external tables."
+  ],
+  "takeaways": [
+    "No LOCATION = managed; with LOCATION = external.",
+    "DROP managed deletes data later; DROP external keeps files.",
+    "Managed is the default and recommended choice.",
+    "SET MANAGED converts external Delta tables."
+  ]
+}
